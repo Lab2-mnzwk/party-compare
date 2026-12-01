@@ -1,0 +1,352 @@
+[
+  {
+    "party": "ldp",
+    "item": "P01",
+    "summary": "2010年綱領で、自らを進歩を目指す保守政党と位置づけ、自由主義と民主制のもとで秩序ある進歩を掲げている。",
+    "position_tag": "保守",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/aboutus/declaration/",
+        "title": "立党宣言・綱領",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2010-01-24",
+        "excerpt": "我が党は常に進歩を目指す保守政党である"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "根拠は同一ページにある平成22年（2010年）1月24日の綱領。1955年の立党宣言・綱領も同じページに残っている。2010年綱領は2年以上前だが、公式サイトの現行綱領として掲載されている。"
+  },
+  {
+    "party": "ishin",
+    "item": "P01",
+    "summary": "個人・地域・国家の自立を政治理念とし、中央集権を改める統治機構改革と、既得権益と闘う成長戦略を基本方針にしている。",
+    "position_tag": "改革・成長重視",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/about/outline/",
+        "title": "綱領・基本方針",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2022-03-27",
+        "excerpt": "自立する個人、自立する地域、自立する国家を実現する。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領の最終改正は令和4年3月27日で、2年以上前。同じページの基本方針に、既得権益と闘う成長戦略とある。保守・中道・リベラルといった自己規定の語は確認できなかったため、改革と成長を軸にした区分にした。"
+  },
+  {
+    "party": "minkai",
+    "item": "P01",
+    "summary": "自由を守り、格差を正し、安心を支える民主中道を理念とし、尊厳と人権が守られ自由が広がる社会を目指すと綱領に記している。",
+    "position_tag": "中道",
+    "sources": [
+      {
+        "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+        "title": "民主改革の会 基本情報（2026年10月現在）",
+        "publisher": "民主改革の会",
+        "source_type": "主張",
+        "published_at": "2026-09-17",
+        "excerpt": "安心を支える「民主中道」の理念を据え"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "独立した綱領ページはなく、公式noteの基本情報に綱領がある。文書の日付は2026年9月17日。"
+  },
+  {
+    "party": "cdp",
+    "item": "P01",
+    "summary": "立憲主義に基づく民主政治と、人権を尊重した自由な社会を基本理念に掲げ、多様性を認め合う共生社会も目指している。",
+    "position_tag": "リベラル・立憲主義",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/about/principles",
+        "title": "綱領",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "立憲主義に基づく民主政治"
+      },
+      {
+        "url": "https://cdp-japan.jp/about/principles",
+        "title": "綱領",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "多様性を認め合い互いに支え合う共生社会"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領ページの本文に制定日の明示は確認できなかった。"
+  },
+  {
+    "party": "komei",
+    "item": "P01",
+    "summary": "生命・生活・生存を最大に尊重する人間主義を綱領の柱とし、生活者を優先する成熟した文化・福祉国家を国内の社会像にしている。",
+    "position_tag": "独自表現",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/about/platform/",
+        "title": "綱領",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "1998-10-24",
+        "excerpt": "〈生命・生活・生存〉を最大に尊重する人間主義"
+      },
+      {
+        "url": "https://www.komei.or.jp/about/platform/",
+        "title": "綱領",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "1998-10-24",
+        "excerpt": "成熟した文化・福祉国家"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領は平成6年12月5日決定、平成10年10月24日一部改正で、2年以上前。新宣言（2006年9月30日）も人間主義を掲げている。標準的な左右の区分語ではなく、人間主義という党自身の表現を区分にした。"
+  },
+  {
+    "party": "dpfp",
+    "item": "P01",
+    "summary": "自由・共生・未来への責任を基本理念とし、穏健保守からリベラルまでを包摂する、国民が主役の改革中道政党だと綱領で名乗っている。",
+    "position_tag": "中道",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/about/declaration1",
+        "title": "綱領・結党宣言",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "国民が主役の改革中道政党を創ります。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ綱領に、自由・共生・未来への責任を基本理念とし、穏健保守からリベラルまでを包摂するとある。制定日の明示は確認できなかった。区分は自ら用いる改革中道に合わせた。"
+  },
+  {
+    "party": "sanseito",
+    "item": "P01",
+    "summary": "国益を守り世界に大調和を生むことを理念とし、天皇を中心にまとまる平和な国と、伝統に基づく調和社会を綱領に掲げている。",
+    "position_tag": "独自表現",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/about/",
+        "title": "参政党とは？（理念・綱領）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "日本の国益を守り、世界に大調和を生む。"
+      },
+      {
+        "url": "https://sanseito.jp/about/",
+        "title": "参政党とは？（理念・綱領）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "天皇を中心に一つにまとまる平和な国をつくる。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "理念・綱領の制定日はページ上で確認できなかった。党規約の附則は令和8年3月8日。綱領に「保守」という語はなく、国益・天皇・伝統・調和社会という表現のため独自表現とした。"
+  },
+  {
+    "party": "jcp",
+    "item": "P01",
+    "summary": "科学的社会主義を理論的基礎とし、社会主義・共産主義の日本では民主主義と自由の成果を引き継ぐと現行綱領に記している。",
+    "position_tag": "社会主義・共産主義",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/activity/kouryo/",
+        "title": "日本共産党綱領",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2020-01-18",
+        "excerpt": "科学的社会主義を理論的な基礎とする"
+      },
+      {
+        "url": "https://www.jcp.or.jp/activity/kouryo/",
+        "title": "日本共産党綱領",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2020-01-18",
+        "excerpt": "社会主義・共産主義の日本では、民主主義と自由の成果"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "現行綱領は2020年1月18日の第28回党大会改定で、2年以上前。公式サイトは綱領一部改定案として中央委員会総会のページへもリンクしているが、採択済みの本文として確認したのはこの綱領である。"
+  },
+  {
+    "party": "inochi",
+    "item": "P01",
+    "summary": "生活の不安と人間の尊厳を守る政治を使命とし、生きているだけで価値があり、何度でもやり直せる社会の構築を掲げている。",
+    "position_tag": "独自表現",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/determination/",
+        "title": "綱領・規約",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "生きているだけで価値がある社会を、何度でもやり直せる社会"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領と規約は同一ページ。規約附則の最新は令和8年8月6日。綱領本文に別の制定日は確認できなかった。左右の区分語はなく、使命の文言で社会像を記している。"
+  },
+  {
+    "party": "sdp",
+    "item": "P01",
+    "summary": "平和・自由・平等・共生の具体化を社会民主主義と位置づけ、憲法の理念が生き、格差を是正した生活優先の社会を目指すと記している。",
+    "position_tag": "社会民主主義",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/principle/",
+        "title": "平和・自由・平等・共生の理念",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "平和・自由・平等・共生の理念"
+      },
+      {
+        "url": "https://sdp.or.jp/principle/",
+        "title": "平和・自由・平等・共生の理念",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "改革運動を社会民主主義と位置づけしました"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "理念ページは、2006年の社会民主党宣言の社会像は今も変わらないと記している。理念ページ自体の制定日は確認できなかった。宣言本文は https://sdp.or.jp/declaration/ にある。"
+  },
+  {
+    "party": "mirai",
+    "item": "P01",
+    "summary": "独立した綱領はなく、テクノロジーで政治を変え、未来は明るいと信じられる国をつくることをトップページのミッションにしている。",
+    "position_tag": "独自表現",
+    "sources": [
+      {
+        "url": "https://team-mir.ai/",
+        "title": "チームみらい（ミッション・ビジョン・バリュー）",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "テクノロジーで政治をかえる。あなたと一緒に未来をつくる。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "保守・中道・リベラル等の自己規定は確認できなかった。同じページに、未来は明るいと信じられる国へ、ともある。"
+  },
+  {
+    "party": "hoshu",
+    "item": "P01",
+    "summary": "党規約で党名を保守党とし、国体と伝統文化を守り、日本独自の叡智を現代に生かした協和社会をつくることを綱領に掲げている。",
+    "position_tag": "保守",
+    "sources": [
+      {
+        "url": "https://hoshuto.jp/regulation/",
+        "title": "党規約と綱領",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2025-03-31",
+        "excerpt": "日本独自の叡智を現代に活かして協和社会をつくる。"
+      },
+      {
+        "url": "https://hoshuto.jp/regulation/",
+        "title": "党規約と綱領",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2025-03-31",
+        "excerpt": "日本保守党（略称：保守党"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "党規約本文の日付は令和5年9月1日、令和5年10月17日、令和7年3月31日。結党宣言（令和5年10月）は「日本を豊かに、強く」を合言葉にしている。"
+  },
+  {
+    "party": "chudo",
+    "item": "P01",
+    "summary": "生命・生活・生存を尊重する人間主義を理念とし、極端な対立を避ける責任ある中道改革勢力として立ち上がると綱領に記している。",
+    "position_tag": "中道",
+    "sources": [
+      {
+        "url": "https://craj.jp/party/platform/",
+        "title": "綱領",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "生命・生活・生存を最大に尊重する人間主義"
+      },
+      {
+        "url": "https://craj.jp/party/platform/",
+        "title": "綱領",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "責任ある中道改革勢力として立ち上がる"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領の日付は令和8年1月15日。理念の文言は人間主義で、政治的な自己規定は中道改革である。区分は自ら用いる中道に合わせた。清算手続き中で、この綱領がサイトに残っている。"
+  },
+  {
+    "party": "genzei",
+    "item": "P01",
+    "summary": "日本独立・日本再興・日本救出を根幹の理念とし、国民一人ひとりの真の幸福を実現する政治を目指すと公式サイトに記している。",
+    "position_tag": "独自表現",
+    "sources": [
+      {
+        "url": "http://genzeiyukoku.jp/",
+        "title": "減税日本・ゆうこく連合",
+        "publisher": "減税日本・ゆうこく連合",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "「日本独立」「日本再興」「日本救出」を根幹の理念として"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領という名称の別ページはなく、公式サイトの単一ページにある理念表明。左右の区分語はないため独自表現とした。制定日は確認できなかった。"
+  }
+]
