@@ -1,0 +1,259 @@
+[
+  {
+    "party": "ldp",
+    "item": "P03",
+    "summary": "平和安全法制の成立を抑止力の強化として説明し、成立後も国民への説明を続けるとしている。",
+    "position_tag": "維持",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/policy/130555.html",
+        "title": "平和安全法制が成立 抑止力を強化",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2015-09-19",
+        "excerpt": "同法の成立によって、わが国が紛争を未然に防ぐ抑止力を強化する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年公約テキスト（https://www.jimin.jp/policy/kouyaku/）には平和安全法制の維持・廃止の文言がなかった。明示があるのは2015年9月19日の公式ニュースで、2年以上前。廃止の記述はなく、成立を党の成果として説明しているため維持とした。"
+  },
+  {
+    "party": "ishin",
+    "item": "P03",
+    "summary": "現行の存立危機事態の要件を、米軍等防護事態の規定に置き換えるとしている。",
+    "position_tag": "一部廃止",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2025-10-20",
+        "excerpt": "現行の「存立危機事態」の要件に代えて、「米軍等防護事態」"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "法制全体の廃止とは書いていない。2015年法制の存立危機事態の要件を別の事態に置き換えるため、一部廃止とした。個別政策集の日付は令和7年10月20日。"
+  },
+  {
+    "party": "minkai",
+    "item": "P03",
+    "summary": "公式noteに、2015年の安保法制を維持するか廃止するかの記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式note（https://note.com/drp_japan2026/n/n4b5501e6069d）を開いた。安保法制、平和安全法制、集団的自衛権、存立危機の語はなかった。外交・防衛は専守防衛と日米同盟の記述にとどまる。"
+  },
+  {
+    "party": "cdp",
+    "item": "P03",
+    "summary": "立憲主義と平和主義に基づき、安保法制の違憲部分を廃止するなどの措置を講じるとしている。",
+    "position_tag": "一部廃止",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/about/basic-policies",
+        "title": "立憲民主党基本政策",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2021-03-30",
+        "excerpt": "安保法制の違憲部分を廃止するなど必要な措置を講じます。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "基本政策の日付は2021年3月30日で、2年以上前。2025年政策集のページ（https://cdp-japan.jp/visions/policies2025）を開いたが、安保法制の本文は取得できなかった。全体廃止ではなく違憲部分の廃止なので一部廃止とした。"
+  },
+  {
+    "party": "komei",
+    "item": "P03",
+    "summary": "平和安全法制を、専守防衛の範囲内で国民を守る法的基盤として、制定10年後も意義を説明している。",
+    "position_tag": "維持",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p450799/",
+        "title": "専守防衛の中で抑止力を高める",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-09-30",
+        "excerpt": "法的基盤を構築した平和安全法制は、今月で制定から10年になった。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策一覧（https://www.komei.or.jp/komeipolicy/）には平和安全法制の記述がなかった。2025年9月30日の党公式ニュースが、廃止ではなく法制の意義を解説しているため維持とした。"
+  },
+  {
+    "party": "dpfp",
+    "item": "P03",
+    "summary": "平和安全法制に問題があったとした上で、国際平和支援法や重要影響事態法の見直しを掲げている。",
+    "position_tag": "一部廃止",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/wp-content/uploads/2022/12/04bb86651d010c4a9e3938877d461c83.pdf",
+        "title": "国民民主党の安全保障政策 2022",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2022-12-07",
+        "excerpt": "平和安全法制は内容にも手続きにも問題がありました。"
+      },
+      {
+        "url": "https://new-kokumin.jp/wp-content/uploads/2022/12/04bb86651d010c4a9e3938877d461c83.pdf",
+        "title": "国民民主党の安全保障政策 2022",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2022-12-07",
+        "excerpt": "平和安全法制の見直しや地位協定の見直し"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "現行の安全保障ページ（https://new-kokumin.jp/policies/security）を開いたが、平和安全法制の維持・廃止の文言はなかった。明示は2022年12月7日の安全保障政策PDFで、2年以上前。国際平和支援法と重要影響事態安全確保法の見直しを記し、法制全体の廃止とは書いていないため一部廃止とした。"
+  },
+  {
+    "party": "sanseito",
+    "item": "P03",
+    "summary": "2026年の政策カタログに、安保法制を維持するか廃止するかの記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策カタログ（https://sanseito.jp/political_measures_2026/specific_policies/）を開いた。安保法制、平和安全法制、集団的自衛権、存立危機の語はなかった。防衛力と日米同盟の記述はある。"
+  },
+  {
+    "party": "jcp",
+    "item": "P03",
+    "summary": "集団的自衛権を容認した安保法制を憲法違反の戦争法とし、廃止するとしている。",
+    "position_tag": "廃止",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "憲法違反の戦争法＝安保法制を廃止します。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": ""
+  },
+  {
+    "party": "inochi",
+    "item": "P03",
+    "summary": "2015年の安保法制による一連の法改正は違憲であり、白紙撤回するとしている。",
+    "position_tag": "廃止",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "2015年の安保法制による一連の法改正は違憲であり、白紙撤回する。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "別の箇所では対米従属の法制の「見直し」とも書いている。2015年の安保法制そのものについては違憲であり白紙撤回すると明記されているため、廃止とした。"
+  },
+  {
+    "party": "sdp",
+    "item": "P03",
+    "summary": "集団的自衛権の行使を容認した安保法制を廃止するため、全力で取り組むとしている。",
+    "position_tag": "廃止",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/sdp-paper/shuchou-38/",
+        "title": "【主張】安保法強行１０年",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2025-09-26",
+        "excerpt": "社民党は集団的自衛権行使を容認した安保法制を廃止するために全力で闘う。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年衆院選公約のHTMLと基本政策ページには、廃止の原文がなかった。機関紙「社会新報」2025年9月26日の主張が明示の一次資料。"
+  },
+  {
+    "party": "mirai",
+    "item": "P03",
+    "summary": "政策集の索引と外交・防衛の項目に、安保法制への態度は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "https://policy.team-mir.ai/policies と https://policy.team-mir.ai/policies/other-important-fields を開いた。安保法制、平和安全法制、集団的自衛権、存立危機の語はなかった。"
+  },
+  {
+    "party": "hoshu",
+    "item": "P03",
+    "summary": "重点政策と結党宣言に、安保法制を維持するか廃止するかの記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策（https://hoshuto.jp/policy/）と結党宣言（https://hoshuto.jp/declaration/）を開いた。安保法制、平和安全法制、集団的自衛権、存立危機の語はなかった。憲法9条改正と自衛隊法改正の記述はある。"
+  },
+  {
+    "party": "chudo",
+    "item": "P03",
+    "summary": "平和安全法制が定める存立危機事態での自衛権行使は、自国防衛として合憲だとしている。",
+    "position_tag": "維持",
+    "sources": [
+      {
+        "url": "https://craj.jp/party/policies/",
+        "title": "基本政策",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "平和安全法制が定める存立危機事態における自国防衛のための自衛権行使は合憲"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "廃止や一部廃止の文言はない。存立危機事態での自衛権行使を合憲としているため維持とした。基本政策の日付は令和8年1月15日。"
+  },
+  {
+    "party": "genzei",
+    "item": "P03",
+    "summary": "公式サイトの単一ページに、安保法制についての記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、安保法制、平和安全法制、集団的自衛権、存立危機の語はなかった。"
+  }
+]
