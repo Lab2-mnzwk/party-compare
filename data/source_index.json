@@ -1,0 +1,688 @@
+{
+  "as_of": "2026-12-01",
+  "description": "各党公式サイト（data/parties.json の official_urls 起点）からページを開き、内容を確認できた一次資料URL。推測URL、開けなかったURL、報道記事は含まない。published_at はページ本文で確認できた制定・改正・公表日。不明は null。同一URLを複数カテゴリに入れている場合は、そのページが複数の文書を兼ねている。",
+  "categories": {
+    "platform": "綱領・理念・結党宣言",
+    "rules": "党則・規約・入党案内",
+    "policy": "最新の国政選挙公約・政策集・基本政策",
+    "political_funds": "政治改革・企業団体献金・パーティー等に関する公式見解"
+  },
+  "parties": [
+    {
+      "party_id": "ldp",
+      "name": "自由民主党",
+      "platform": [
+        {
+          "url": "https://www.jimin.jp/aboutus/declaration/",
+          "title": "立党宣言・綱領",
+          "published_at": "1955-11-15",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://www.jimin.jp/aboutus/organization/",
+          "title": "機構図・党則",
+          "published_at": "2025-03-09",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://storage.jimin.jp/pdf/aboutus/organization.pdf",
+          "title": "自由民主党 機構図・党則（PDF）",
+          "published_at": "2025-03-09",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.jimin.jp/involved/joining/",
+          "title": "入党",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://www.jimin.jp/election/results/sen_shu51/political_promise/",
+          "title": "政権公約2026",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.jimin.jp/policy/kouyaku/",
+          "title": "公約（テキスト版）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://storage.jimin.jp/pdf/pamphlet/202601_manifest.pdf",
+          "title": "第51回衆議院選挙 公約（PDF）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.jimin.jp/policy/pamphlet/",
+          "title": "公約・政策パンフレット",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://www.jimin.jp/news/information/210095.html",
+          "title": "「禁止よりも公開」を徹底 企業・団体献金に対するわが党の主張",
+          "published_at": "2025-03-07",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.jimin.jp/news/information/211913.html",
+          "title": "連立合意実行へ協議進める 衆院議員定数削減で政治制度改革本部",
+          "published_at": "2025-11-25",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "立党宣言は1955年11月15日。同一ページに立党50年宣言（2005年11月22日）もある。党則ページの日付は令和7年3月9日。企業・団体献金は2025年3月7日の「禁止よりも公開」と、2025年11月25日の政治制度改革本部（受け手規制・公開基準）の記事を確認した。公約・政策パンフレット一覧には個別ビラが多いため、一覧ページのみを収録した。"
+    },
+    {
+      "party_id": "ishin",
+      "name": "日本維新の会",
+      "platform": [
+        {
+          "url": "https://o-ishin.jp/about/outline/",
+          "title": "綱領・基本方針",
+          "published_at": "2022-03-27",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://o-ishin.jp/about/agreement/",
+          "title": "党規約",
+          "published_at": "2026-03-21",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://o-ishin.jp/about/joinus/",
+          "title": "一般党員募集",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://o-ishin.jp/policy/",
+          "title": "政策",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://o-ishin.jp/policy/8saku2026.html",
+          "title": "維新八策2026 個別政策集",
+          "published_at": "2025-10-20",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://o-ishin.jp/coalition2025/img/index/core_manifesto_2026.pdf",
+          "title": "コア・マニフェスト2026（PDF）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://o-ishin.jp/taiko/",
+          "title": "維新版政治改革大綱（テキスト版）",
+          "published_at": "2024-01-29",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://o-ishin.jp/miwokiru/",
+          "title": "身を切る改革",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "綱領の最終改正は令和4年3月27日で、2年以上前。党規約の附則は令和8年3月21日党大会。政治改革大綱テキストは令和6年1月29日で、2年以上前。八策2026（令和7年10月20日）にも献金・政治資金・政治改革の記載がある。衆院選2026特設サイトは当選者一覧が中心のため、政策本体は八策とコア・マニフェストを収録した。"
+    },
+    {
+      "party_id": "minkai",
+      "name": "民主改革の会",
+      "platform": [
+        {
+          "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+          "title": "民主改革の会 基本情報（2026年10月現在）",
+          "published_at": "2026-09-17",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+          "title": "民主改革の会 基本情報（2026年10月現在）",
+          "published_at": "2026-09-17",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+          "title": "民主改革の会 基本情報（2026年10月現在）",
+          "published_at": "2026-09-17",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+          "title": "民主改革の会 基本情報（2026年10月現在）",
+          "published_at": "2026-09-17",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "独立ドメインの公式サイトはなく、公式noteの基本情報記事が綱領・規約・5つの政策の柱を兼ねる。綱領と規約の本文日付は2026年9月17日、記事の公開日は2026年10月15日。政治資金は第5の柱「政治資金の透明化を断行」が基本方針。これとは別の政策集・選挙公約ページは確認できなかった。published_at は文書の日付。"
+    },
+    {
+      "party_id": "cdp",
+      "name": "立憲民主党",
+      "platform": [
+        {
+          "url": "https://cdp-japan.jp/about/principles",
+          "title": "綱領",
+          "published_at": "2020-09-15",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://cdp-japan.jp/about/byelaw",
+          "title": "立憲民主党規約",
+          "published_at": "2025-09-11",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://cdp-japan.jp/commit/as_member",
+          "title": "党員・協力党員 申し込み",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://cdp-japan.jp/about/basic-policies",
+          "title": "立憲民主党基本政策",
+          "published_at": "2021-03-30",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://cdp-japan.jp/visions/policies2025",
+          "title": "立憲民主党 政策集2025",
+          "published_at": "2025-06-18",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://cdp-japan.jp/visions/election_policies",
+          "title": "これまでの選挙政策",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://cdp-japan.jp/news/20261125_0785",
+          "title": "「企業・団体献金規制強化法案」を公明党と共同で参院に提出",
+          "published_at": "2026-11-25",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://cdp-japan.jp/article/20250319_8979",
+          "title": "「企業・団体献金禁止法案」を野党5党派で衆院に提出",
+          "published_at": "2025-03-20",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "綱領は2020年9月15日。規約の最新改正日は2025年9月11日。基本政策は2021年3月30日。公式サイトの選挙政策一覧で確認できた最新の国政選挙政策は2025年参院選で、立憲民主党名義の2026年衆院選公約ページは確認できなかった。企業・団体献金は、2025年3月20日の禁止法案提出記事と、2026年11月25日の規制強化法案（受け皿の限定と寄附額の上限）提出ニュースの両方がある。"
+    },
+    {
+      "party_id": "komei",
+      "name": "公明党",
+      "platform": [
+        {
+          "url": "https://www.komei.or.jp/about/platform/",
+          "title": "綱領",
+          "published_at": "1998-10-24",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.komei.or.jp/about/declaration/",
+          "title": "新宣言",
+          "published_at": "2006-09-30",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://www.komei.or.jp/about/agreement/",
+          "title": "規約",
+          "published_at": "2026-10-03",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://www.komei.or.jp/komeipolicy/",
+          "title": "政策・提言",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://www.komei.or.jp/content/p415544/",
+          "title": "政治改革",
+          "published_at": "2025-04-30",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "綱領は平成6年12月5日決定、平成10年10月24日一部改正。新宣言は2006年9月30日で、2年以上前。規約ページの日付は2026年10月3日。本部サイトの選挙情報に、公明党単独の2026年衆院選公約ページは確認できなかった。政策の入口は政策・提言。政治改革の特集（2025年4月30日）に企業・団体献金と政治資金パーティーの記述がある。"
+    },
+    {
+      "party_id": "dpfp",
+      "name": "国民民主党",
+      "platform": [
+        {
+          "url": "https://new-kokumin.jp/about/declaration1",
+          "title": "綱領・結党宣言",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://new-kokumin.jp/about/protocol1",
+          "title": "規約・規則①規約",
+          "published_at": "2023-02-08",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://new-kokumin.jp/support/join",
+          "title": "特別党員・党員・サポーター",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://new-kokumin.jp/policies",
+          "title": "国民民主党の政策2026",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://new-kokumin.jp/file/DPFP-PolicyCollection2026.pdf",
+          "title": "政策パンフレット2026（PDF）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://new-kokumin.jp/policies/policy5",
+          "title": "5. 正直な政治をつらぬく（令和の政治改革）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "規約本文で確認した改正日は2020年9月15日、2021年1月27日、2023年2月8日。2023年2月8日は2年以上前。綱領ページに制定日の明示は確認できなかった。政策2025のページも残っているが、最新の政策集として政策2026を収録した。政治改革のニュースタグは記事一覧のため不掲載。献金・政治資金の公式政策は政策5。"
+    },
+    {
+      "party_id": "sanseito",
+      "name": "参政党",
+      "platform": [
+        {
+          "url": "https://sanseito.jp/about/",
+          "title": "参政党とは？（理念・綱領）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://sanseito.jp/about/",
+          "title": "参政党とは？（党規約）",
+          "published_at": "2026-03-08",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://sanseito.jp/pdf/Joining_the_Party_offline.pdf",
+          "title": "党規約・党員規約（入党申込書面PDF）",
+          "published_at": "2026-03-08",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://sanseito.jp/political_measures_2026/",
+          "title": "参政党の政策カタログ",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://sanseito.jp/political_measures_2026/specific_policies/",
+          "title": "参政党の政策カタログ一覧",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://sanseito.jp/news/n9216/",
+          "title": "参政党 定例記者会見報告 令和8年6月24日（水）",
+          "published_at": "2026-06-25",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "https://sanseito.jp/terms/ は404のため不掲載。理念・綱領・党規約は /about/ にあり、規約附則は令和8年3月8日。理念・綱領単独の制定日は確認できなかった。政策カタログ一覧に企業団体献金への言及がある。『企業・団体献金は一切受け取らない』とするまとまった公式説明は、令和8年6月24日の定例記者会見報告（公開日2026年6月25日）で確認した。"
+    },
+    {
+      "party_id": "jcp",
+      "name": "日本共産党",
+      "platform": [
+        {
+          "url": "https://www.jcp.or.jp/activity/kouryo/",
+          "title": "日本共産党綱領",
+          "published_at": "2020-01-18",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://www.jcp.or.jp/activity/kiyaku/",
+          "title": "日本共産党規約",
+          "published_at": "2000-11-24",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://www.jcp.or.jp/web_info/",
+          "title": "入党のご案内",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://www.jcp.or.jp/web_policy/16323.html",
+          "title": "2026総選挙政策アピール 重点政策",
+          "published_at": "2026-01-21",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://www.jcp.or.jp/web_policy/16323.html",
+          "title": "2026総選挙政策アピール 重点政策",
+          "published_at": "2026-01-21",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "現行綱領の日付は2020年1月18日、規約の日付は2000年11月24日で、いずれも2年以上前。トップページは綱領一部改定案として https://www.jcp.or.jp/report/19764/ （タイトルは『第10回中央委員会総会』）へリンクしている。現行綱領の本文ページとは別なので platform には入れていない。企業・団体献金と政治資金パーティーの記載は2026総選挙政策ページ内にあり、独立した特設ページは確認できなかった。"
+    },
+    {
+      "party_id": "inochi",
+      "name": "いのちの党",
+      "platform": [
+        {
+          "url": "https://inochinoto.jp/determination/",
+          "title": "綱領・規約",
+          "published_at": "2026-08-06",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://inochinoto.jp/determination/",
+          "title": "綱領・規約",
+          "published_at": "2026-08-06",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://inochinoto.jp/policy/",
+          "title": "いのちの党 基本政策",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://inochinoto.jp/wp-content/uploads/2026/10/いのちの党-基本政策-1.pdf",
+          "title": "いのちの党 基本政策（PDF）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://inochinoto.jp/policy/#7-1",
+          "title": "いのちの党 基本政策（政治改革）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "綱領と規約は同一ページ。規約附則の最新は令和8年8月6日。基本政策ページは、前身のれいわ新選組が2024年9月にまとめた基本政策を踏襲していると明記している。PDFは2026年10月配下にある。政治改革・企業団体献金の記述は基本政策の第7章。トップがリンクする旧ドメインの2026年衆院選サイト（shu51.reiwa-shinsengumi.com）はTLSエラーで本文を確認できなかったため未掲載。"
+    },
+    {
+      "party_id": "sdp",
+      "name": "社会民主党",
+      "platform": [
+        {
+          "url": "https://sdp.or.jp/principle/",
+          "title": "平和・自由・平等・共生の理念",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://sdp.or.jp/declaration/",
+          "title": "社会民主党宣言",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://sdp.or.jp/party_rules/",
+          "title": "社会民主党党則",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://sdp.or.jp/join/",
+          "title": "党員募集",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://sdp.or.jp/2026manifesto/",
+          "title": "第51回衆議院選挙 公約",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://sdp.or.jp/wp-content/uploads/2026/01/71f84bd2f061b86553936e7a1a83f376.pdf",
+          "title": "衆院選挙公約2026（PDF）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://sdp.or.jp/policies/",
+          "title": "基本政策 地域から実現―社民党が取り組む5つの課題",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://sdp.or.jp/statement/kane/",
+          "title": "「政治とカネ」問題への社会民主党の見解",
+          "published_at": "2024-04-09",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "理念・宣言・党則のページに制定日または改正日の明示は確認できなかった。基本政策ページからリンクされているPDFは2023年の統一地方選マニフェストで、2年以上前。最新の国政選挙公約は第51回衆院選公約。政治とカネの見解は2024年4月9日で、2年以上前。それより新しい独立した見解ページはナビゲーション上で確認できなかった。"
+    },
+    {
+      "party_id": "mirai",
+      "name": "チームみらい",
+      "platform": [
+        {
+          "url": "https://team-mir.ai/",
+          "title": "チームみらい（ミッション・ビジョン・バリュー）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://team-mir.ai/policies/rules",
+          "title": "チームみらい 規約",
+          "published_at": "2026-07-18",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://team-mir.ai/policies/membership",
+          "title": "党員規約",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://policy.team-mir.ai/",
+          "title": "声が届くマニフェスト",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://team-mir.ai/support/donation",
+          "title": "ご寄付に関するご案内",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://marumie.team-mir.ai/o/team-mirai/2026",
+          "title": "政党・チームみらいの収支（まる見え政治資金）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "独立した綱領ページはなく、トップページのミッション・ビジョン・バリューを理念として確認した。党規約は2025年4月30日制定、最新改正は2026年7月18日。寄付案内は日本国籍の個人に限り、法人・団体は受け付けないと明記している。公式サイトの『みらいまる見え政治資金』は2026年の収支ページへ開いた。トップには企業・団体献金0円の表示もある。"
+    },
+    {
+      "party_id": "hoshu",
+      "name": "日本保守党",
+      "platform": [
+        {
+          "url": "https://hoshuto.jp/declaration/",
+          "title": "日本保守党 結党宣言",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://hoshuto.jp/regulation/",
+          "title": "党規約と綱領",
+          "published_at": "2025-03-31",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://hoshuto.jp/regulation/",
+          "title": "党規約と綱領",
+          "published_at": "2025-03-31",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://hoshuto.jp/regulation2/",
+          "title": "党員規約",
+          "published_at": "2023-10-17",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://hoshuto.jp/join/",
+          "title": "党員になる",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://hoshuto.jp/policy/",
+          "title": "日本保守党の重点政策項目",
+          "published_at": "2026-08-06",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [],
+      "notes": "党規約と綱領は同一ページ。本文の日付は令和5年9月1日、令和5年10月17日、令和7年3月31日。党員規約は令和5年10月17日で、2年以上前。結党宣言ページに日付は確認できなかった。重点政策は2026年8月6日改訂で、政党交付金の引き下げと資金管理団体の世襲禁止を含む。企業・団体献金または政治資金パーティーに関する独立した公式見解ページは、公式サイトのナビゲーションとサイト内検索では確認できなかった。"
+    },
+    {
+      "party_id": "chudo",
+      "name": "中道改革連合",
+      "platform": [
+        {
+          "url": "https://craj.jp/party/platform/",
+          "title": "綱領",
+          "published_at": "2026-01-15",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [
+        {
+          "url": "https://craj.jp/party/rules/",
+          "title": "規約",
+          "published_at": "2026-01-15",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "policy": [
+        {
+          "url": "https://craj.jp/party/policies/",
+          "title": "基本政策",
+          "published_at": "2026-01-15",
+          "checked_at": "2026-12-01"
+        },
+        {
+          "url": "https://craj.jp/static/downloads/craj_policies-2026-text_20260122.pdf",
+          "title": "2026主要政策パンフレット（テキスト版PDF）",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "political_funds": [
+        {
+          "url": "https://craj.jp/election2026/policies/reform/",
+          "title": "第5の柱 不断の政治改革と選挙制度改革",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "notes": "清算手続き中。サイトに残る綱領・規約・基本政策の日付は2026年1月15日。衆院選2026の第5の柱に、企業・団体献金の受け手制限・上限規制と政治資金の透明化がある。基本政策にも同じ柱がある。2026年9月の分裂後に更新された新しい綱領・政策ページは確認できなかった。衆院選2026トップは選挙結果ページのため policy には入れていない。"
+    },
+    {
+      "party_id": "genzei",
+      "name": "減税日本・ゆうこく連合",
+      "platform": [
+        {
+          "url": "http://genzeiyukoku.jp/",
+          "title": "減税日本・ゆうこく連合",
+          "published_at": null,
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "rules": [],
+      "policy": [],
+      "political_funds": [],
+      "notes": "公式サイトはHTTPの単一ページで、別ページへの実質的な導線は確認できなかった。ページ内に『日本独立』『日本再興』『日本救出』を根幹の理念とする文章と、結党の挨拶、2026年衆院選の候補者名簿がある。党則、政策集、政治資金に関する別ページはない。ページ上で確認できた最新の予定は1月31日と2月1日のテレビ出演で、それ以降の更新日は確認できなかった。テンプレート由来の英語の連絡先表記が残っている。"
+    }
+  ]
+}
