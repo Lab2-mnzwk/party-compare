@@ -1,0 +1,268 @@
+[
+  {
+    "party": "ldp",
+    "item": "M05",
+    "summary": "国会に政治資金を監査する第三者機関を置く法案を出した。一般に公開しない支出は、その機関の監査で適正を担保するとしている。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/information/209591.html",
+        "title": "政治改革の前進へ徹底審議",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2024-12-13",
+        "excerpt": "政治資金を監査する第三者機関を国会に設置する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年12月13日の党ニュース。提出したのは国会法改正案と政治資金委員会法案で、機関名は「政治資金監査委員会」。外交上の秘密などを理由に一般公開しない「公開方法工夫支出」の領収書写しを監査する役割として説明している。政治資金全体の監視委員会とは別の設計である。2025〜2026年のJファイルや党ニュースに、この機関の新しい再掲は確認できなかった。2年以上前。"
+  },
+  {
+    "party": "ishin",
+    "item": "M05",
+    "summary": "形骸化した登録監査人に代わり、権限と第三者性のある包括的なチェック機関を創設する。八策2026は外部監査の強化と記す。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/taiko/",
+        "title": "維新版政治改革大綱",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2024-01-29",
+        "excerpt": "第三者性をもった包括的なチェック機関を創設"
+      },
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "外部監査の強化など、政治資金の透明化"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "大綱の日付はページ上「令和6年1月29日」で、2年以上前。登録政治資金監査人は形式的だとして、権能と第三者性のある機関の創設を書いている。八策2026に制定日はなく、第三者機関の創設は繰り返さず「外部監査の強化」と記す。創設を撤回する記述は確認できなかった。資金調達のあり方を検討する有識者会議は、監視機関とは別の話なので根拠にしていない。"
+  },
+  {
+    "party": "minkai",
+    "item": "M05",
+    "summary": "規約は党の会計監査までで、政治資金を監視する独立した第三者機関の設置には触れていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d）の規約第31条は党の決算を監査する会計監査で、外部の専門家を補助に委嘱できるとする。政治資金監視委員会など独立機関の設置は書かれていない。綱領第5の柱は政治資金の透明化までである。"
+  },
+  {
+    "party": "cdp",
+    "item": "M05",
+    "summary": "政治資金を監督する独立の第三者機関を国会に設置する。登録監査人の対象も、政党本部や支部などに広げる。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/visions/policies2025/10",
+        "title": "政策集2025「選挙・政治改革」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政治資金を監督する独立の第三者機関を国会に設置します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策集2025の選挙・政治改革ページ。制定日の記載は確認できなかった。同じ項目に、登録政治資金監査人の対象へ政党本部・支部と政治資金団体を加え、収入も監査する記述がある。機関の委員構成や個別権限の明細はこのページにはない。"
+  },
+  {
+    "party": "komei",
+    "item": "M05",
+    "summary": "政治資金全体を監視する独立性と専門性のある第三者機関として、政治資金監視委員会の設置を主張している。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/content/p415544/",
+        "title": "政治改革",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-04-30",
+        "excerpt": "政治資金全般を監視する独立性、専門性のある第三者機関"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2025年4月30日の政治改革ページ。2026年1月までに設置が決まっているとし、制度設計の法律を与野党協議でリードすると書いている。委員の人数や任命手続の明細はこのページにはない。2026年12月時点で設置の完了を記した新しい党ページは確認できなかった。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M05",
+    "summary": "政治資金監視委員会の設置法案を成立させ、第三者機関が継続して政治資金を監視するとしている。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/policies/specifics/specifics5",
+        "title": "政策各論5. 「正直な政治」をつらぬく（令和の政治改革）",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政治資金監視委員会設置法案を成立させ"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策各論5に制定日は確認できなかった。同じ節は「第三者機関による不断の監視」と書く。委員の構成や権限の明細はこのページにはない。2024年12月10日の提出記事（https://new-kokumin.jp/news/diet/20241210_1）は公明党との共同提出で、2年以上前。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M05",
+    "summary": "既に受けている外部監査をより厳しくするならやるべきだと述べ、新しい独立機関の設置は述べていない。",
+    "position_tag": "既存枠組み強化・慎重",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/2020/news/11484/",
+        "title": "令和6年5月22日 定例記者会見",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2024-06-08",
+        "excerpt": "外部監査を受けているが、それをより厳しいもの"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年6月8日掲載の5月22日記者会見報告で、2年以上前。チェック機能の強化は、現行の外部監査をより厳しくする話で、独立機関の権限や構成は述べていない。2026年政策カタログに政治資金監視委員会の語は確認できなかった。撤回する新しい資料もなかった。"
+  },
+  {
+    "party": "jcp",
+    "item": "M05",
+    "summary": "収支のチェックは第三者機関ではなく国民が行うべきだとし、政治資金監視委員会の設置に反対した。",
+    "position_tag": "反対",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16505.html",
+        "title": "自民党と裏金問題、企業・団体献金全面禁止、政党助成金廃止",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01",
+        "excerpt": "政治資金の収支をチェックするのは第三者機関ではなく国民です"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年1月の政策ページ。国民・公明提出の政治資金監視委員会設置には反対したと書き、監査のお墨付きやルール作りの丸投げになると批判している。同じページは、収支報告書を速やかに国民へ公開することを対案としている。"
+  },
+  {
+    "party": "inochi",
+    "item": "M05",
+    "summary": "前身のれいわ新選組として、独立した政府機関である三条委員会を創設するよう国会で求めた。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://kokkai.ndl.go.jp/simple/detail?minId=121604575X00220241210",
+        "title": "衆院政治改革特別委員会（第216回国会）高井崇志議員",
+        "publisher": "国会会議録検索システム",
+        "source_type": "主張",
+        "published_at": "2024-12-10",
+        "excerpt": "独立した政府機関、三条委員会の創設"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年12月10日の発言で、年次が2024年のため検証上2年以上前の警告対象。公正取引委員会型の三条委員会を求めている。現行の基本政策（https://inochinoto.jp/policy/）に政治資金の第三者機関はなかった。旧サイトの2024年12月17日声明（https://reiwa-shinsengumi.com/comment/22595/）はSSLエラーで本文を開けなかった。検索上は、国会が委員を選ぶ設置法案への反対が記されているが、本文未確認のため根拠にはしていない。"
+  },
+  {
+    "party": "sdp",
+    "item": "M05",
+    "summary": "収支の透明化のため外部監査を義務化するとしており、独立機関の権限や構成は書いていない。",
+    "position_tag": "既存枠組み強化・慎重",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/statement/kane/",
+        "title": "「政治とカネ」問題への社会民主党の見解",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2024-04-09",
+        "excerpt": "また外部監査を義務化する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年4月9日の見解で、2年以上前。独立した第三者機関の設置、権限、構成は書かれていない。2026年衆院選公約（https://sdp.or.jp/2026election/）にも該当記述は確認できなかった。機関紙の2024年6月28日主張（https://sdp.or.jp/sdp-paper/shuchou-20/）は、改正法が第三者機関を検討に委ねたことを批判するが、自党の設置案ではない。"
+  },
+  {
+    "party": "mirai",
+    "item": "M05",
+    "summary": "公式の政策は自党の収支公開と会計ルールの見直しまでで、独立した監視機関の設置には触れていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "マニフェスト（https://policy.team-mir.ai/policies/digital-democracy）はまる見え政治資金、複式簿記、発生主義を掲げる。政治資金監視委員会など独立機関の設置は書かれていない。議員誓約の監査協力は党内の手続である。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M05",
+    "summary": "規約は党の会計監査人による監査までで、政治資金の独立した監視機関の設置は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約（https://hoshuto.jp/regulation/）第9章は、会計年度ごとに収支報告を作成し会計監査人の監査を受けるとする。重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）に政治資金監視委員会の語はなかった。"
+  },
+  {
+    "party": "chudo",
+    "item": "M05",
+    "summary": "政治資金を毎年チェックする独立性の高い政治資金監視委員会の制度設計を急ぎ、設置するとしている。",
+    "position_tag": "独立機関設置に賛成",
+    "sources": [
+      {
+        "url": "https://craj.jp/election2026/policies/reform/",
+        "title": "第5の柱 不断の政治改革と選挙制度改革",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "独立性の高い第三者機関（政治資金監視委員会）"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "衆院選2026の第5の柱。ページに制定日の記載は確認できなかった。対象は国会議員関係政治団体で、毎年チェックすると書く。委員の構成や個別権限の明細はない。2026年9月の分裂後に更新された新しい方針は確認できなかった。清算手続き中。"
+  },
+  {
+    "party": "genzei",
+    "item": "M05",
+    "summary": "公式サイトに、政治資金を監視する独立した第三者機関についての記述はなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、第三者機関、監査、政治資金の語はなかった。2026年1月末以降更新停止のため、未記載のままとした。"
+  }
+]
