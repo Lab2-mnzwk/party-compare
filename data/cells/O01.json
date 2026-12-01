@@ -1,0 +1,335 @@
+[
+  {
+    "party": "ldp",
+    "item": "O01",
+    "summary": "総裁は党所属国会議員、党員、自由国民会議会員、国民政治協会会員の投票で公選する。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://storage.jimin.jp/pdf/aboutus/organization.pdf",
+        "title": "自由民主党 機構図・党則（総裁公選規程）",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2025-03-09",
+        "excerpt": "党所属国会議員、党員、自由国民会"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "機構図・党則のページは令和7年3月9日現在。総裁公選規程は、党員等の投票を都道府県ごとに集計し、党所属国会議員数と同じ票数になるよう算定する。過半数が出なければ、国会議員と都道府県各1票で決選する。党則には、任期中に総裁が欠けた場合の原則は公選だが、例外として両院議員と都道府県支部連合会代表を選挙人とする定めもある。"
+  },
+  {
+    "party": "ishin",
+    "item": "O01",
+    "summary": "任期満了時は特別党員が代表選の実施を決め、実施となれば一般党員と特別党員の電子投票で選ぶ。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/about/agreement/",
+        "title": "党規約",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2026-03-21",
+        "excerpt": "党員による電子投票で代表を選出することを原則とし"
+      },
+      {
+        "url": "https://o-ishin.jp/about/agreement/",
+        "title": "党規約",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2026-03-21",
+        "excerpt": "継続して前２年の党費を納入した一般党員"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約附則は令和8年3月21日党大会。投票権は、継続して前2年の党費を納めた一般党員と特別党員。実施しない議決のときの扱い（現職の継続など）は、確認した条文の範囲では読み取れなかった。代表が欠けたときは、常任役員会の決定に基づき代表選挙または党大会の議決で決める。候補者は特別党員に限る。実施の細目は代表選挙規則に委ねている。"
+  },
+  {
+    "party": "minkai",
+    "item": "O01",
+    "summary": "代表選挙規則は検討中で、成案までは執行役員会が選出手続きを定める。欠員時は議員総会でも選べる。",
+    "position_tag": "その他",
+    "sources": [
+      {
+        "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+        "title": "民主改革の会 基本情報（2026年10月現在）",
+        "publisher": "民主改革の会",
+        "source_type": "主張",
+        "published_at": "2026-09-17",
+        "excerpt": "代表の選出に関する手続きは、執行役員会にて定める。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約本文は代表選出を代表選挙規則に委ね、立候補者が1人のときは党大会または議員総会の承認で選挙に代える。附則は、規則の成案まで手続きを執行役員会が定めるとする。党員投票の有無は成案前のため規約上は未確定。文書の日付は2026年9月17日。"
+  },
+  {
+    "party": "cdp",
+    "item": "O01",
+    "summary": "任期満了の代表選では、党員・協力党員、地方議員、国会議員、公認候補予定者が投票する。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/about/byelaw_presidential-election",
+        "title": "立憲民主党代表選挙規則",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2025-02-12",
+        "excerpt": "党員および協力党員は、全国を単位として郵便投票"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "代表選挙規則は2025年2月12日改訂。党員・協力党員と地方議員のポイントは、国会議員総数の2倍と公認候補予定者総数の和の2分の1ずつで、ドント方式で配分する。国会議員票は得票数の2倍。過半数が出なければ上位2人の決選で、決選の有権者は国会議員、公認候補予定者、県連代議員各1人。2025年9月11日改正の規約附則には、代表選挙規則を検討委員会で成案とする文言が残る。手続きの中身は掲載中の代表選挙規則に拠った。"
+  },
+  {
+    "party": "komei",
+    "item": "O01",
+    "summary": "全国大会の代議員が投票で代表を1人選ぶ。代議員には国会議員と都道府県本部の選出者が含まれる。",
+    "position_tag": "国会議員・代議員中心",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/wp-content/uploads/20261003_Constitution.pdf",
+        "title": "公明党規約（2026年10月3日）",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2026-10-03",
+        "excerpt": "全国大会は、代表一名を選出する。"
+      },
+      {
+        "url": "https://www.komei.or.jp/wp-content/uploads/20261003_Constitution.pdf",
+        "title": "公明党規約（2026年10月3日）",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2026-10-03",
+        "excerpt": "国会議員、都道府県本部で選出する者"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約PDFは規約ページから2026年10月3日版として公開されている。選出方法は投票による選挙で、候補が1人なら出席代議員の過半数の信任で足りる。任期途中の欠員は、中央幹事会が後任候補を推薦し全国大会が信任する。実施細則は別に定めるとあり、党員の直接投票を定める条文は確認できなかった。"
+  },
+  {
+    "party": "dpfp",
+    "item": "O01",
+    "summary": "任期満了の代表選は党員・サポーター、地方議員、国会議員が投票し、党員・サポーターは郵便または電子投票とする。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/about/protocol4",
+        "title": "規約・規則④代表選規則",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-03-11",
+        "excerpt": "党員・サポーターは、所属する総支部にかかわらず、全国を単位として郵便投票"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "代表選規則の本文に2026年3月11日改正とある。党員・サポーターと地方議員のポイントは、それぞれ党所属国会議員総数とし、ドント方式で配分する。同じ条に党員・サポーターの投票のウェイトは2対1とあるが、どちらを2とするかの明示はなかった。規約は、欠員時に党員投票の期間を確保できないと判断すれば、臨時党大会または両院議員総会で選出できると定める。規約本文の改正日は2023年2月8日で、手続きはより新しい代表選規則に拠った。"
+  },
+  {
+    "party": "sanseito",
+    "item": "O01",
+    "summary": "代表は常任役員会（ボード）の過半数で選任する。可否同数のときは全国代表者会議の過半数で決する。",
+    "position_tag": "執行部・大会選出",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/about/",
+        "title": "参政党とは？（党規約）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2026-03-08",
+        "excerpt": "代表は、ボードの過半数の決議をもって選任する。"
+      },
+      {
+        "url": "https://sanseito.jp/about/",
+        "title": "参政党とは？（党規約）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2026-03-08",
+        "excerpt": "全国代表者会議の過半数をもって決する。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約末尾の日付は令和8年3月8日。代表と副代表はボードメンバーから選ぶ。党員による代表投票の定めは、確認した規約本文にはなかった。"
+  },
+  {
+    "party": "jcp",
+    "item": "O01",
+    "summary": "党大会が中央委員会を選び、中央委員会が幹部会委員長と書記局長を選出する。",
+    "position_tag": "執行部・大会選出",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/activity/kiyaku/",
+        "title": "日本共産党規約",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2000-11-24",
+        "excerpt": "幹部会委員長、幹部会副委員長若干名、書記局長を選出する"
+      },
+      {
+        "url": "https://www.jcp.or.jp/activity/kiyaku/",
+        "title": "日本共産党規約",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2000-11-24",
+        "excerpt": "中央委員会を選出する。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約ページは2000年11月24日の第22回大会改定とあり、2年以上前。より新しい規約本文は確認できなかった。党首という役職名はなく、中央委員会が選ぶ幹部会委員長が対外的に党を代表する定めになっている。"
+  },
+  {
+    "party": "inochi",
+    "item": "O01",
+    "summary": "代表選では国会議員らに加えオーナーズとフレンズも投票する。フレンズ全体の配分は一票である。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/byelaw_reiwa-election/",
+        "title": "代表選挙規則",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": "2025-12-05",
+        "excerpt": "オーナーズは、全国を単位としてインターネット投票"
+      },
+      {
+        "url": "https://inochinoto.jp/byelaw_reiwa-election/",
+        "title": "代表選挙規則",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": "2025-12-05",
+        "excerpt": "フレンズに配分される票は、フレンズ全体で一票とする。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "有権者は党所属国会議員と党役員、最高顧問、顧問、役員会承認者、予定候補者、地方議員、登録中のオーナーズとフレンズ。オーナーズ票は、国会議員・党役員・最高顧問の総数から1を引いて2分の1にした数を得票で按分する。決選の有権者は党所属国会議員、党役員、最高顧問に限る。最新の附則は令和7年12月5日実施。ページ名に旧党名が残る。"
+  },
+  {
+    "party": "sdp",
+    "item": "O01",
+    "summary": "党首は党員の投票で選ぶ。選挙できないときは全国大会または全国代表者会議で選出できる。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/party_rules/",
+        "title": "社会民主党党則",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2022-03-20",
+        "excerpt": "党首は党員の投票により選挙する。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "党則ページに列挙された改正日の最新は2022年3月20日施行で、2年以上前。それより新しい党則ページは確認できなかった。やむを得ず選挙できない場合は全国大会または全国代表者会議で選出でき、全国代表者会議で選んだときは全国大会の承認を要する。実施の細目は別に定める規則によるとある。"
+  },
+  {
+    "party": "mirai",
+    "item": "O01",
+    "summary": "レギュラーとプレミアムの党員に党首選の投票権がある。緊急時は執行役員会が後任を選任できる。",
+    "position_tag": "党員投票あり",
+    "sources": [
+      {
+        "url": "https://team-mir.ai/policies/membership",
+        "title": "党員規約",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "党首選における投票"
+      },
+      {
+        "url": "https://team-mir.ai/policies/rules",
+        "title": "チームみらい 規約",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": "2026-07-18",
+        "excerpt": "緊急を要する場合には、執行役員会においてその後任を選任することができる。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "党規約は党首を別に定める党首選挙規則で選出するとし、最新改正は2026年7月18日。党首選挙規則の本文は、公式サイトの規約一覧では確認できなかった。党員規約ではレギュラーとプレミアムの参画事項に党首選の投票があり、スターターの列挙にはない。配点や国会議員票の有無は未確認。党員規約ページに制定日の記載は確認できなかった。"
+  },
+  {
+    "party": "hoshu",
+    "item": "O01",
+    "summary": "任期途中で代表が退任したときは、幹事会が代表を選出する。任期満了時の選び方は規約にない。",
+    "position_tag": "執行部・大会選出",
+    "sources": [
+      {
+        "url": "https://hoshuto.jp/regulation/",
+        "title": "党規約と綱領",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2023-09-01",
+        "excerpt": "任期途中で代表が退任した場合は、第８章に定める幹事会で代表を選出する。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "選出の定めは第6章にあり、規約の施行日は令和5年9月1日で2年以上前。ページ上のその後の改正は第4章（令和5年10月17日）と第9章（令和7年3月31日）で、第6章の選び方を更新した記載は確認できなかった。代表の任期は4年、その他の役員は代表が任命する。党大会は全党員が参加資格を持つが、代表を選ぶ機関とは書かれていない。幹事会は代表、副代表、事務総長が出席する。"
+  },
+  {
+    "party": "chudo",
+    "item": "O01",
+    "summary": "代表選挙規則は検討中で、成案までは執行役員会が選出手続きを定める。欠員時は両院議員総会でも選べる。",
+    "position_tag": "その他",
+    "sources": [
+      {
+        "url": "https://craj.jp/party/rules/",
+        "title": "規約",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "代表の選出に関する手続きは、執行役員会にて定める。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約は2026年1月15日施行。本文は代表選出を代表選挙規則に委ね、立候補者が1人のときは党大会または両院議員総会の承認で選挙に代える。附則は規則の成案まで手続きを執行役員会が定める。党員投票の有無は成案前のため未確定。清算手続き中で、2026年9月の分裂後に更新された規約は確認できなかった。"
+  },
+  {
+    "party": "genzei",
+    "item": "O01",
+    "summary": "公式サイトは共同代表の氏名を掲げているが、選出の手続きや投票の有無は記載していない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイト http://genzeiyukoku.jp/ を確認した。共同代表として原口一博・河村たかしの氏名はあるが、党則や代表の選出手続きはなく、党員投票の有無も記載されていない。2026年1月末以降の更新は確認できなかった。"
+  }
+]
