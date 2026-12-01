@@ -1,0 +1,303 @@
+[
+  {
+    "party": "ldp",
+    "item": "P05",
+    "summary": "自衛隊の明記、緊急事態対応、合区解消、教育の充実の4項目を中心に、憲法改正の実現を掲げている。",
+    "position_tag": "9条改正賛成",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/policy/kouyaku/",
+        "title": "公約（テキスト版）",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "①自衛隊の明記、②緊急事態対応、③合区解消・地方公共団体、④教育の充実"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公約テキストに「9条」の文字はない。4項目の第1が自衛隊の明記で、改正の実現に向けて国民への説明を進めるとあるため、9条改正賛成とした。"
+  },
+  {
+    "party": "ishin",
+    "item": "P05",
+    "summary": "憲法9条2項の削除と集団的自衛権の全面容認、国防軍の明記を含む改正を掲げている。",
+    "position_tag": "9条改正賛成",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2025-10-20",
+        "excerpt": "①憲法9条2項を削除による集団的自衛権行使の全面容認"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ箇所に、自衛権、国防軍、文民統制、軍事裁判所の明記と、緊急事態条項の創設がある。日付は令和7年10月20日。原文は「削除による」とある。"
+  },
+  {
+    "party": "minkai",
+    "item": "P05",
+    "summary": "第4の柱で憲法改正論議の深化を掲げているが、9条を改正するかの結論は書かれていない。",
+    "position_tag": "議論容認・慎重",
+    "sources": [
+      {
+        "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+        "title": "民主改革の会 基本情報（2026年10月現在）",
+        "publisher": "民主改革の会",
+        "source_type": "主張",
+        "published_at": "2026-09-17",
+        "excerpt": "現実的な外交・防衛政策と憲法改正論議の深化"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "見出しは憲法改正論議の深化だが、続く本文は専守防衛と日米同盟の記述で、改正項目や9条の賛否はない。論議を掲げるにとどまるため、議論容認・慎重とした。"
+  },
+  {
+    "party": "cdp",
+    "item": "P05",
+    "summary": "自民党の9条改正案と自衛隊明記の追加には反対し、憲法を一切改定しない立場も採らないとしている。",
+    "position_tag": "議論容認・慎重",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/visions/policies2025/29",
+        "title": "立憲民主党 政策集2025「憲法」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "自民党の9条改正案は、平和主義を空文化させるもので、反対します。"
+      },
+      {
+        "url": "https://cdp-japan.jp/visions/policies2025/29",
+        "title": "立憲民主党 政策集2025「憲法」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "日本国憲法を一切改定しないという立場は採らない。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "9条を残した自衛隊明記の追加にも反対している。一方で、権利拡充に寄与する改定は議論・検討するとしており、改正反対の一括りではないため、議論容認・慎重とした。"
+  },
+  {
+    "party": "komei",
+    "item": "P05",
+    "summary": "平和国家としての歩みを見失うような9条改正の論議には、危うさがあるとしている。",
+    "position_tag": "議論容認・慎重",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p461800/",
+        "title": "【主張】きょう憲法公布日 自維がめざす9条改正の危うさ",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-11-03",
+        "excerpt": "これまでの平和国家としての歩みを見失うような9条論議には危うさを禁じ得ない。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策一覧（https://www.komei.or.jp/komeipolicy/）には憲法改正の記述がなかった。2025年11月3日の党公式主張は、自民・維新の9条改正を危ういとする。党独自の改正項目や、改正そのものの全面反対は、この記事にはないため、議論容認・慎重とした。"
+  },
+  {
+    "party": "dpfp",
+    "item": "P05",
+    "summary": "緊急事態条項の憲法改正条文案を示し、国会機能の維持を改正の内容にしている。",
+    "position_tag": "改正賛成（9条以外中心）",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/policies/constitution",
+        "title": "政策：憲法",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "緊急事態条項について定めた憲法改正条文案"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "現行の憲法ページに、9条を改正するかの結論はない。掲載の中心は緊急事態条項（国会議員の任期延長その他の国会機能維持）のため、改正賛成（9条以外中心）とした。"
+  },
+  {
+    "party": "sanseito",
+    "item": "P05",
+    "summary": "占領下で作られた憲法を、国民が自分たちで一からつくる創憲を進めている。",
+    "position_tag": "改正賛成（9条以外中心）",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/political_measures_2026/specific_policies/",
+        "title": "参政党の政策カタログ一覧",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "憲法を自分たちで一からつくる「創憲」を行っている。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "9条を改正するか残すかの一文は確認できなかった。憲法を一からつくる創憲を推進し、行き過ぎた緊急事態条項には反対している。9条を中心とした改正案ではないため、改正賛成（9条以外中心）とした。"
+  },
+  {
+    "party": "jcp",
+    "item": "P05",
+    "summary": "憲法9条を守り抜き、改憲の動きは許さないとしている。",
+    "position_tag": "反対（護憲）",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "憲法9条を守り抜き、改憲策動を許しません。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ政策に、改憲策動に断固反対するともある。"
+  },
+  {
+    "party": "inochi",
+    "item": "P05",
+    "summary": "自民党の改憲4項目は必要ないとし、憲法9条の現行条文を維持するとしている。",
+    "position_tag": "反対（護憲）",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "現行法の運用や改正で実施可能であり、改憲は必要ない"
+      },
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "現行の条文は維持する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "維持するとした現行の条文は、憲法9条を指している。緊急事態条項の新設は行わないともある。"
+  },
+  {
+    "party": "sdp",
+    "item": "P05",
+    "summary": "2026年衆院選の公約で、平和憲法を守ることを掲げている。",
+    "position_tag": "反対（護憲）",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/sdp-paper/kouyaku-3/",
+        "title": "衆院選の公約を発表",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2026-01-25",
+        "excerpt": "平和憲法を守る"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "機関紙「社会新報」2026年1月25日の公約発表記事の見出しに、平和憲法を守ることが挙がっている。基本政策ページには改正の賛否の本文がなかった。"
+  },
+  {
+    "party": "mirai",
+    "item": "P05",
+    "summary": "国民主権、基本的人権、平和主義を堅持しつつ、改正も視野に内容を検討するとしている。",
+    "position_tag": "議論容認・慎重",
+    "sources": [
+      {
+        "url": "https://policy.team-mir.ai/policies/other-important-fields",
+        "title": "その他重要分野（憲法）",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "時代の変化に合わせて改正も視野に内容の検討を行う"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ項目に、国民主権、基本的人権の尊重、平和主義を堅持するとある。9条を改正するかの結論は書かれていないため、議論容認・慎重とした。"
+  },
+  {
+    "party": "hoshu",
+    "item": "P05",
+    "summary": "憲法9条2項を削除し、自衛のための実力組織の保持を明記する改正を掲げている。",
+    "position_tag": "9条改正賛成",
+    "sources": [
+      {
+        "url": "https://hoshuto.jp/policy/",
+        "title": "日本保守党の重点政策項目",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2026-08-06",
+        "excerpt": "憲法９条改正（２項削除、自衛のための実力組織保持明記）"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策の改正日は2026年8月6日。9条と2項の数字は全角。"
+  },
+  {
+    "party": "chudo",
+    "item": "P05",
+    "summary": "憲法の基本原理を堅持した上で、自衛隊の憲法上の位置付けなどを国会で議論するとしている。",
+    "position_tag": "議論容認・慎重",
+    "sources": [
+      {
+        "url": "https://craj.jp/party/policies/",
+        "title": "基本政策",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "自衛隊の憲法上の位置付けなどの国会での議論"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ文に、立憲主義と憲法の基本原理を堅持した上で、責任ある憲法改正論議を深めるとある。9条改正の成案は示していないため、議論容認・慎重とした。日付は令和8年1月15日。"
+  },
+  {
+    "party": "genzei",
+    "item": "P05",
+    "summary": "公式サイトの単一ページに、憲法改正についての記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、憲法改正、改憲、9条、護憲の語はなかった。"
+  }
+]
