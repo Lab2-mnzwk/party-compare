@@ -79,6 +79,18 @@ function Fetch-UrlInfo([string]$url) {
   if ($urlCache.ContainsKey($url)) { return $urlCache[$url] }
   $info = @{ ok = $false; status = 0; isPdf = $false; text = ""; error = "" }
   try {
+    if ($url -match '\.pdf(\?.*)?$') {
+      try {
+        $head = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -TimeoutSec 15 -Headers @{'User-Agent' = 'Mozilla/5.0 (compatible; party-compare-validator/1.0)'}
+        $info.ok = $true
+        $info.status = [int]$head.StatusCode
+        $info.isPdf = $true
+        $urlCache[$url] = $info
+        return $info
+      } catch {
+        # Fallback to GET if server disallows HEAD
+      }
+    }
     $res = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 15 -Headers @{'User-Agent' = 'Mozilla/5.0 (compatible; party-compare-validator/1.0)'}
     $info.ok = $true
     $info.status = [int]$res.StatusCode
@@ -215,8 +227,8 @@ foreach ($file in $targetFiles) {
         }
       }
 
-      if (-not $AllowVerified -and ($propNames -contains 'verifier') -and $null -ne $row.verifier -and [string]$row.verifier -ne "") {
-        $errors.Add("[$partyId] Field 'verifier' must be null in Phase 1")
+      if ($propNames -contains 'verifier' -and $null -ne $row.verifier -and [string]::IsNullOrWhiteSpace([string]$row.verifier)) {
+        $errors.Add("[$partyId] Field 'verifier' must be null or a non-empty verifier identifier")
       }
 
       if ($st -eq 'needs_check' -and ($propNames -contains 'notes') -and [string]::IsNullOrWhiteSpace([string]$row.notes)) {
