@@ -1,0 +1,365 @@
+[
+  {
+    "party": "ldp",
+    "item": "M01",
+    "summary": "企業・団体献金は禁止せず公開を優先する。受け手となる支部は党本部が指定し、制度全体は2027年9月までに検討するとしている。",
+    "position_tag": "規制強化（存続）",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/policy/jfile/detail_905.html",
+        "title": "政治改革・党改革（Jファイル2026）",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政治資金については、「禁止よりも公開」の考えのもと"
+      },
+      {
+        "url": "https://www.jimin.jp/news/information/211913.html",
+        "title": "連立合意実行へ協議進める 衆院議員定数削減で政治制度改革本部",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2025-11-25",
+        "excerpt": "企業・団体献金の受け手となる支部を政党本部が指定する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "Jファイル2026は禁止より公開を掲げ、企業・団体献金などのあり方を国会の有識者会議で検討し2027年9月30日までに結論を得るとしている。ページに制定日の記載は確認できなかった。2025年11月25日の政治制度改革本部は、受け手となる支部を党本部が指定する案と、公開基準を5万円まで下げる修正案の国会提出を了承した。禁止ではなく、受け手と公開を強めて存続させる立場と読んだ。"
+  },
+  {
+    "party": "ishin",
+    "item": "M01",
+    "summary": "企業・団体・組合の献金は全面禁止を目指し、所属議員は企業・団体からの献金やパーティー券を受け取らない。政党支部を抜け穴にする構造も廃止対象としている。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "企業・団体・組合等による献金については"
+      },
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "所属議員は企業団体から献金・パーティー券を含む資金を一切受け取りません"
+      },
+      {
+        "url": "https://o-ishin.jp/taiko/",
+        "title": "維新版政治改革大綱",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政党支部が雨後の筍のように設立され"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "八策2026は全面禁止を目指すと記し、同じ箇所で所属議員は企業団体から献金やパーティー券を受け取らないとしている。ページ本文に制定日は確認できなかった。政治改革大綱は企業団体献金の完全廃止を掲げ、政党が受け取る例外を抜け穴に政党支部が増えたと述べている。大綱ページにも制定日は確認できなかった。両資料の方向は一致している。"
+  },
+  {
+    "party": "minkai",
+    "item": "M01",
+    "summary": "綱領は政治資金の透明化を掲げるが、企業・団体献金を禁止するか、規制して残すかは公式資料に書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d、2026年9月17日の綱領）の第5の柱は「政治資金の透明化を断行」までで、禁止・規制強化・存続の別はない。規約の企業・団体交流委員長は法人・団体との交流を統括する役職で、献金の可否は書いていない。2026年11月12日の階幹事長会見（https://note.com/drp_japan2026/n/n6224a70b40f1）は「企業・団体献金は我が方からも出しています」と述べるが、禁止法案か受け手規制法案かは明示していない。推測で区分しない。"
+  },
+  {
+    "party": "cdp",
+    "item": "M01",
+    "summary": "2026年11月の法案は、企業・団体献金の受け皿を党本部と都道府県連に限り、寄附額に上限を設ける内容である。",
+    "position_tag": "規制強化（存続）",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/news/20261125_0785",
+        "title": "「企業・団体献金規制強化法案」を公明党と共同で参院に提出",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2026-11-25",
+        "excerpt": "企業・団体献金の受け皿を政党本部と都道府県連に限定する"
+      },
+      {
+        "url": "https://cdp-japan.jp/article/20250319_8979",
+        "title": "「企業・団体献金禁止法案」を野党5党派で衆院に提出",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2025-03-20",
+        "excerpt": "政党本部・支部への企業・団体献金は引き続き認められ"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2025年3月19日提出・3月20日掲載の野党共同法案は、会社・労働組合等による寄附と政治資金パーティーの対価を全面禁止し、政党本部・支部への献金が残っていることを問題にしていた。2026年11月25日は公明党と共同で、受け皿を党本部と都道府県連に限定し寄附額に上限を設ける規制強化法案を参院提出した。新しい資料を採用し、全面禁止から受け皿限定・上限へ変わっている。"
+  },
+  {
+    "party": "komei",
+    "item": "M01",
+    "summary": "企業・団体献金を受けられる支部を、党が指定した都道府県単位の組織に限る規制強化法案を了承している。",
+    "position_tag": "規制強化（存続）",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p515708/",
+        "title": "企業献金の規制強化早く",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2026-11-11",
+        "excerpt": "政党が指定した各都道府県単位の組織（指定政党支部）に限る"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年11月10日の党合同会議が規制強化の政治資金規正法改正案を了承し、11月11日の党ニュースが内容を記している。献金を受けられる政党支部は指定した都道府県単位の組織に限り、献金は原則振り込みとする。全面禁止ではなく受け手を絞って残す内容。政治改革の特集（https://www.komei.or.jp/content/p415544/）は、政治家個人への企業・団体献金禁止を過去の実績として書いており、今回の支部限定とは別の記述である。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M01",
+    "summary": "企業・団体献金は全面禁止せず、受け取れる政党支部の限定と金額の上限で規制を強める法案を出している。",
+    "position_tag": "規制強化（存続）",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/policies/policy5",
+        "title": "5. 正直な政治をつらぬく（令和の政治改革）",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "「受け手規制」「献金上限規制」による徹底した透明性向上"
+      },
+      {
+        "url": "https://new-kokumin.jp/news/business/20260630_1",
+        "title": "議員立法「企業団体献金規制強化法案」を提出",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-06-30",
+        "excerpt": "会社等の寄附を受けることができる政党支部を制限する"
+      },
+      {
+        "url": "https://new-kokumin.jp/news/business/20261117_1",
+        "title": "国民民主党 代表定例会見（2026年11月17日）",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-11-17",
+        "excerpt": "企業団体献金そのものは政治を支えていく1つのコストとして全面禁止ではない"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策2026は受け手規制と献金上限規制を掲げる。ページに制定日の記載は確認できなかった。2026年6月30日の法案提出記事は、会社等の寄附を受けられる政党支部の制限と、同一政党等への寄附総額の制限を内容としている。2026年11月17日の代表会見は全面禁止ではないと述べ、多数の政党支部が事実上の個人の受け皿になっているとして受け手規制を説明している。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M01",
+    "summary": "企業・団体献金は全面禁止すべきだとし、会社や職員団体から政党・政治資金団体への寄附を禁じる法案の共同提出者である。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/news/n3182/",
+        "title": "参政党定例記者会見報告 3月26日（水）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2025-04-07",
+        "excerpt": "企業・団体献金は全面的に禁止すべきだと考えています"
+      },
+      {
+        "url": "https://sanseito.jp/news/n3888/",
+        "title": "第217回通常国会 国会報告",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2025-06-27",
+        "excerpt": "会社や職員団体などから政党・政治資金団体への寄附を禁止"
+      },
+      {
+        "url": "https://sanseito.jp/news/n9216/",
+        "title": "参政党 定例記者会見報告 令和8年6月24日（水）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2026-06-25",
+        "excerpt": "企業・団体献金は一切受け取らない"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2025年3月26日会見（掲載2025年4月7日）は全面禁止が基本立場とし、数の制約から妥協案にも協力すると述べている。2025年6月27日の国会報告は、会社や職員団体から政党・政治資金団体への寄附を禁止する法案の共同提出者だったと記す。政党支部という語での限定は確認できず、禁止対象は政党と政治資金団体への寄附。2026年6月24日会見（掲載6月25日）でも一切受け取らない方針は変わらないと説明している。"
+  },
+  {
+    "party": "jcp",
+    "item": "M01",
+    "summary": "パーティー券の購入を含む企業・団体献金を全面禁止し、自党は企業・団体献金を受け取らないとしている。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "企業・団体によるパーティー券購入を含む企業・団体献金を全面禁止します"
+      },
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "企業・団体献金も、政党助成金も受け取らず"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026総選挙政策。パーティー券購入を含む全面禁止で、政党支部だけを残す例外の記述は確認できなかった。自党が受け取らない旨は同じページの前文にある。掲載日はページの2026年1月21日。"
+  },
+  {
+    "party": "inochi",
+    "item": "M01",
+    "summary": "企業・団体献金の禁止を法制化する。ただし大企業から資金を得る政党にも同じ禁止が及ぶ場合に限る、としている。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": "2024-09",
+        "excerpt": "企業団体献金の禁止を法制化する"
+      },
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": "2024-09",
+        "excerpt": "自民党のような政党にも禁止された場合に限る"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "ページは、基本政策が前身のれいわ新選組が2024年9月にまとめたものをそのまま踏襲していると明記している。2年以上前の内容で、現行ページにこれより新しい改訂は確認できなかった。禁止の法制化は、大企業から資金を得る政党にも同じ禁止がかかる場合に限る条件付き。政党支部経由の別段の記述は確認できなかった。"
+  },
+  {
+    "party": "sdp",
+    "item": "M01",
+    "summary": "2026年衆院選公約で企業・団体献金の全面禁止を掲げる。2024年の見解では政党支部への寄付も含めて禁じるとしていた。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/2026election/",
+        "title": "第51回衆議院議員総選挙 衆院選2026",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "企業・団体献金は全面禁止。"
+      },
+      {
+        "url": "https://sdp.or.jp/statement/kane/",
+        "title": "「政治とカネ」問題への社会民主党の見解",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2024-04-09",
+        "excerpt": "政党・政党支部に対する寄付を含めて全面的に禁止すべきである"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "新しい一次資料は2026年衆院選公約で、企業・団体献金は全面禁止とある。ページに公約の制定日は確認できなかった。政党支部への寄付を含めて全面禁止とする詳述は2024年4月9日の見解（ページ上の日付は2024.04.09）で、2年以上前。2026公約は支部の語を含まないが、禁止方針は維持されているため、支部の扱いは2024年見解を注記した。"
+  },
+  {
+    "party": "mirai",
+    "item": "M01",
+    "summary": "法人や団体からの寄付は受け付けず、個人からの寄付だけで活動し、企業・団体献金は受け取らないと公表している。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://team-mir.ai/support/donation",
+        "title": "ご寄付に関するご案内",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "法人や団体、および外国籍の方からのご寄付は受け付けておりません"
+      },
+      {
+        "url": "https://team-mir.ai/",
+        "title": "チームみらい",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "個人からの寄付のみで活動中"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "確認できたのは自党が法人・団体の寄付を受け付けない規則と、個人寄付のみで活動するという公表。トップページには企業・団体献金0円の表示もある。全党を対象に企業・団体献金を禁じる法案の本文は、公式サイト上では確認できなかった。政党支部経由の別段の記述もない。寄付案内とトップに制定日の記載は確認できなかった。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M01",
+    "summary": "重点政策と寄附案内を確認したが、企業・団体献金を禁止するか残すかの記述はなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）は政党交付金の引き下げと資金管理団体の世襲禁止を書くが、企業・団体献金の語はなかった。寄附案内（https://hoshuto.jp/donate/）は個人寄附のルールのみ。公式サイトの検索でも、禁止・規制強化・存続を述べた独立ページは確認できなかった。"
+  },
+  {
+    "party": "chudo",
+    "item": "M01",
+    "summary": "禁止への第一歩として、企業・団体献金の受け手制限と献金額の上限を強化するとしている。",
+    "position_tag": "規制強化（存続）",
+    "sources": [
+      {
+        "url": "https://craj.jp/election2026/policies/reform/",
+        "title": "第5の柱 不断の政治改革と選挙制度改革",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "企業・団体献金の受け手制限規制、献金額の上限規制を強化します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "衆院選2026政策は「禁止への第一歩」と書きつつ、具体策は受け手制限と上限の強化で、即時の全面禁止ではない。政党支部という語はなく、受け手制限とある。同じ柱は基本政策（https://craj.jp/party/policies/、令和8年1月15日）にもある。衆院選政策ページに制定日は確認できなかった。2026年9月の分裂後に更新された新しい方針は確認できず、清算手続き中の党の残存資料である。"
+  },
+  {
+    "party": "genzei",
+    "item": "M01",
+    "summary": "公式サイトに、企業・団体献金を禁止するか残すかの記述はなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、企業・団体献金、献金、政治資金の語はなかった。2026年1月末以降更新停止のため、未記載のままとした。"
+  }
+]
