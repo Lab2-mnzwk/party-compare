@@ -1,0 +1,317 @@
+[
+  {
+    "party": "ldp",
+    "item": "P04",
+    "summary": "原子力発電所の再稼働を進め、次世代革新炉やフュージョンエネルギーの早期の社会実装を掲げている。",
+    "position_tag": "推進・新増設容認",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/policy/kouyaku/",
+        "title": "公約（テキスト版）",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "原子力発電所の再稼働を進めるとともに"
+      },
+      {
+        "url": "https://www.jimin.jp/policy/kouyaku/",
+        "title": "公約（テキスト版）",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "次世代革新炉やフュージョンエネルギーの早期の社会実装"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": ""
+  },
+  {
+    "party": "ishin",
+    "item": "P04",
+    "summary": "新規制基準に適合した原発の早期再稼働と、運転期間の延長、次世代革新炉への建て替えを掲げている。",
+    "position_tag": "推進・新増設容認",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2025-10-20",
+        "excerpt": "新規制基準の許可を得た原子力発電所の早期再稼働を進めます。"
+      },
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2025-10-20",
+        "excerpt": "既存原発の運転期間の延長や次世代革新炉への建て替え"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ政策集に、小型原子炉や高速炉など次世代型原子炉の実用化に向けた研究開発もある。日付は令和7年10月20日。"
+  },
+  {
+    "party": "minkai",
+    "item": "P04",
+    "summary": "公式noteに、原発の再稼働や新増設、廃止についての記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式note（https://note.com/drp_japan2026/n/n4b5501e6069d）を開いた。原発、原子力、再稼働、新増設、脱原発の語はなかった。"
+  },
+  {
+    "party": "cdp",
+    "item": "P04",
+    "summary": "原発の新設・増設は行わず、再稼働は認めず、すべての原発の速やかな停止と廃炉を目指している。",
+    "position_tag": "反対",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/about/basic-policies",
+        "title": "立憲民主党基本政策",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2021-03-30",
+        "excerpt": "原子力発電所の新設・増設は行わず"
+      },
+      {
+        "url": "https://cdp-japan.jp/about/basic-policies",
+        "title": "立憲民主党基本政策",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2021-03-30",
+        "excerpt": "すべての原子力発電所の速やかな停止と廃炉決定をめざします。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "基本政策の日付は2021年3月30日で、2年以上前。同じページに、地元合意がないままの再稼働は認めないともある。2025年政策集のページは開いたが、原発の本文は取得できなかった。速やかな停止を掲げているため反対とした。"
+  },
+  {
+    "party": "komei",
+    "item": "P04",
+    "summary": "原発の新増設は認めず、審査と地元理解を前提に再稼働を位置づけ、運転終了後は依存度が下がるとしている。",
+    "position_tag": "再稼働容認・将来縮減",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p402970/",
+        "title": "【主張】エネルギー基本計画 再エネの主力電源化へ総力を",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-02-25",
+        "excerpt": "原発の新増設を認めない方針は何も変わっていない"
+      },
+      {
+        "url": "https://www.komei.or.jp/komeinews/p402970/",
+        "title": "【主張】エネルギー基本計画 再エネの主力電源化へ総力を",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-02-25",
+        "excerpt": "原発の依存度はおのずと低減する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策一覧（https://www.komei.or.jp/komeipolicy/）には原発の記述がなかった。2025年2月25日の党公式主張が根拠。再稼働は規制委員会の審査合格と地元の理解が大前提で、建て替えは廃炉が前提で総基数は増えないとも書いている。"
+  },
+  {
+    "party": "dpfp",
+    "item": "P04",
+    "summary": "安全確保を前提に、原子力発電所の再稼働、リプレース、新増設で電力を確保するとしている。",
+    "position_tag": "推進・新増設容認",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/policies",
+        "title": "国民民主党の政策2026",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "原子力発電所の再稼働・リプレース・新増設"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ項目に、安全確保を大前提とする旨がある。"
+  },
+  {
+    "party": "sanseito",
+    "item": "P04",
+    "summary": "次世代型小型原発や核融合など、新たな原子力技術の研究開発を国が推進するとしている。",
+    "position_tag": "推進・新増設容認",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/political_measures_2026/specific_policies/",
+        "title": "参政党の政策カタログ一覧",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "次世代型小型原発や核融合など新たな原子力活用技術の研究開発を推進。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "既存原発の再稼働を認めるか反対するかの一文は、開いた政策カタログでは確認できなかった。次世代型の原子力活用を推進すると明記されているため、推進・新増設容認とした。"
+  },
+  {
+    "party": "jcp",
+    "item": "P04",
+    "summary": "原発の再稼働と新増設に反対し、原発ゼロの日本を目指すとしている。",
+    "position_tag": "反対",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "原発の再稼働・新増設に反対し"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ政策に、原発ゼロの日本を目指すともある。"
+  },
+  {
+    "party": "inochi",
+    "item": "P04",
+    "summary": "原子力発電所と関連施設の使用を直ちに禁止し、国が買い上げて廃炉を進めるとしている。",
+    "position_tag": "反対",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "原子力発電所や関連施設は即時、使用を禁止します。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ箇所に、2050年までに自然エネルギー100％を目指すともある。"
+  },
+  {
+    "party": "sdp",
+    "item": "P04",
+    "summary": "2026年衆院選の公約として、脱原発と原発の再稼働を許さないことを掲げている。",
+    "position_tag": "反対",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/sdp-paper/kouyaku-3/",
+        "title": "衆院選の公約を発表",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2026-01-25",
+        "excerpt": "原発再稼働を許さない"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "機関紙「社会新報」2026年1月25日の公約発表記事の見出しに、脱原発と再稼働拒否が並ぶ。基本政策ページには2023政策集の「原発稼働はただちにゼロ」もあるが、より新しい公約発表を根拠にした。"
+  },
+  {
+    "party": "mirai",
+    "item": "P04",
+    "summary": "2030年に原子力比率20〜22％を目指して再稼働を支援し、次世代型原子力の開発と普及も支援するとしている。",
+    "position_tag": "推進・新増設容認",
+    "sources": [
+      {
+        "url": "https://policy.team-mir.ai/policies/energy",
+        "title": "エネルギー政策",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "国主導で再稼働支援策を整備します。"
+      },
+      {
+        "url": "https://policy.team-mir.ai/policies/energy",
+        "title": "エネルギー政策",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "次世代型原子力（SMR、高温ガス炉など）の技術開発と普及"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2030年時点で25基以上の運転を実現するともある。次世代型の普及は2030年代後半以降と書いているため、再稼働容認にとどまらず推進・新増設容認とした。"
+  },
+  {
+    "party": "hoshu",
+    "item": "P04",
+    "summary": "重点政策に、原発の再稼働や新増設、廃止についての記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策（https://hoshuto.jp/policy/）を開いた。原発、原子力、再稼働、新増設、脱原発の語はなかった。"
+  },
+  {
+    "party": "chudo",
+    "item": "P04",
+    "summary": "将来的に原発へ依存しない社会を目指しつつ、安全確認と地元合意を条件に再稼働を掲げている。",
+    "position_tag": "再稼働容認・将来縮減",
+    "sources": [
+      {
+        "url": "https://craj.jp/party/policies/",
+        "title": "基本政策",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "将来的に原発へ依存しない社会を目指しつつ"
+      },
+      {
+        "url": "https://craj.jp/party/policies/",
+        "title": "基本政策",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-01-15",
+        "excerpt": "地元の合意が得られた原発の再稼働"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "再稼働の条件として、安全性の確認と実効性のある避難計画も挙げている。新増設を進める文言は確認できなかった。基本政策の日付は令和8年1月15日。"
+  },
+  {
+    "party": "genzei",
+    "item": "P04",
+    "summary": "公式サイトの単一ページに、原発についての記述は見当たらない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、原発、原子力、再稼働、新増設、脱原発の語はなかった。"
+  }
+]
