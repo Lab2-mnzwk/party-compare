@@ -1,0 +1,274 @@
+{
+  "as_of": "2026-12-01",
+  "description": "2026年12月1日時点で国会（衆議院・参議院）に議席のある政党・政治団体の一覧。Phase 0 の確認結果に基づき確定。",
+  "diet_sources": {
+    "shugiin": {
+      "as_of": "2026-09-28",
+      "total_seats": 465,
+      "vacancies": 1,
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm"
+    },
+    "sangiin": {
+      "as_of": "2026-11-30",
+      "total_seats": 248,
+      "vacancies": 2,
+      "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giinsu.htm"
+    }
+  },
+  "parties": [
+    {
+      "id": "ldp",
+      "name": "自由民主党",
+      "short_name": "自民",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 315,
+        "sangiin": 100,
+        "total": 415,
+        "basis": "衆参とも会派「自由民主党・無所属の会」の人数（別途、衆院議長・森英介および参院議長・関口昌一が会派離脱中）"
+      },
+      "official_urls": [
+        "https://www.jimin.jp/",
+        "https://www.jimin.jp/member/"
+      ],
+      "notes": "衆参とも統一会派「自由民主党・無所属の会」を形成。"
+    },
+    {
+      "id": "ishin",
+      "name": "日本維新の会",
+      "short_name": "維新",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 36,
+        "sangiin": 19,
+        "total": 55,
+        "basis": "衆参とも単独会派「日本維新の会」の人数"
+      },
+      "official_urls": [
+        "https://o-ishin.jp/",
+        "https://o-ishin.jp/member/shugiin/",
+        "https://o-ishin.jp/member/sangiin/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "minkai",
+      "name": "民主改革の会",
+      "short_name": "民主",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 18,
+        "sangiin": 0,
+        "total": 18,
+        "basis": "公式note「議員紹介」（2026年10月19日）および衆院統一会派「中道」（47名）内の所属人数"
+      },
+      "official_urls": [
+        "https://note.com/drp_japan2026",
+        "https://note.com/drp_japan2026/n/n4b5501e6069d",
+        "https://note.com/drp_japan2026/n/na56baf0ab77f"
+      ],
+      "notes": "2026年9月17日、中道改革連合の立憲民主党系衆院議員が結成（代表：小川淳也、幹事長：階猛）。独立ドメインの公式サイトはなく公式noteで綱領・規約・議員紹介・会見等を公開。衆院では統一会派「中道」に所属。"
+    },
+    {
+      "id": "cdp",
+      "name": "立憲民主党",
+      "short_name": "立憲",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 0,
+        "sangiin": 39,
+        "total": 39,
+        "basis": "参院会派「立憲民主・無所属」の人数（別途、参院副議長・福山哲郎が会派離脱中）"
+      },
+      "official_urls": [
+        "https://cdp-japan.jp/",
+        "https://cdp-japan.jp/members/house/councillors"
+      ],
+      "notes": "参院議員・地方組織が中心。公式サイトの衆議院議員一覧は0名。"
+    },
+    {
+      "id": "komei",
+      "name": "公明党",
+      "short_name": "公明",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 28,
+        "sangiin": 21,
+        "total": 49,
+        "basis": "公明党公式サイト「所属議員数」（2026年10月31日現在）。衆院は統一会派「中道」27名＋会派離脱中の衆院副議長・石井啓一1名"
+      },
+      "official_urls": [
+        "https://www.komei.or.jp/",
+        "https://www.komei.or.jp/member/"
+      ],
+      "notes": "2026年9月に中道改革連合から公明出身衆院議員が復党。衆院では統一会派「中道」に所属、参院は単独会派「公明党」。"
+    },
+    {
+      "id": "dpfp",
+      "name": "国民民主党",
+      "short_name": "国民",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 28,
+        "sangiin": 25,
+        "total": 53,
+        "basis": "衆院会派「国民民主党・無所属クラブ」28名、参院会派「国民民主党・新緑風会」25名（党公式議員一覧の人数と一致）"
+      },
+      "official_urls": [
+        "https://new-kokumin.jp/",
+        "https://new-kokumin.jp/member-representatives",
+        "https://new-kokumin.jp/member-councillors"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "sanseito",
+      "name": "参政党",
+      "short_name": "参政",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 15,
+        "sangiin": 15,
+        "total": 30,
+        "basis": "衆参とも単独会派「参政党」の人数"
+      },
+      "official_urls": [
+        "https://sanseito.jp/",
+        "https://sanseito.jp/member/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "jcp",
+      "name": "日本共産党",
+      "short_name": "共産",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 4,
+        "sangiin": 7,
+        "total": 11,
+        "basis": "衆参とも単独会派「日本共産党」の人数（党公式国会議員一覧と一致）"
+      },
+      "official_urls": [
+        "https://www.jcp.or.jp/",
+        "https://www.jcp.or.jp/web_member/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "inochi",
+      "name": "いのちの党",
+      "short_name": "いのち",
+      "former_name": "れいわ新選組",
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 1,
+        "sangiin": 5,
+        "total": 6,
+        "basis": "党公式「所属構成員」一覧と一致。衆院1名（山本ジョージ・代表）は衆院会派「無所属」、参院5名は会派「いのちの党」"
+      },
+      "official_urls": [
+        "https://inochinoto.jp/",
+        "https://inochinoto.jp/member/"
+      ],
+      "notes": "2026年8月6日に「れいわ新選組」から「いのちの党」へ党名変更。DESIGN.md 暫定ID `reiwa` から `inochi` へ変更。過去の選挙公約・収支報告書等を調べる際は旧党名「れいわ新選組」の資料も参照する必要がある。"
+    },
+    {
+      "id": "sdp",
+      "name": "社会民主党",
+      "short_name": "社民",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 0,
+        "sangiin": 2,
+        "total": 2,
+        "basis": "参院会派「社会民主党」および党公式「国会議員情報など」と一致（福島みずほ・ラサール石井）"
+      },
+      "official_urls": [
+        "https://sdp.or.jp/",
+        "https://sdp.or.jp/member/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mirai",
+      "name": "チームみらい",
+      "short_name": "みらい",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 11,
+        "sangiin": 1,
+        "total": 12,
+        "basis": "党公式「国会議員団」一覧と一致。衆院会派「チームみらい」11名、参院は会派「チームみらい・無所属の会」（2名）のうち党所属1名（安野貴博）"
+      },
+      "official_urls": [
+        "https://team-mir.ai/",
+        "https://team-mir.ai/about"
+      ],
+      "notes": "参院会派「チームみらい・無所属の会」（2名）のもう1名（尾辻朋実）は無所属で未入党。"
+    },
+    {
+      "id": "hoshu",
+      "name": "日本保守党",
+      "short_name": "保守",
+      "former_name": null,
+      "category": "国政政党",
+      "seats": {
+        "shugiin": 0,
+        "sangiin": 2,
+        "total": 2,
+        "basis": "参院会派「日本保守党」および党公式「国会議員」一覧と一致（百田尚樹・北村晴男）"
+      },
+      "official_urls": [
+        "https://hoshuto.jp/",
+        "https://hoshuto.jp/member/parliament/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chudo",
+      "name": "中道改革連合",
+      "short_name": "中道",
+      "former_name": null,
+      "category": "国政政党（清算手続き中）",
+      "seats": {
+        "shugiin": 1,
+        "sangiin": 0,
+        "total": 1,
+        "basis": "党公式「所属議員・役員」は代表・渡辺創（衆院・宮崎1区、統一会派「中道」所属）1名のみ"
+      },
+      "official_urls": [
+        "https://craj.jp/",
+        "https://craj.jp/member/4108"
+      ],
+      "notes": "2026年9月の分裂（公明復党・民主改革の会結成）後、残務整理・資金清算・支部解散のため1名体制で存続中。Phase 0 の判断により比較対象に含める。"
+    },
+    {
+      "id": "genzei",
+      "name": "減税日本・ゆうこく連合",
+      "short_name": "減税ゆうこく",
+      "former_name": null,
+      "category": "政治団体（政党要件喪失）",
+      "seats": {
+        "shugiin": 1,
+        "sangiin": 0,
+        "total": 1,
+        "basis": "衆院1名（河村たかし・愛知1区、衆院会派「無所属」）"
+      },
+      "official_urls": [
+        "http://genzeiyukoku.jp/"
+      ],
+      "notes": "2026年1月25日に国会議員5名（共同代表：原口一博・河村たかし）で結成したが、同年2月衆院選で1議席・得票率2%未満となり政党要件を喪失。公式サイトはHTTPのみ（HTTPS不可）で2026年1月末以降更新停止。Phase 0 の判断により比較対象に含める。"
+    }
+  ]
+}

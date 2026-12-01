@@ -1,0 +1,316 @@
+{
+  "as_of": "2026-12-01",
+  "description": "DESIGN.md 4章に基づく比較項目一覧。各マスの position_tag は各項目の position_tags から選択する。",
+  "items": [
+    {
+      "id": "P01",
+      "category": "理念・政策",
+      "name": "目指す社会",
+      "description": "党が掲げる社会像・理念（例：保守、社会民主主義、社会主義など、党自身の表現で）",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "保守",
+        "中道",
+        "リベラル・立憲主義",
+        "社会民主主義",
+        "社会主義・共産主義",
+        "改革・成長重視",
+        "独自表現",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "P02",
+      "category": "理念・政策",
+      "name": "日米安保・自衛隊の役割",
+      "description": "日米安保条約への態度、自衛隊の位置づけと任務（専守防衛、災害対応の扱いを含む）",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "強化・拡大",
+        "維持・専守防衛",
+        "見直し・縮小",
+        "廃棄・解消",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "P03",
+      "category": "理念・政策",
+      "name": "安保法制",
+      "description": "2015年の安全保障関連法を維持・廃止・一部廃止のどれか",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "維持",
+        "一部廃止",
+        "廃止",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "P04",
+      "category": "理念・政策",
+      "name": "原発",
+      "description": "再稼働・新増設への態度、原発ゼロの目標とその時期",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "推進・新増設容認",
+        "再稼働容認・将来縮減",
+        "再稼働反対・段階的廃止",
+        "反対",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "P05",
+      "category": "理念・政策",
+      "name": "憲法改正",
+      "description": "改正に賛成・反対、9条の扱い",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "9条改正賛成",
+        "改正賛成（9条以外中心）",
+        "議論容認・慎重",
+        "反対（護憲）",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "O01",
+      "category": "組織",
+      "name": "党首の選び方",
+      "description": "党員投票の有無、選出の手続き",
+      "source_type": "主張（党則・規約）",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "党員投票あり",
+        "国会議員・代議員中心",
+        "執行部・大会選出",
+        "その他",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "O02",
+      "category": "組織",
+      "name": "党員の条件と党費",
+      "description": "入党の要件、党費の額・算定方法",
+      "source_type": "主張（党則・規約・公式案内）",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "定額党費制",
+        "所得比例党費制",
+        "無料・任意制",
+        "その他",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M01",
+      "category": "金と利権（主張）",
+      "name": "企業・団体献金",
+      "description": "禁止・存続・規制強化。政党支部経由の献金の扱いまで",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "禁止",
+        "規制強化（存続）",
+        "存続",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M02",
+      "category": "金と利権（主張）",
+      "name": "政治資金パーティー",
+      "description": "禁止・規制。パーティー券購入者の公開基準",
+      "source_type": "主張",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "禁止",
+        "規制強化（公開基準引下げ等）",
+        "存続",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M03",
+      "category": "金と利権（主張）",
+      "name": "政党助成金",
+      "description": "制度への賛否、自党が受け取っているか",
+      "source_type": "主張＋実態",
+      "priority": 1,
+      "has_figures": false,
+      "position_tags": [
+        "制度維持・受給",
+        "制度見直し・受給",
+        "制度廃止・不受給",
+        "対象外・不受給",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M04",
+      "category": "金と利権（主張）",
+      "name": "議員本人の責任（連座制）",
+      "description": "収支報告書の不記載等で議員本人の責任を問う制度への態度",
+      "source_type": "主張",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "導入・強化に賛成",
+        "一部強化・慎重",
+        "反対",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M05",
+      "category": "金と利権（主張）",
+      "name": "第三者による監視",
+      "description": "政治資金を監視・監査する独立機関の設置への態度",
+      "source_type": "主張",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "独立機関設置に賛成",
+        "既存枠組み強化・慎重",
+        "反対",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M06",
+      "category": "金と利権（主張）",
+      "name": "旧文通費（調査研究広報滞在費）",
+      "description": "使途公開・残金返納の義務化への態度",
+      "source_type": "主張",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "使途公開・残金返納に賛成",
+        "一部公開・見直し",
+        "慎重・反対",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M07",
+      "category": "金と利権（主張）",
+      "name": "政治団体の世襲",
+      "description": "資金管理団体の親族間引き継ぎの見直しへの態度",
+      "source_type": "主張",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "引き継ぎ制限・課税強化に賛成",
+        "議論・検討",
+        "現行維持・反対",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M08",
+      "category": "金と利権（主張）",
+      "name": "宗教団体との関係",
+      "description": "旧統一教会等との関係の調査・公表の有無、規制への態度",
+      "source_type": "主張（党の公表資料）",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "調査公表・規制強化",
+        "関係断絶を表明",
+        "個別対応・限定的",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "M09",
+      "category": "金と利権（主張）",
+      "name": "選挙制度",
+      "description": "小選挙区中心の維持か、比例代表の強化か",
+      "source_type": "主張",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "小選挙区中心維持",
+        "比例代表強化・中選挙区等",
+        "抜本見直し（方向性多様）",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "D01",
+      "category": "金と利権（実態）",
+      "name": "収入の内訳",
+      "description": "政党本部の収入に占める政党助成金・企業団体献金・党費・機関紙等事業収入・個人寄付の割合",
+      "source_type": "実態",
+      "priority": 1,
+      "has_figures": true,
+      "position_tags": [
+        "交付金中心",
+        "事業・個人収入中心",
+        "複数財源分散",
+        "該当データなし",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "D02",
+      "category": "金と利権（実態）",
+      "name": "主な支持団体",
+      "description": "党が公表している、または公的資料で確認できる支持団体（経済団体、労組、業界団体、宗教団体など）",
+      "source_type": "主張＋実態",
+      "priority": 2,
+      "has_figures": false,
+      "position_tags": [
+        "公表・確認あり",
+        "組織に依存しない旨を表明",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "D03",
+      "category": "金と利権（実態）",
+      "name": "業界別の献金",
+      "description": "業界ごとの献金額",
+      "source_type": "実態",
+      "priority": 3,
+      "has_figures": true,
+      "position_tags": [
+        "公表・集計あり",
+        "企業団体献金なし",
+        "集計方法未定",
+        "明記なし"
+      ]
+    },
+    {
+      "id": "D04",
+      "category": "金と利権（実態）",
+      "name": "政党交付金の使い道",
+      "description": "使途等報告書に基づく支出の内訳",
+      "source_type": "実態",
+      "priority": 2,
+      "has_figures": true,
+      "position_tags": [
+        "報告書確認済み",
+        "不受給・対象外",
+        "該当データなし",
+        "明記なし"
+      ]
+    }
+  ]
+}
