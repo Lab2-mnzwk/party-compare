@@ -1,0 +1,432 @@
+[
+  {
+    "party": "ldp",
+    "item": "M03",
+    "summary": "令和8年分の交付決定で受給している。選挙制度改革の法案は交付金の扱いを検討するとしており、廃止や減額の決定は確認できなかった。",
+    "position_tag": "制度維持・受給",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/information/214604.html",
+        "title": "衆院選挙制度改革関連法案を国会に提出",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2026-11-12",
+        "excerpt": "政党交付金の取り扱いについては検討を進めます"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "15,363,496,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "令和8年4月8日の交付決定で自由民主党は15,363,496,000円。11月12日の法案記事にある検討は、共同名簿を認める場合の選挙運動と交付金の扱いで、廃止や減額を決めた記述ではない。Jファイル2026（https://www.jimin.jp/policy/jfile/detail_905.html）に助成制度の廃止・減額は確認できなかった。2024年11月22日の記事（https://www.jimin.jp/news/information/209443.html）は起訴された議員分の交付停止を基本方針に含み、2年以上前。新しいJファイルへの再掲は確認できなかった。"
+  },
+  {
+    "party": "ishin",
+    "item": "M03",
+    "summary": "令和8年分を受給している。2024年の政治改革大綱は、税金から支給される資金の再整理と政党助成法の罰則強化を掲げている。",
+    "position_tag": "制度見直し・受給",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/taiko/",
+        "title": "維新版政治改革大綱",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2024-01-29",
+        "excerpt": "税金から支給される資金の再整理"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "2,815,744,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "大綱の日付はページ上「令和 6 年 1 月 29 日」で、2年以上前。同じページに「政治資金規正法および政党助成法の罰則・規制強化」もある。制度の廃止ではなく、支給資金の再整理と罰則強化。八策2026（https://o-ishin.jp/policy/8saku2026.html）に政党助成の廃止は確認できなかった。令和8年4月8日の交付決定は2,815,744,000円。"
+  },
+  {
+    "party": "minkai",
+    "item": "M03",
+    "summary": "規約は経費に政党交付金を充てると書く。令和8年4月と10月の交付対象11党には入っておらず、受給していない。",
+    "position_tag": "対象外・不受給",
+    "sources": [
+      {
+        "url": "https://note.com/drp_japan2026/n/n4b5501e6069d",
+        "title": "民主改革の会 基本情報（綱領・規約）",
+        "publisher": "民主改革の会",
+        "source_type": "主張",
+        "published_at": "2026-09-17",
+        "excerpt": "事業収入、政党交付金"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "交付を受けようとする１１政党から"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001096056.pdf",
+        "title": "令和8年分政党交付金の10月分の請求及び交付額",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-10-20",
+        "excerpt": "本日付けで１０月分の交付を行いました"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約第36条は経費を党費、寄附、事業収入、政党交付金等で充てるとし、制度の拒否ではない。本文日付は2026年9月17日。結党は1月1日と2月9日の届出基準日より後で、4月8日決定の11党（自民、立憲、維新、国民、中道、参政、公明、れいわ新選組、チームみらい、日本保守党、社民）に名前はない。10月20日の交付資料も同じ11党で、民主改革の会はない。"
+  },
+  {
+    "party": "cdp",
+    "item": "M03",
+    "summary": "令和8年分を受給している。2026年9月の会見は、来年以降も交付金を受け取る前提で、離党により額が減ると説明した。",
+    "position_tag": "制度維持・受給",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/news/20260930_10607",
+        "title": "「痛みを伴う」党改革を発表",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2026-09-30",
+        "excerpt": "来年以降に受け取る政党交付金"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "3,118,990,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "9月30日の田名部幹事長の会見記事は、衆院議員の離党で来年以降の交付金が現在の人数分に減るという財政事情を説明する。国の制度の廃止や減額を求める記述ではない。令和8年4月8日の交付決定は3,118,990,000円。"
+  },
+  {
+    "party": "komei",
+    "item": "M03",
+    "summary": "令和8年分を受給している。2025年9月の談話は、助成制度の目的に沿って使途を公表する内容で、廃止は求めていない。",
+    "position_tag": "制度維持・受給",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p450693/",
+        "title": "令和6年分政党交付金使途等報告書の公表に当たっての西田参院議員談話",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-09-27",
+        "excerpt": "政党助成制度の目的と趣旨に則り"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "1,398,090,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2025年9月27日の西田実仁参院議員談話は、交付金の財源が税金であることを述べたうえで、制度の目的に沿って使途を公表する内容。談話中の金額は令和6年分の使途で、令和8年分ではない。廃止や減額の要求は確認できなかった。令和8年4月8日の交付決定は1,398,090,000円。地方議員の個人ページは党本部の立場として使っていない。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M03",
+    "summary": "令和8年分を受給している。2026年の活動方針は、交付金に過度に依存しない財政への転換を続けるとしている。",
+    "position_tag": "制度見直し・受給",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/wp-content/uploads/2026/04/b13cf326c486f3fd6d101f675e927f07.pdf",
+        "title": "2026年度活動方針",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-04-05",
+        "excerpt": "政党交付金に過度に依存しない"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "2,715,454,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "第6回定期大会（2026年4月5日）の活動方針は、自主財源を広げ、交付金への過度な依存から転換する取り組みを続けるとする。制度の廃止ではない。規約（https://new-kokumin.jp/about/protocol1）第46条も経費に政党交付金を充てる。令和8年4月8日の交付決定は2,715,454,000円。2024年1月の「令和の政治改革大綱」にある交付金のあり方の見直しは2年以上前で、新しい活動方針を採用した。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M03",
+    "summary": "令和8年分を受給している。2025年1月の会見は、企業献金を受け取った分だけ交付金を減らす調整を提案した。",
+    "position_tag": "制度見直し・受給",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/news/n342/",
+        "title": "参政党定例記者会見報告 12月25日",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2025-01-10",
+        "excerpt": "政党交付金も企業献金を受け取った分だけ交付金を減額する"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "1,989,071,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "会見は令和6年12月25日、ページの日付は2025.1.10。神谷代表の回答は、企業献金を受け取った分だけ交付金を減額する調整案で、制度そのものの廃止ではない。同じ回答は交付金が政治活動に必要だという前提にも触れる。党費減額のお知らせ（https://sanseito.jp/news/n598/）は助成金の増額を党費減額の理由にしており、受給を前提とする。令和8年4月8日の交付決定は1,989,071,000円。2026年にこの減額案を撤回した公式資料は確認できなかった。"
+  },
+  {
+    "party": "jcp",
+    "item": "M03",
+    "summary": "助成制度の廃止を掲げ、自党は受け取らないとしている。令和8年4月の交付決定の11党に名前はない。",
+    "position_tag": "制度廃止・不受給",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "政党助成制度を廃止します"
+      },
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "政党助成金も受け取らず"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "交付を受けようとする１１政党から"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年1月21日の総選挙政策は、企業・団体献金も政党助成金も受け取らないとし、制度の廃止を書く。4月8日決定の11党は自民、立憲、維新、国民、中道、参政、公明、れいわ新選組、チームみらい、日本保守党、社民で、日本共産党はない。10月20日の交付資料（https://www.soumu.go.jp/main_content/001096056.pdf）も同じ11党。"
+  },
+  {
+    "party": "inochi",
+    "item": "M03",
+    "summary": "規約は経費に政党交付金を充てる。令和8年分は旧称で決定され、改称後の10月分も同じ年額で交付されている。",
+    "position_tag": "制度維持・受給",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/determination/",
+        "title": "綱領・規約",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": "2026-08-06",
+        "excerpt": "事業収入、政党交付金及びその他の収入"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "701,458,000"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001096056.pdf",
+        "title": "令和8年分政党交付金の10月分の請求及び交付額",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-10-20",
+        "excerpt": "れいわ新選組」から名称を変更"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "規約は経費を寄附金、事業収入、政党交付金等で充てる。ページの最新の附則は令和8年8月6日実施で、会計条項だけの改正日は切り分けていない。制度廃止の記述は規約に見当たらなかった。4月8日の交付決定は旧称「れいわ新選組」で701,458,000円。10月20日の資料は注記で、いのちの党は令和8年8月6日にれいわ新選組から名称を変更したとし、同じ年額で10月分を交付している。"
+  },
+  {
+    "party": "sdp",
+    "item": "M03",
+    "summary": "党則は経費に交付金を充てる。令和8年分の交付決定に含まれ、受給している。制度の廃止は確認できなかった。",
+    "position_tag": "制度維持・受給",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/party_rules/",
+        "title": "社会民主党党則",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2022-03-20",
+        "excerpt": "寄付金及び交付金をもって充当する"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "231,963,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "党則第38条は経費を党費、協力党費、事業収入、寄付金及び交付金で充当する。ページ上で確認できた直近の改正施行は2022年3月20日で、2年以上前。この条だけの改正日は特定できない。2023年11月24日の収支公表（https://sdp.or.jp/information/houkoku/）は政党交付金が収入の過半だと説明し、政党助成制度の透明性を高めると書く。廃止は書かれておらず、こちらも2年以上前のため抜粋の出典にはしていない。令和8年4月8日の交付決定は231,963,000円。"
+  },
+  {
+    "party": "mirai",
+    "item": "M03",
+    "summary": "配分を得票数100%にする改革案がある。制度の廃止は書かれておらず、令和8年分は受給している。",
+    "position_tag": "制度見直し・受給",
+    "sources": [
+      {
+        "url": "https://team-mir.ai/artifacts/senkyo/proposal.html",
+        "title": "衆議院選挙制度改革案",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政党交付金：得票数100%配分"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "568,297,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "選挙制度改革案は、交付金の配分を現行の議席数50%＋得票数50%から得票数100%へ変える。制度の廃止ではない。ページに公表日は確認できなかった。令和8年4月8日の交付決定は568,297,000円。同じ資料の注記では、チームみらいは令和7年中に新たに政党要件を満たし、令和7年分は9月12日の決定後の10月・12月分だけとしている。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M03",
+    "summary": "交付金を諸外国並みに半額程度へ下げる法改正を掲げる。令和8年分は減額前の算定額を受給している。",
+    "position_tag": "制度見直し・受給",
+    "sources": [
+      {
+        "url": "https://hoshuto.jp/policy/",
+        "title": "重点政策項目",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2026-08-06",
+        "excerpt": "政党交付金を諸外国の例に鑑み、半額程度に引き下げる"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "295,144,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策のページ先頭は2026/8/6改訂。半額程度への法改正を掲げ、制度の廃止ではない。令和8年4月8日の交付決定は295,144,000円で、法改正前の算定による受給。"
+  },
+  {
+    "party": "chudo",
+    "item": "M03",
+    "summary": "令和8年分を受給し、分裂後の10月分も交付された。9月の会見は使途の説明責任に触れ、返還は表明していない。",
+    "position_tag": "制度維持・受給",
+    "sources": [
+      {
+        "url": "https://craj.jp/news/20260911_0561",
+        "title": "来週中の統一会派結成目指したいと小川代表",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": "2026-09-11",
+        "excerpt": "政党交付金の使途については、説明責任が求められている"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "2,338,812,000"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/001096056.pdf",
+        "title": "令和8年分政党交付金の10月分の請求及び交付額",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-10-20",
+        "excerpt": "2,338,812,000"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "4月8日の交付決定は2,338,812,000円。9月11日の党ニュースは、今後も受け取ることへの批判に対し、小川代表が批判を厳しく受け止めるとし、選挙費用の精算が残るため責任を果たす必要があると述べた、と書く。抜粋は、使途の説明責任を年末か年始に報告する検討に触れた部分。返還するとまでは書いていない。10月20日の交付資料にも中道改革連合が残り、決定額2,338,812,000円、10月1日請求、10月分584,703,000円。分裂後も10月分は交付されている。"
+  },
+  {
+    "party": "genzei",
+    "item": "M03",
+    "summary": "令和8年4月の交付決定の11党に名前はなく、受給していない。公式サイトに制度への賛否は見当たらなかった。",
+    "position_tag": "対象外・不受給",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
+        "title": "令和8年分政党交付金の交付決定",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-04-08",
+        "excerpt": "交付を受けようとする１１政党から"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "4月8日決定の11党は自民、立憲、維新、国民、中道、参政、公明、れいわ新選組、チームみらい、日本保守党、社民で、減税日本・ゆうこく連合はない。10月20日の交付資料（https://www.soumu.go.jp/main_content/001096056.pdf）も同じ11党。公式サイト（http://genzeiyukoku.jp/）に政党交付金・政党助成・政治資金の記述はなかった。賛否が書かれていないため、不受給の実態で区分した。"
+  }
+]
