@@ -1,0 +1,215 @@
+[
+  {
+    "party": "ldp",
+    "item": "M07",
+    "summary": "資金管理団体の親族間引き継ぎについて、Jファイル2026や政権公約に見直しや維持の別は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "Jファイル2026の政治改革・党改革（https://www.jimin.jp/policy/jfile/detail_905.html）は「禁止よりも公開」と、企業・団体献金、政党以外の政治団体による寄附、事業収入のあり方を2027年9月30日までに検討すると書くが、資金管理団体の親族間引き継ぎや政治資金の世襲には触れていない。2026年政権公約の本文にも同項目はなかった。2011〜2021年の幹事長会見は候補者公認の世襲の話で、資金の引き継ぎではなく、時期も古いため採用しない。"
+  },
+  {
+    "party": "ishin",
+    "item": "M07",
+    "summary": "親族の間で政治団体と資金を引き継ぐことについて、規制または課税の立法を検討すると記している。",
+    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "規制あるいは課税措置を講ずる立法を検討します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "八策2026は、親族間の政治団体とその資金の継承について、透明性・公平性の観点から規制または課税の立法を検討すると書く。方向は制限か課税であり、現行維持ではない。文言は「検討」なので、禁止の成立までは書いていない。令和6年1月29日の政治改革大綱（https://o-ishin.jp/taiko/）は同じ趣旨を「立法を早急に策定する」としており、新しい八策の方が弱い。大綱は2年以上前のため、本文の根拠は八策2026にした。八策ページの当該箇所に制定日は確認できなかった。"
+  },
+  {
+    "party": "minkai",
+    "item": "M07",
+    "summary": "綱領は政治資金の透明化までで、資金管理団体を親族が引き継ぐことへの態度は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d、綱領は2026年9月17日）の第5の柱は「政治資金の透明化を断行」までである。規約第39条も取り扱う政治資金の透明化で、親族間の引き継ぎ、非課税承継、課税の別はない。2026年11月の幹事長会見も企業・団体献金の審議が中心で、この項目には触れていない。"
+  },
+  {
+    "party": "cdp",
+    "item": "M07",
+    "summary": "引退や死亡した国会議員の政治団体と政治資金を、親族が引き継ぐことを禁じる法案の成立を掲げている。",
+    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/visions/policies2025/10",
+        "title": "立憲民主党 政策集2025「選挙・政治改革」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政治資金を親族が引き継ぐことを禁止する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策集2025の「政治とカネ」は、引退や死亡した国会議員の政治団体や政治資金を親族が引き継ぐことを禁止する「政治資金世襲制限法案」の成立を掲げる。ページに制定日は確認できなかった。2024年12月9日の党ニュース（https://cdp-japan.jp/news/20241209_8581）は、同法案を維新・参政・保守・社民と共同提出したと書く。新しい政策集を根拠にした。課税強化ではなく引き継ぎ禁止である。"
+  },
+  {
+    "party": "komei",
+    "item": "M07",
+    "summary": "企業献金の規制や監視機関は掲げているが、資金管理団体の親族間引き継ぎへの態度は確認できない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年11月11日の企業献金規制（https://www.komei.or.jp/komeinews/p515708/）と2026年4月10日の第三者機関の主張（https://www.komei.or.jp/komeinews/p507851/）に、資金管理団体の親族間引き継ぎはない。2009年衆院選公約の世襲制限は同一選挙区からの立候補禁止で、資金の承継ではなく、17年前である。公明サイト上の2026年パンフレットは中道改革連合の文書で、復党後の公明党自身の政策としては採用しない。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M07",
+    "summary": "献金規制や第三者監視は掲げているが、資金管理団体の親族間引き継ぎへの態度は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策2026の「正直な政治をつらぬく」（https://new-kokumin.jp/policies/policy5）は、企業団体献金の受け手規制・上限、政治資金監視委員会、政党ガバナンスを掲げる。資金管理団体の親族間引き継ぎ、非課税承継の見直し、課税の別はない。党サイトの政治資金規正法改正案要綱も寄附規制が中心で、代表者の親族承継禁止は確認できなかった。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M07",
+    "summary": "政策カタログと国会報告を確認したが、資金管理団体の親族間引き継ぎへの態度は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策カタログ（https://sanseito.jp/political_measures_2026/、2026年1月31日更新）と一覧、第216回臨時国会の国会報告（https://sanseito.jp/news/n329/）に、資金管理団体の親族間引き継ぎはない。立憲民主党の2024年12月9日ニュースは共同提出者に参政党の鈴木敦を挙げるが、他党の記述なので参政党の根拠にはしない。参政党自身のページで同法案への態度を確認できなかった。"
+  },
+  {
+    "party": "jcp",
+    "item": "M07",
+    "summary": "2026年の総選挙政策は企業・団体献金の禁止までで、政治団体の親族間引き継ぎへの態度はない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026総選挙政策（https://www.jcp.or.jp/web_policy/16323.html、2026年1月21日）の政治改革は、裏金の真相解明と企業・団体献金の禁止で、資金管理団体の親族間引き継ぎはない。しんぶん赤旗は2023〜2024年に個別の引き継ぎを道義上の問題として報じているが、禁止・課税・維持の党方針は書いていない。報道の指摘を党の制度態度にはしない。"
+  },
+  {
+    "party": "inochi",
+    "item": "M07",
+    "summary": "議会の世襲を問題にする記述はあるが、資金管理団体の親族間引き継ぎへの態度は基本政策にない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "基本政策（https://inochinoto.jp/policy/）の政治改革の導入は「世襲、利権の温床」と議会の構成を問題にする。個別項目は企業団体献金の禁止、定数削減反対、供託金廃止、比例代表の検討などで、資金管理団体や政治資金の親族間引き継ぎ、非課税承継、課税はない。議員の世襲一般と資金の承継を同一視しない。"
+  },
+  {
+    "party": "sdp",
+    "item": "M07",
+    "summary": "2024年の党見解は、政治資金が配偶者や親族へ相続されることを禁止すると記している。",
+    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/statement/kane/",
+        "title": "「政治とカネ」問題への社会民主党の見解",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2024-04-09",
+        "excerpt": "政治資金の配偶者や親族への相続を禁止する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年4月9日の幹事長見解の第5項が、政治資金の配偶者や親族への相続を禁止すると明記している。公表から2年以上たっている。2026年衆院選公約PDF（https://sdp.or.jp/wp-content/uploads/2026/01/71f84bd2f061b86553936e7a1a83f376.pdf）の政治改革は、企業・団体献金と政治資金パーティーの全面禁止、小選挙区の見直しで、親族相続の再掲は確認できなかった。否定する新しい記述もないため、2024年見解を採用した。課税強化ではなく相続の禁止である。"
+  },
+  {
+    "party": "mirai",
+    "item": "M07",
+    "summary": "政治資金の見える化は掲げているが、資金管理団体の親族間引き継ぎへの態度は見つかっていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "声が届くマニフェストのデジタル民主主義（https://policy.team-mir.ai/policies/digital-democracy）は、収支の公開、複式簿記、発生主義を掲げる。資金管理団体の親族間引き継ぎ、非課税承継、課税の別はない。比例定数削減への意見表明にある世襲比率は当選経路の話で、この項目には使わない。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M07",
+    "summary": "重点政策は、議員の家業化をやめる一環として、資金管理団体の世襲を禁止すると記している。",
+    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "sources": [
+      {
+        "url": "https://hoshuto.jp/policy/",
+        "title": "日本保守党の重点政策項目",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2026-08-06",
+        "excerpt": "資金管理団体の「世襲」禁止。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策は2026年8月6日改訂。第5項「議員の家業化をやめる」の20番が資金管理団体の世襲禁止である。禁止の対象が代表者の交代か、非課税での資金承継か、課税との関係かは本文だけでは分からない。結党時の2023年10月17日資料は「見直す」だったが、新しい重点政策の「禁止」を採用した。"
+  },
+  {
+    "party": "chudo",
+    "item": "M07",
+    "summary": "2026年衆院選の政策は、政治資金の世襲を制限して国民本位の政治にすると記している。",
+    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "sources": [
+      {
+        "url": "https://craj.jp/election2026/policies/reform/",
+        "title": "第5の柱 不断の政治改革と選挙制度改革",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "政治資金の世襲制限で、ゆがみのない国民本位の政治"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "衆院選2026の第5の柱は、企業・団体献金の受け手制限などと並べて「政治資金の世襲制限」と書く。禁止か課税か、代表者交代の制限かは定義していない。政治資金の項目なので、候補者の世襲一般ではなく資金の世襲制限と読んだ。ページに制定日は確認できなかった。清算手続き中で、2026年9月の分裂後にこの記述を更新したページは確認できなかった。"
+  },
+  {
+    "party": "genzei",
+    "item": "M07",
+    "summary": "公式サイトに、資金管理団体の親族間引き継ぎへの態度は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイト（http://genzeiyukoku.jp/）は理念、結党の挨拶、2026年衆院選の候補者名簿が中心で、政治資金や資金管理団体の親族間引き継ぎはない。別ページは確認できず、掲載の最新予定は2026年1月31日と2月1日のテレビ出演である。"
+  }
+]
