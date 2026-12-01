@@ -1,0 +1,291 @@
+[
+  {
+    "party": "ldp",
+    "item": "M02",
+    "summary": "政治資金パーティーは禁止せず、対価の支払いの公開基準を20万円超から5万円超へ下げる改正を成立させている。",
+    "position_tag": "規制強化（公開基準引下げ等）",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/information/208502.html",
+        "title": "政治資金規正法改正案が成立",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2024-06-19",
+        "excerpt": "公開基準額を現行の「20万円超」から「5万円超」に引き下げます"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "根拠は2024年6月19日の党ニュースで、2年以上前。パーティー開催の禁止ではなく、公開基準の引下げを内容とする改正案を党会派提出で成立させた記録。Jファイル2026（https://www.jimin.jp/policy/jfile/detail_905.html）には政治資金パーティーの新たな方針は確認できなかった。2025年11月25日の記事にある「基準額を1千万円から5万円」は企業・団体献金の公開強化の文脈で、パーティー券の公開基準とは別の記述だった。"
+  },
+  {
+    "party": "ishin",
+    "item": "M02",
+    "summary": "企業団体のパーティー券購入は禁止が原則で、パーティー自体は禁じていない。大綱は購入者を収支報告書にすべて記載するとしていた。",
+    "position_tag": "規制強化（公開基準引下げ等）",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "企業団体からのパーティー券購入を禁止を原則とし"
+      },
+      {
+        "url": "https://o-ishin.jp/taiko/",
+        "title": "維新版政治改革大綱",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2024-01-29",
+        "excerpt": "パーティー券の購入者は政治資金収支報告書にすべて記載し"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "八策2026は企業団体からの購入禁止を原則とし、収益事業への課税も書く。ページに制定日は確認できなかった。パーティー開催の禁止ではない。購入者の公開は、政治改革大綱（ページ上の日付は令和6年1月29日、2年以上前）が、全員を収支報告書に記載し、氏名や住所は一部または全部を非公開にもできる段階制を導入する、と書いている。金額基準（5万円超など）の記載は確認できなかった。新しい八策には全員記載の再掲はなかった。"
+  },
+  {
+    "party": "minkai",
+    "item": "M02",
+    "summary": "公式資料に、政治資金パーティーを禁止するか残すか、購入者の公開基準は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "綱領（https://note.com/drp_japan2026/n/n4b5501e6069d）は政治資金の透明化までで、パーティーの記述はない。2026年11月27日の小川代表会見（https://note.com/drp_japan2026/n/na76877ac4150）は、官僚をパーティーの金もうけに使うことへのルールの必要性に触れるが、開催の禁止・存続や購入者公開の基準は述べていない。"
+  },
+  {
+    "party": "cdp",
+    "item": "M02",
+    "summary": "2025年の法案は企業・団体によるパーティー対価の支払いを禁じる。2026年9月は、自粛してきたパーティーの再開を検討すると述べた。",
+    "position_tag": "規制強化（公開基準引下げ等）",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/article/20250319_8979",
+        "title": "「企業・団体献金禁止法案」を野党5党派で衆院に提出",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2025-03-20",
+        "excerpt": "政治資金パーティーの対価の支払をすることについて全面的に禁止"
+      },
+      {
+        "url": "https://cdp-japan.jp/news/20260930_10607",
+        "title": "「痛みを伴う」党改革を発表",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2026-09-30",
+        "excerpt": "政治資金パーティーの再開などを検討している"
+      },
+      {
+        "url": "https://cdp-japan.jp/news/20240520_7774",
+        "title": "「政治資金パーティーの開催の禁止に関する法律案」を衆院に提出",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2024-05-20",
+        "excerpt": "政治資金パーティーの開催を全面的に禁止し"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年5月20日は開催そのものを全面禁止する法案で、2年以上前。2025年3月19日提出・3月20日掲載の法案は、会社・労働組合・職員団体等がパーティー対価を支払うことを禁止し、開催そのものの禁止ではない。2026年9月30日の田名部幹事長会見は、財政事情から自粛してきたパーティーの再開を検討すると述べている。開催の全面禁止と再開検討は食い違うため、新しい資料を優先し、現行を開催禁止とはしなかった。購入者公開の金額基準を新たに定める記述は、これらの資料では確認できなかった。"
+  },
+  {
+    "party": "komei",
+    "item": "M02",
+    "summary": "パーティー券購入者の公開基準を20万円超から5万円超へ引き下げ、支払いを銀行振込に限る規制を進めている。",
+    "position_tag": "規制強化（公開基準引下げ等）",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/content/p415544/",
+        "title": "政治改革",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2025-04-30",
+        "excerpt": "「２０万円超」から寄付と同様の「５万円超」へと大幅に引き下げ"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2025年4月30日の政治改革ページ。公開基準の引下げと口座振込の限定を、党がリードして実現した改革として記している。開催の禁止ではない。数字はページの全角表記。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M02",
+    "summary": "派閥の政治資金パーティー開催禁止など規制強化を掲げ、2026年の活動方針では党主催パーティーの再開も記している。",
+    "position_tag": "規制強化（公開基準引下げ等）",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/news/policy/20240419_10",
+        "title": "「政治資金規正法改正についての骨子案」を発表",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2024-04-19",
+        "excerpt": "派閥による政治資金パーティーの開催禁止"
+      },
+      {
+        "url": "https://new-kokumin.jp/wp-content/uploads/2026/04/b13cf326c486f3fd6d101f675e927f07.pdf",
+        "title": "2026年度活動方針",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-04-05",
+        "excerpt": "党主催のパーティも早期に再開します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年4月19日の発表は、政治資金パーティーの規制強化の柱として派閥の開催禁止を掲げ、2年以上前。同じ日の骨子PDF（https://new-kokumin.jp/wp-content/uploads/2024/04/f75bca7c29e9b5780149fab337073fa8.pdf）には、対価収入の記載基準を20万円超から5万円超へ下げることとある。PDFは圧縮されておりHTML検証の対象外のため、抜粋はHTML記事の文言にした。2026年4月5日の活動方針は党主催パーティーの早期再開を書いており、パーティー全般の禁止ではない。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M02",
+    "summary": "政治資金パーティーは今後も行うとし、収入と使途の透明化を重視している。2025年も自党のパーティー開催を告知している。",
+    "position_tag": "存続",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/2020/news/10251/",
+        "title": "1月24日定例記者会見",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2024-02-07",
+        "excerpt": "政治資金パーティーはこれからもやっていく"
+      },
+      {
+        "url": "https://sanseito.jp/news/n3182/",
+        "title": "参政党定例記者会見報告 3月26日（水）",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2025-04-07",
+        "excerpt": "政治資金パーティー「参政党フェス2025"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年1月24日会見（掲載2024年2月7日）は、パーティーをやめさせると活動に支障が出るとして継続し、いくら入り何に使ったかを透明化すると述べている。2年以上前。購入者公開の金額基準（5万円超、全面公開など）は確認できなかった。2025年3月26日会見（掲載4月7日）は「参政党フェス2025」の開催を告知しており、継続の方針は変わっていない。金額基準がないため、規制強化ではなく存続とした。"
+  },
+  {
+    "party": "jcp",
+    "item": "M02",
+    "summary": "企業・団体によるパーティー券の購入を、企業・団体献金に含めて全面禁止するとしている。",
+    "position_tag": "規制強化（公開基準引下げ等）",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "企業・団体によるパーティー券購入を含む企業・団体献金を全面禁止します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026総選挙政策。禁止の対象は企業・団体による購入で、パーティー開催そのものの禁止や、購入者を公開する金額基準は同じページでは確認できなかった。企業・団体の購入禁止を規制強化に分類した。"
+  },
+  {
+    "party": "inochi",
+    "item": "M02",
+    "summary": "基本政策と寄附案内を確認したが、政治資金パーティーの禁止・規制・公開基準は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "基本政策（https://inochinoto.jp/policy/）に政治資金パーティー、パーティー券の語はなかった。寄附案内（https://inochinoto.jp/donationtop/）は個人・法人の寄附受付で、パーティーの記述はない。前身の2024年9月政策の踏襲ページにも該当記述は確認できなかった。"
+  },
+  {
+    "party": "sdp",
+    "item": "M02",
+    "summary": "政治資金パーティーは、いかなる形も含めて全面的に禁止すべきだとしている。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/statement/kane/",
+        "title": "「政治とカネ」問題への社会民主党の見解",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2024-04-09",
+        "excerpt": "政治資金パーティはこの際いかなる形も含めて全面的に禁止すべきである"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2024年4月9日の見解で、2年以上前。全面禁止のため、購入者公開の金額基準を残す主張ではない。2026年衆院選公約ページ（https://sdp.or.jp/2026election/）にパーティーの語はなかった。2026年11月26日の党首会見記事（https://sdp.or.jp/sdp-paper/toushu-133/）は個別の大臣パーティーを批判するが、制度としての全面禁止の再掲は確認できなかった。禁止を撤回する新しい資料もなかったため、2024年見解を採用した。"
+  },
+  {
+    "party": "mirai",
+    "item": "M02",
+    "summary": "2026年衆院選の選挙公報で、企業団体献金と政治資金パーティーはゼロだと掲げている。",
+    "position_tag": "禁止",
+    "sources": [
+      {
+        "url": "https://team-mir.ai/election/shugiin-2026/senkyo-koho",
+        "title": "選挙公報（衆議院選挙2026）",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "企業団体献金、政治資金パーティ、ゼロ"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "確認できたのは自党の実績として政治資金パーティーがゼロという選挙公報の記載。開催を法律で禁じる法案や、購入者公開の金額基準は公式サイト上では確認できなかった。公報ページに制定日の記載は確認できなかった。比例ブロックの複数候補の公報に同じ文言がある。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M02",
+    "summary": "重点政策と寄附案内を確認したが、政治資金パーティーの禁止・規制・公開基準は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）と寄附案内（https://hoshuto.jp/donate/）を確認した。寄附案内の5万円超は個人寄附の収支報告書公開の話で、政治資金パーティーの購入者公開基準ではない。パーティー券の記述は確認できなかった。"
+  },
+  {
+    "party": "chudo",
+    "item": "M02",
+    "summary": "衆院選政策と党ニュースを確認したが、政治資金パーティーの禁止・規制・公開基準は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "衆院選2026の第5の柱（https://craj.jp/election2026/policies/reform/）は企業・団体献金の受け手制限と上限で、パーティーの記述はない。2026年4月7日の政治改革本部（https://craj.jp/news/20260408_0294）は政治資金調達のあり方を執行役員会に託したと書き、パーティーの結論は記事にない。清算手続き中で、分裂後の新しい方針も確認できなかった。"
+  },
+  {
+    "party": "genzei",
+    "item": "M02",
+    "summary": "公式サイトに、政治資金パーティーの禁止・規制・公開基準の記述はなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、政治資金パーティー、パーティー券の語はなかった。2026年1月末以降更新停止のため、未記載のままとした。"
+  }
+]
