@@ -1,0 +1,318 @@
+[
+  {
+    "party": "ldp",
+    "item": "M09",
+    "summary": "人口減少を理由に比例定数を31減らし、小選挙区による民意の集約を強める法案を提出した。",
+    "position_tag": "小選挙区中心維持",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/information/214604.html",
+        "title": "衆院選挙制度改革関連法案を国会に提出",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2026-11-12",
+        "excerpt": "小選挙区による民意の集約をより重点化するため、比例代表の定数を削減します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年11月12日、維新・国民民主党と共同で、比例定数を31削減する公選法改正案を提出した。小選挙区による集約を重視する一方、比例の配分はドント式から修正サンラグ式に改め、共同名簿も認めると書く。小選挙区そのものの廃止や中選挙区制は書いていない。"
+  },
+  {
+    "party": "ishin",
+    "item": "M09",
+    "summary": "当面は定数1割削減を目指し、並立制の廃止や中選挙区制の導入も検討するとしている。",
+    "position_tag": "抜本見直し（方向性多様）",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "小選挙区比例代表並立制の廃止や中選挙区制の導入なども含め検討します"
+      },
+      {
+        "url": "https://o-ishin.jp/policy/8saku2026.html",
+        "title": "維新八策2026 個別政策集",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "まずは１割を目標とした衆議院議員の定数削減法案を成立させます"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "同じ八策2026に、定数1割削減の成立と、並立制の廃止や中選挙区制の導入を含めた検討が並ぶ。ページに制定日は確認できなかった。2026年の活動方針は、今国会でまず1割削減を成立させると書く。自民党の2026年11月12日発表では、3党提出の改正案は比例31削減で小選挙区の集約を強める内容である。方式の結論は検討段階なので、この区分にした。"
+  },
+  {
+    "party": "minkai",
+    "item": "M09",
+    "summary": "比例だけを31減らす案には賛成できないとし、定数の前に選挙制度の抜本改革が必要だとしている。",
+    "position_tag": "抜本見直し（方向性多様）",
+    "sources": [
+      {
+        "url": "https://note.com/drp_japan2026/n/ne7c386493e5a",
+        "title": "【幹事長会見】衆院比例31議席削減「到底賛成できない」",
+        "publisher": "民主改革の会",
+        "source_type": "主張",
+        "published_at": "2026-10-28",
+        "excerpt": "比例の定数のみを31削減するということについては、到底賛成できない"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年10月27日の幹事長発言（翌28日公開）。抜本改革をせず比例だけを31削減する案は議員総会で異論なく了承され、反対だと説明している。綱領（https://note.com/drp_japan2026/n/n4b5501e6069d、2026年9月17日）は「民意が正しく反映される選挙制度改革」とだけ書き、小選挙区維持か比例強化か、中選挙区かは書いていない。代替方式を一つに決めていないため、この区分にした。"
+  },
+  {
+    "party": "cdp",
+    "item": "M09",
+    "summary": "選挙制度は不断に見直すとし、比例31削減は少数政党を含めた丁寧な議論が必要だと指摘している。",
+    "position_tag": "抜本見直し（方向性多様）",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/visions/policies2025/10",
+        "title": "立憲民主党 政策集2025「選挙・政治改革」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "選挙制度、議員定数、衆議院と参議院の在り方などについて、不断の見直し"
+      },
+      {
+        "url": "https://cdp-japan.jp/news/20261028_0701",
+        "title": "田名部幹事長「選挙制度は民主主義の基盤であり、少数政党も含めて丁寧な議論が必要」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2026-10-28",
+        "excerpt": "選挙制度は民主主義の基盤であり、少数政党も含めて丁寧な議論が必要だと指摘"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "政策集2025は、衆院では1票の較差と区割りの是正、参院では合区解消を書くが、小選挙区の維持や比例代表への切り替えとは書いていない。制定日は確認できなかった。2026年10月28日の幹事長会見は、比例31削減について削減数の根拠や区割りの説明が不十分で、数の力で進めてよいことではないと述べている。方式を一つに決めていないため、この区分にした。"
+  },
+  {
+    "party": "komei",
+    "item": "M09",
+    "summary": "比例だけを31減らす案は根拠が乏しいとして反対し、小選挙区と比例の均衡を崩すべきでないとしている。",
+    "position_tag": "抜本見直し（方向性多様）",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p515338/",
+        "title": "【主張】衆院比例のみ31削減 根拠乏しいまま強行するのか",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2026-11-02",
+        "excerpt": "比例代表だけを31議席削減する案には十分な根拠が示されていない"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年11月2日の主張は、導入時の小選挙区と比例の「3対2」を保つべきで、削るなら小選挙区も対象ではないかと書く。第三者機関の答申を待たず比例だけを先行して削ることに反対し、代替として中選挙区制や比例中心とは書いていない。2026年11月1日の報道（https://www.komei.or.jp/komeinews/p515430/）も、第三者機関の議論を待てと幹事長が述べている。方式を一つに決めていないため、この区分にした。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M09",
+    "summary": "地方の小選挙区を守るため比例で31削減するとし、抜本改革までのつなぎだと説明している。",
+    "position_tag": "小選挙区中心維持",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/news/business/20261029_1",
+        "title": "三党幹事長・実務者会談で衆議院選挙制度の見直しについて合意",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-10-29",
+        "excerpt": "地方の小選挙区を守るためにも、やむなく比例代表で対応する"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年10月29日、自民・維新と比例31削減を含む合意に署名した。幹事長は、小選挙区を削ると地方の声が届きにくくなるため比例で対応すると説明し、抜本改革までのつなぎだと述べている。政策ページ（https://new-kokumin.jp/policies/policy5）は「抜本的な選挙制度改革（中選挙区連記制、議員定数の削減、参議院の合区解消）」と書く。中選挙区連記制を撤回した文言はなく、直近の合意説明を採った。食い違いはこの注記に残す。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M09",
+    "summary": "比例だけを削るのは民意の切り捨てだとして反対し、削減するなら中選挙区制の見直しもセットにすべきだとしている。",
+    "position_tag": "比例代表強化・中選挙区等",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/news/n11704/",
+        "title": "参政党 定例記者会見報告 令和8年10月28日",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2026-11-11",
+        "excerpt": "比例のみを削減するのは「民意の切り捨て」"
+      },
+      {
+        "url": "https://sanseito.jp/news/n10861/",
+        "title": "参政党 定例記者会見報告 令和8年9月30日",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": "2026-10-16",
+        "excerpt": "中選挙区制への見直しなどをセットにし"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年10月28日の会見報告（11月11日公開）は、比例31削減と復活要件の引上げに反対し、民意が反映される制度を提案すると書く。9月30日の会見は、現行のまま比例だけを1割削ることに反対し、削るなら中選挙区制の見直しなどをセットにすべきだとしている。2024年の衆院選公約（https://sanseito.jp/50th_hore_policy）は完全比例代表制、八の柱（https://sanseito.jp/2020/hashira08/）は中選挙区制の復活と書く。新しい会見は中選挙区を挙げ、完全比例とは一致しない。新しい方を採り、食い違いを残す。"
+  },
+  {
+    "party": "jcp",
+    "item": "M09",
+    "summary": "比例31削減に反対し、小選挙区中心を強めるものだとして、比例代表中心の抜本改革が必要だとしている。",
+    "position_tag": "比例代表強化・中選挙区等",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/akahata/aik26/2026-12-01/2026120101_01_0.php",
+        "title": "比例31削減法案 強行可決",
+        "publisher": "しんぶん赤旗",
+        "source_type": "主張",
+        "published_at": "2026-12-01",
+        "excerpt": "比例代表中心の選挙制度への抜本改革こそ必要"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年12月1日の機関紙は、11月30日の衆院政治改革特別委員会で塩川議員が反対討論し、比例の縮小は小選挙区制中心を強めると批判し、比例代表中心への抜本改革が必要だと訴えたと報じている。自党の討論の紹介であり、他党の批判記事ではない。"
+  },
+  {
+    "party": "inochi",
+    "item": "M09",
+    "summary": "小選挙区ではなく比例代表の強化を検討し、比例だけを31減らす法案には反対している。",
+    "position_tag": "比例代表強化・中選挙区等",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/policy/",
+        "title": "いのちの党 基本政策",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "比例代表制の強化などを含めて検討する"
+      },
+      {
+        "url": "https://inochinoto.jp/comment/33222/",
+        "title": "比例定数31削減法案に反対しました",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": "2026-12-01",
+        "excerpt": "比例代表だけを17.6％削減します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "基本政策は、前身の2024年9月の政策を踏襲すると書き、小選挙区制ではなく比例代表の強化などを検討するとある。制定日の新しい更新日は確認できなかった。2026年12月1日の声明は、小選挙区を据え置いて比例だけを削る法案に反対し、多様な民意が反映される制度を求める。中選挙区制とは書いていない。"
+  },
+  {
+    "party": "sdp",
+    "item": "M09",
+    "summary": "小選挙区を見直し比例代表中心に改めるとし、比例だけを31減らす合意には反対している。",
+    "position_tag": "比例代表強化・中選挙区等",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/2026election/",
+        "title": "第51回衆議院議員総選挙 衆院選2026",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "小選挙区制を見直し、比例代表中心の選挙制度に改める"
+      },
+      {
+        "url": "https://sdp.or.jp/statement/261031danwa/",
+        "title": "衆議院比例定数31削減を含む自民・維新・国民3党合意に抗議する",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2026-10-31",
+        "excerpt": "社民党は、定数削減を含む選挙制度の見直しに反対である"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "2026年衆院選の公約ページに比例代表中心への改革がある。ページに公布日は確認できなかった。2026年10月31日の幹事長談話は、比例のみ31削減の合意に抗議し、定数削減を含む見直しに反対すると書く。結語は、並立制が最善かを議論すべきだとも述べるが、公約の比例中心を撤回してはいない。公約を制度の方向、談話を直近の定数削減への態度として併記した。"
+  },
+  {
+    "party": "mirai",
+    "item": "M09",
+    "summary": "比例だけを自動で45減らす法案に反対し、小選挙区の優先順位投票と比例のサンラグ方式を提案している。",
+    "position_tag": "抜本見直し（方向性多様）",
+    "sources": [
+      {
+        "url": "https://team-mir.ai/artifacts/hirei-teisuu-sakugen/proposal.html",
+        "title": "比例定数削減への意見表明",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "チームみらいは、以下の観点から、この法案に強く反対しています"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "意見表明は、協議が1年で着地しなければ比例176から45を自動で削る法案への反対である。死票の主因は小選挙区だとし、小選挙区に優先順位付き投票、比例にサンラグ方式を提案する。ページに日付は確認できなかった。その後の比例31削減について、党がAI作成と明記した法案解説以外の専用ページは確認できなかった。AI作成のページは根拠にしていない。小選挙区の廃止や中選挙区制とは書いていないため、この区分にした。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M09",
+    "summary": "2026年8月改訂の重点政策に、衆院の選挙制度や比例定数削減への態度は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）に、衆院の小選挙区・比例代表・中選挙区や、2026年秋の比例定数削減はない。議員歳費の引下げや政党交付金の半減は、選挙制度の方式ではない。"
+  },
+  {
+    "party": "chudo",
+    "item": "M09",
+    "summary": "定数は民意を反映する選挙制度改革とセットで議論するとしており、方式の結論は書いていない。",
+    "position_tag": "抜本見直し（方向性多様）",
+    "sources": [
+      {
+        "url": "https://craj.jp/election2026/policies/reform/",
+        "title": "第5の柱 不断の政治改革と選挙制度改革",
+        "publisher": "中道改革連合",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "民意を的確に反映する選挙制度改革とセットで丁寧に議論します"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "衆院選2026の政策は、定数を選挙制度改革とセットで議論すると書く。小選挙区維持か比例強化か、中選挙区かは書いていない。ページに制定日は確認できなかった。2026年2月24日の代表質問（https://craj.jp/files/download/2026/UIDn/yMTa/XTny/2026UIDnyMTaXTnyOK5RTq34.pdf）は、定数削減そのものは否定せず、「比例定数のみ削減」は取らないよう求めている。2026年秋の31削減法案への追加声明は確認できなかった。清算手続き中で、分裂後の更新も確認できなかった。方式を一つに決めていないため、この区分にした。"
+  },
+  {
+    "party": "genzei",
+    "item": "M09",
+    "summary": "公式サイトに、衆院の選挙制度や比例定数削減への態度は書かれていない。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-01",
+    "researcher": "cursor:grok-4.7-high-fast",
+    "verifier": null,
+    "notes": "公式サイト（http://genzeiyukoku.jp/）は理念、結党の挨拶、2026年衆院選の候補者名簿が中心で、小選挙区・比例代表の制度論や定数削減への態度はない。掲載の最新予定は2026年1月31日と2月1日のテレビ出演である。"
+  }
+]
