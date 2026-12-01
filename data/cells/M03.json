@@ -25,7 +25,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "令和8年4月8日の交付決定で自由民主党は15,363,496,000円。11月12日の法案記事にある検討は、共同名簿を認める場合の選挙運動と交付金の扱いで、廃止や減額を決めた記述ではない。Jファイル2026（https://www.jimin.jp/policy/jfile/detail_905.html）に助成制度の廃止・減額は確認できなかった。2024年11月22日の記事（https://www.jimin.jp/news/information/209443.html）は起訴された議員分の交付停止を基本方針に含み、2年以上前。新しいJファイルへの再掲は確認できなかった。"
   },
   {
@@ -54,7 +54,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "大綱の日付はページ上「令和 6 年 1 月 29 日」で、2年以上前。同じページに「政治資金規正法および政党助成法の罰則・規制強化」もある。制度の廃止ではなく、支給資金の再整理と罰則強化。八策2026（https://o-ishin.jp/policy/8saku2026.html）に政党助成の廃止は確認できなかった。令和8年4月8日の交付決定は2,815,744,000円。"
   },
   {
@@ -91,7 +91,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "規約第36条は経費を党費、寄附、事業収入、政党交付金等で充てるとし、制度の拒否ではない。本文日付は2026年9月17日。結党は1月1日と2月9日の届出基準日より後で、4月8日決定の11党（自民、立憲、維新、国民、中道、参政、公明、れいわ新選組、チームみらい、日本保守党、社民）に名前はない。10月20日の交付資料も同じ11党で、民主改革の会はない。"
   },
   {
@@ -120,7 +120,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "9月30日の田名部幹事長の会見記事は、衆院議員の離党で来年以降の交付金が現在の人数分に減るという財政事情を説明する。国の制度の廃止や減額を求める記述ではない。令和8年4月8日の交付決定は3,118,990,000円。"
   },
   {
@@ -149,13 +149,13 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "2025年9月27日の西田実仁参院議員談話は、交付金の財源が税金であることを述べたうえで、制度の目的に沿って使途を公表する内容。談話中の金額は令和6年分の使途で、令和8年分ではない。廃止や減額の要求は確認できなかった。令和8年4月8日の交付決定は1,398,090,000円。地方議員の個人ページは党本部の立場として使っていない。"
   },
   {
     "party": "dpfp",
     "item": "M03",
-    "summary": "令和8年分を受給している。2026年の活動方針は、交付金に過度に依存しない財政への転換を続けるとしている。",
+    "summary": "令和8年分を受給している。2026年活動方針で交付金への過度な依存からの転換を掲げ、2024年大綱では交付金のあり方見直しも示した。",
     "position_tag": "制度見直し・受給",
     "sources": [
       {
@@ -178,8 +178,8 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
-    "notes": "第6回定期大会（2026年4月5日）の活動方針は、自主財源を広げ、交付金への過度な依存から転換する取り組みを続けるとする。制度の廃止ではない。規約（https://new-kokumin.jp/about/protocol1）第46条も経費に政党交付金を充てる。令和8年4月8日の交付決定は2,715,454,000円。2024年1月の「令和の政治改革大綱」にある交付金のあり方の見直しは2年以上前で、新しい活動方針を採用した。"
+    "verifier": "antigravity:gemini",
+    "notes": "第6回定期大会（2026年4月5日）の活動方針は、自主財源を広げ、交付金への過度な依存から転換する取り組みを続けるとする。制度の廃止ではない。規約（https://new-kokumin.jp/about/protocol1）第46条も経費に政党交付金を充てる。令和8年4月8日の交付決定は2,715,454,000円。2024年1月の「令和の政治改革大綱」にある交付金のあり方の見直しは2年以上前で、新しい活動方針を主出典としつつ要約にも見直し方針を補足した。"
   },
   {
     "party": "sanseito",
@@ -207,7 +207,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "会見は令和6年12月25日、ページの日付は2025.1.10。神谷代表の回答は、企業献金を受け取った分だけ交付金を減額する調整案で、制度そのものの廃止ではない。同じ回答は交付金が政治活動に必要だという前提にも触れる。党費減額のお知らせ（https://sanseito.jp/news/n598/）は助成金の増額を党費減額の理由にしており、受給を前提とする。令和8年4月8日の交付決定は1,989,071,000円。2026年にこの減額案を撤回した公式資料は確認できなかった。"
   },
   {
@@ -244,7 +244,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "2026年1月21日の総選挙政策は、企業・団体献金も政党助成金も受け取らないとし、制度の廃止を書く。4月8日決定の11党は自民、立憲、維新、国民、中道、参政、公明、れいわ新選組、チームみらい、日本保守党、社民で、日本共産党はない。10月20日の交付資料（https://www.soumu.go.jp/main_content/001096056.pdf）も同じ11党。"
   },
   {
@@ -281,7 +281,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "規約は経費を寄附金、事業収入、政党交付金等で充てる。ページの最新の附則は令和8年8月6日実施で、会計条項だけの改正日は切り分けていない。制度廃止の記述は規約に見当たらなかった。4月8日の交付決定は旧称「れいわ新選組」で701,458,000円。10月20日の資料は注記で、いのちの党は令和8年8月6日にれいわ新選組から名称を変更したとし、同じ年額で10月分を交付している。"
   },
   {
@@ -310,7 +310,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "党則第38条は経費を党費、協力党費、事業収入、寄付金及び交付金で充当する。ページ上で確認できた直近の改正施行は2022年3月20日で、2年以上前。この条だけの改正日は特定できない。2023年11月24日の収支公表（https://sdp.or.jp/information/houkoku/）は政党交付金が収入の過半だと説明し、政党助成制度の透明性を高めると書く。廃止は書かれておらず、こちらも2年以上前のため抜粋の出典にはしていない。令和8年4月8日の交付決定は231,963,000円。"
   },
   {
@@ -339,7 +339,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "選挙制度改革案は、交付金の配分を現行の議席数50%＋得票数50%から得票数100%へ変える。制度の廃止ではない。ページに公表日は確認できなかった。令和8年4月8日の交付決定は568,297,000円。同じ資料の注記では、チームみらいは令和7年中に新たに政党要件を満たし、令和7年分は9月12日の決定後の10月・12月分だけとしている。"
   },
   {
@@ -368,7 +368,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "重点政策のページ先頭は2026/8/6改訂。半額程度への法改正を掲げ、制度の廃止ではない。令和8年4月8日の交付決定は295,144,000円で、法改正前の算定による受給。"
   },
   {
@@ -405,7 +405,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "4月8日の交付決定は2,338,812,000円。9月11日の党ニュースは、今後も受け取ることへの批判に対し、小川代表が批判を厳しく受け止めるとし、選挙費用の精算が残るため責任を果たす必要があると述べた、と書く。抜粋は、使途の説明責任を年末か年始に報告する検討に触れた部分。返還するとまでは書いていない。10月20日の交付資料にも中道改革連合が残り、決定額2,338,812,000円、10月1日請求、10月分584,703,000円。分裂後も10月分は交付されている。"
   },
   {
@@ -426,7 +426,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "4月8日決定の11党は自民、立憲、維新、国民、中道、参政、公明、れいわ新選組、チームみらい、日本保守党、社民で、減税日本・ゆうこく連合はない。10月20日の交付資料（https://www.soumu.go.jp/main_content/001096056.pdf）も同じ11党。公式サイト（http://genzeiyukoku.jp/）に政党交付金・政党助成・政治資金の記述はなかった。賛否が書かれていないため、不受給の実態で区分した。"
   }
 ]

@@ -25,7 +25,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": ""
   },
   {
@@ -54,7 +54,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ政策集に、小型原子炉や高速炉など次世代型原子炉の実用化に向けた研究開発もある。日付は令和7年10月20日。"
   },
   {
@@ -66,37 +66,37 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "公式note（https://note.com/drp_japan2026/n/n4b5501e6069d）を開いた。原発、原子力、再稼働、新増設、脱原発の語はなかった。"
   },
   {
     "party": "cdp",
     "item": "P04",
-    "summary": "原発の新設・増設は行わず、再稼働は認めず、すべての原発の速やかな停止と廃炉を目指している。",
+    "summary": "新設・増設は行わず全原発の速やかな停止と廃炉を目指し、地元合意なき再稼働を認めず2050年までのできる限り早い原発ゼロを掲げる。",
     "position_tag": "反対",
     "sources": [
       {
-        "url": "https://cdp-japan.jp/about/basic-policies",
-        "title": "立憲民主党基本政策",
+        "url": "https://cdp-japan.jp/visions/policies2025/25",
+        "title": "立憲民主党 政策集2025「エネルギー」",
         "publisher": "立憲民主党",
         "source_type": "主張",
-        "published_at": "2021-03-30",
-        "excerpt": "原子力発電所の新設・増設は行わず"
+        "published_at": "2025-06-18",
+        "excerpt": "原子力発電所の新設・増設は行わず、全ての原子力発電所の速やかな停止と廃炉決定"
       },
       {
-        "url": "https://cdp-japan.jp/about/basic-policies",
-        "title": "立憲民主党基本政策",
+        "url": "https://cdp-japan.jp/visions/policies2025/25",
+        "title": "立憲民主党 政策集2025「エネルギー」",
         "publisher": "立憲民主党",
         "source_type": "主張",
-        "published_at": "2021-03-30",
-        "excerpt": "すべての原子力発電所の速やかな停止と廃炉決定をめざします。"
+        "published_at": "2025-06-18",
+        "excerpt": "地元合意がないままの原子力発電所の再稼働は認めません。"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
-    "notes": "基本政策の日付は2021年3月30日で、2年以上前。同じページに、地元合意がないままの再稼働は認めないともある。2025年政策集のページは開いたが、原発の本文は取得できなかった。速やかな停止を掲げているため反対とした。"
+    "verifier": "antigravity:gemini",
+    "notes": "Phase 2検証で2021年基本政策から最新の政策集2025「エネルギー」（2025年6月18日公表）へ根拠を更新。同ページは2050年までのできる限り早い時期に原子力発電にも依存しないカーボンニュートラル達成を掲げつつ、全原発の速やかな停止と廃炉決定を明記しているため「反対」とした。"
   },
   {
     "party": "komei",
@@ -124,7 +124,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "政策一覧（https://www.komei.or.jp/komeipolicy/）には原発の記述がなかった。2025年2月25日の党公式主張が根拠。再稼働は規制委員会の審査合格と地元の理解が大前提で、建て替えは廃炉が前提で総基数は増えないとも書いている。"
   },
   {
@@ -145,7 +145,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ項目に、安全確保を大前提とする旨がある。"
   },
   {
@@ -166,7 +166,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "既存原発の再稼働を認めるか反対するかの一文は、開いた政策カタログでは確認できなかった。次世代型の原子力活用を推進すると明記されているため、推進・新増設容認とした。"
   },
   {
@@ -187,7 +187,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ政策に、原発ゼロの日本を目指すともある。"
   },
   {
@@ -208,7 +208,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ箇所に、2050年までに自然エネルギー100％を目指すともある。"
   },
   {
@@ -229,7 +229,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "機関紙「社会新報」2026年1月25日の公約発表記事の見出しに、脱原発と再稼働拒否が並ぶ。基本政策ページには2023政策集の「原発稼働はただちにゼロ」もあるが、より新しい公約発表を根拠にした。"
   },
   {
@@ -258,7 +258,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "2030年時点で25基以上の運転を実現するともある。次世代型の普及は2030年代後半以降と書いているため、再稼働容認にとどまらず推進・新増設容認とした。"
   },
   {
@@ -270,7 +270,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "重点政策（https://hoshuto.jp/policy/）を開いた。原発、原子力、再稼働、新増設、脱原発の語はなかった。"
   },
   {
@@ -299,7 +299,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "再稼働の条件として、安全性の確認と実効性のある避難計画も挙げている。新増設を進める文言は確認できなかった。基本政策の日付は令和8年1月15日。"
   },
   {
@@ -311,7 +311,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、原発、原子力、再稼働、新増設、脱原発の語はなかった。"
   }
 ]

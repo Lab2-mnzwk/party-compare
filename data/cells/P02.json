@@ -33,7 +33,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": ""
   },
   {
@@ -62,7 +62,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ政策集に、専守防衛の定義のうち必要最小限とする規定・解釈の見直しと、防衛力の抜本的強化がある。個別政策集の日付は令和7年10月20日。"
   },
   {
@@ -83,37 +83,37 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "独立した政策集はなく、公式noteの第4の柱が外交・防衛の記述。自衛隊の任務の内訳は確認できなかった。"
   },
   {
     "party": "cdp",
     "item": "P02",
-    "summary": "国際協調と専守防衛を貫き、抑止力を維持しつつ米軍基地の負担軽減と地位協定の改定を進めるとしている。",
+    "summary": "専守防衛に徹し、日米安保体制を基軸に日米同盟を深化させつつ、自衛隊の継戦能力や防衛力の整備を進めるとしている。",
     "position_tag": "維持・専守防衛",
     "sources": [
       {
-        "url": "https://cdp-japan.jp/about/basic-policies",
-        "title": "立憲民主党基本政策",
+        "url": "https://cdp-japan.jp/visions/policies2025/19",
+        "title": "立憲民主党 政策集2025「外交・安全保障」",
         "publisher": "立憲民主党",
         "source_type": "主張",
-        "published_at": "2021-03-30",
-        "excerpt": "国際協調と専守防衛を貫き"
+        "published_at": "2025-06-18",
+        "excerpt": "専守防衛に徹しつつ、時代の変化に対応した質の高い防衛力の整備"
       },
       {
-        "url": "https://cdp-japan.jp/about/basic-policies",
-        "title": "立憲民主党基本政策",
+        "url": "https://cdp-japan.jp/visions/policies2025/19",
+        "title": "立憲民主党 政策集2025「外交・安全保障」",
         "publisher": "立憲民主党",
         "source_type": "主張",
-        "published_at": "2021-03-30",
-        "excerpt": "抑止力を維持しつつ、米軍基地の負担軽減"
+        "published_at": "2025-06-18",
+        "excerpt": "自衛隊の継戦能力を強化します。"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
-    "notes": "基本政策の日付は2021年3月30日で2年以上前。2025年政策集のページ（https://cdp-japan.jp/visions/policies2025）を開いたが、安保・自衛隊の本文は取得できなかった。同基本政策には安保法制の違憲部分の廃止もあるが、その扱い自体は項目P03の対象。自衛隊の任務の詳細は確認できなかった。"
+    "verifier": "antigravity:gemini",
+    "notes": "Phase 2検証で2021年基本政策から最新の政策集2025「外交・安全保障」（2025年6月18日公表）へ根拠を更新。日米安保体制を安全保障の基軸とし、専守防衛と適合する範囲での防衛力・自衛隊継戦能力強化を明記している。同ページに安保法制の違憲部分廃止もあるが、分類は項目P03の対象。"
   },
   {
     "party": "komei",
@@ -141,7 +141,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "政策一覧（https://www.komei.or.jp/komeipolicy/）には安保・自衛隊・専守防衛の記述がなかった。2025年9月30日付の党公式ニュース（公明新聞の解説）を根拠にした。存立危機事態を自国防衛と説明している。"
   },
   {
@@ -170,7 +170,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じページに、専守防衛に徹しつつ防衛力を強化する旨と、自衛のための打撃力（反撃力）の保持がある。条約の廃棄や専守防衛の放棄は書かれていないため、維持・専守防衛とした。制定日は確認できなかった。"
   },
   {
@@ -199,13 +199,13 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": ""
   },
   {
     "party": "jcp",
     "item": "P02",
-    "summary": "日米安保条約を廃棄して日米友好条約を結ぶとし、辺野古新基地の中止と地位協定の抜本改定も掲げている。",
+    "summary": "日米安保条約を廃棄して日米友好条約を結び、自衛隊は軍縮を進め国民合意のもとで憲法9条完全実施（解消）を目指すとしている。",
     "position_tag": "廃棄・解消",
     "sources": [
       {
@@ -215,13 +215,21 @@
         "source_type": "主張",
         "published_at": "2026-01-21",
         "excerpt": "日米安保条約を廃棄し、日米友好条約を締結します。"
+      },
+      {
+        "url": "https://www.jcp.or.jp/activity/kouryo/",
+        "title": "日本共産党綱領",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2020-01-18",
+        "excerpt": "国民の合意での憲法第九条の完全実施（自衛隊の解消）に向かっての前進"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
-    "notes": "同じ政策に、大軍拡を止めること、辺野古新基地建設の中止、日米地位協定の抜本改定がある。"
+    "verifier": "antigravity:gemini",
+    "notes": "2026総選挙政策に大軍拡反対、辺野古新基地建設中止、日米地位協定の抜本改定がある。Phase 2検証で現行綱領（2020年1月18日改定・2年以上前だが現行）の自衛隊解消方針を補足した。"
   },
   {
     "party": "inochi",
@@ -249,7 +257,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "日米安保条約の廃棄という文言は確認できなかった。安保法制の見直し、地位協定の改定、辺野古新基地の中止、5年間で43兆円の軍事費倍増計画の中止が記されている。現行の拡大した態勢を戻す内容のため、見直し・縮小とした。"
   },
   {
@@ -278,7 +286,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "抜粋した政策ページの見出しは2023政策集で、2年以上前。2026年衆院選公約PDF（https://sdp.or.jp/wp-content/uploads/2026/01/71f84bd2f061b86553936e7a1a83f376.pdf）は開いたが画像中心で、40字以内の原文を安定して抜き出せなかったためexcerptには使っていない。条約の廃棄という文言は、確認できたHTML本文にはない。"
   },
   {
@@ -307,7 +315,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "マニフェストの索引、ビジョン、その他重要分野を開いた。日米安保条約そのものへの態度は確認できなかった。原文は「防衛力の質的に強化します」。専守防衛の堅持が先に書かれているため、維持・専守防衛とした。"
   },
   {
@@ -336,7 +344,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "重点政策に日米安保条約への態度はない。自衛隊の法的位置づけの拡大と、在外邦人・日本協力者の救助を可能にする自衛隊法改正が記されているため、強化・拡大とした。改正日は2026年8月6日。"
   },
   {
@@ -365,7 +373,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "抑止力・対処力の強化と、存立危機事態の自衛権行使を合憲とする記述が並ぶ。上限を専守防衛の範囲内と明示しているため、維持・専守防衛とした。基本政策の日付は令和8年1月15日。非核三原則の堅持もある。"
   },
   {
@@ -377,7 +385,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、自衛・安保・日米・防衛・同盟の語はなかった。"
   }
 ]

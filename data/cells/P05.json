@@ -17,7 +17,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "公約テキストに「9条」の文字はない。4項目の第1が自衛隊の明記で、改正の実現に向けて国民への説明を進めるとあるため、9条改正賛成とした。"
   },
   {
@@ -38,7 +38,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ箇所に、自衛権、国防軍、文民統制、軍事裁判所の明記と、緊急事態条項の創設がある。日付は令和7年10月20日。原文は「削除による」とある。"
   },
   {
@@ -59,7 +59,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "見出しは憲法改正論議の深化だが、続く本文は専守防衛と日米同盟の記述で、改正項目や9条の賛否はない。論議を掲げるにとどまるため、議論容認・慎重とした。"
   },
   {
@@ -88,7 +88,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "9条を残した自衛隊明記の追加にも反対している。一方で、権利拡充に寄与する改定は議論・検討するとしており、改正反対の一括りではないため、議論容認・慎重とした。"
   },
   {
@@ -109,13 +109,13 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "政策一覧（https://www.komei.or.jp/komeipolicy/）には憲法改正の記述がなかった。2025年11月3日の党公式主張は、自民・維新の9条改正を危ういとする。党独自の改正項目や、改正そのものの全面反対は、この記事にはないため、議論容認・慎重とした。"
   },
   {
     "party": "dpfp",
     "item": "P05",
-    "summary": "緊急事態条項の憲法改正条文案を示し、国会機能の維持を改正の内容にしている。",
+    "summary": "緊急事態条項（国会機能維持）の条文案や合区解消を軸に改正を進め、9条は2項の戦力との関係整理を含め本質的な議論を深めるとしている。",
     "position_tag": "改正賛成（9条以外中心）",
     "sources": [
       {
@@ -125,18 +125,26 @@
         "source_type": "主張",
         "published_at": null,
         "excerpt": "緊急事態条項について定めた憲法改正条文案"
+      },
+      {
+        "url": "https://new-kokumin.jp/news/statement/20260503_1",
+        "title": "憲法記念日にあたって（談話）",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-05-03",
+        "excerpt": "9条2項に規定する「戦力」との関係を整理するなど、本質的な議論"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
-    "notes": "現行の憲法ページに、9条を改正するかの結論はない。掲載の中心は緊急事態条項（国会議員の任期延長その他の国会機能維持）のため、改正賛成（9条以外中心）とした。"
+    "verifier": "antigravity:gemini",
+    "notes": "Phase 2検証で2026年5月3日の代表談話を追加。具体的な条文づくりは国会機能維持（緊急事態条項）や合区解消など議論の積み上げがあるテーマに絞る現実的アプローチをとりつつ、9条についても単なる自衛隊明記ではなく9条2項「戦力」との関係整理を含め議論を深めるとしている。"
   },
   {
     "party": "sanseito",
     "item": "P05",
-    "summary": "占領下で作られた憲法を、国民が自分たちで一からつくる創憲を進めている。",
+    "summary": "現行憲法の一部修正（改憲）ではなく、国民主体で一から新しい憲法を創り直す「創憲」（新日本憲法構想案）を掲げている。",
     "position_tag": "改正賛成（9条以外中心）",
     "sources": [
       {
@@ -146,13 +154,21 @@
         "source_type": "主張",
         "published_at": null,
         "excerpt": "憲法を自分たちで一からつくる「創憲」を行っている。"
+      },
+      {
+        "url": "https://sanseito.jp/new_japanese_constitution/",
+        "title": "新日本憲法(構想案)",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "現行憲法の一部を改正する「改憲」ではなく、国民自身が主体となって"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
-    "notes": "9条を改正するか残すかの一文は確認できなかった。憲法を一からつくる創憲を推進し、行き過ぎた緊急事態条項には反対している。9条を中心とした改正案ではないため、改正賛成（9条以外中心）とした。"
+    "verifier": "antigravity:gemini",
+    "notes": "Phase 2検証で新日本憲法（構想案）ページを追加。9条個別改正ではなく憲法全体を一から創り直す「創憲」の立場（行き過ぎた緊急事態条項には反対）。現行選択肢には「全面刷新（創憲）」に相当する区分がなく、確認したHTML本文に9条の直接言及もないため暫定的に「改正賛成（9条以外中心）」を維持しているが、Phase 3でタグ扱い（9条改正賛成に含めるか等）を確認推奨。"
   },
   {
     "party": "jcp",
@@ -172,7 +188,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ政策に、改憲策動に断固反対するともある。"
   },
   {
@@ -201,7 +217,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "維持するとした現行の条文は、憲法9条を指している。緊急事態条項の新設は行わないともある。"
   },
   {
@@ -222,7 +238,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "機関紙「社会新報」2026年1月25日の公約発表記事の見出しに、平和憲法を守ることが挙がっている。基本政策ページには改正の賛否の本文がなかった。"
   },
   {
@@ -243,7 +259,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ項目に、国民主権、基本的人権の尊重、平和主義を堅持するとある。9条を改正するかの結論は書かれていないため、議論容認・慎重とした。"
   },
   {
@@ -264,7 +280,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "重点政策の改正日は2026年8月6日。9条と2項の数字は全角。"
   },
   {
@@ -285,7 +301,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "同じ文に、立憲主義と憲法の基本原理を堅持した上で、責任ある憲法改正論議を深めるとある。9条改正の成案は示していないため、議論容認・慎重とした。日付は令和8年1月15日。"
   },
   {
@@ -297,7 +313,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "antigravity:gemini",
     "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、憲法改正、改憲、9条、護憲の語はなかった。"
   }
 ]
