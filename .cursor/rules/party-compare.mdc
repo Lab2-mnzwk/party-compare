@@ -21,17 +21,22 @@ alwaysApply: true
 - **`git push` は絶対に行わない。**
 - 依頼範囲外の作業（サイト構築や未依頼のファイル変更等）は禁止。気づいた点は報告のみ。
 
-## 3. 調査データの厳守ルール
+## 3. 調査データの厳守ルール（高精度・反ハルシネーション）
 - 調査単位は「1項目 × 全14党」とし、`data/cells/{項目ID}.json` に配列（14件）で保存する。
+- **手順の厳守（根拠先行）：** 記憶で立場を書いてからURLを探してはならない。必ず一次資料URLを実際に開いて本文を読み、原文から40字以内の `excerpt` を抜き出してから `summary` と `position_tag` を書くこと。
 - **一次資料のみを `sources` に入れる**（各党公式サイト・公式note・機関紙公式・官公庁公表資料・国会会議録）。
-  - 報道記事・Wikipedia・まとめサイト・AI概要は `sources` に使わない。
-  - 報道記事しか見つからない場合は `status: "needs_check"` とし、報道URLは `notes` に書く。
+  - 報道記事・Wikipedia・まとめサイト・選挙情報サイト・AI概要は `sources` に入れることを禁止する（検証スクリプトで ERROR になる）。
+  - 報道記事しか見つからない場合は `status: "needs_check"` とし、報道URLと理由を `notes` に書く。
   - 根拠が見つからない場合は推測で埋めず `status: "not_stated"` とする。
+- **鮮度と矛盾の確認：**
+  - 2025年参院選・2026年衆院選や最新綱領・政策集など新しい一次資料を優先する。
+  - 2年以上前（2024年以前）の資料しか見つからない場合は `notes` に明記する。
+  - 同一政党内で資料間の食い違いがある場合は新しい方を採用し、食い違いを `notes` に明記する。
 - **特定の政党に有利・不利な表現を避け、全党を同じ基準・中立表現で扱う。**
 - 各フィールド制約：
   - `position_tag`：`data/items.json` の該当項目 `position_tags` から必ず選択する。
   - `summary`：根拠の丸写しを避け、自分の言葉で1〜2文・80字程度まで。
-  - `sources[].excerpt`：**40字以内**。
+  - `sources[].excerpt`：**原文そのままの抜き出し・40字以内**。
   - `sources[].source_type`：`"主張"` または `"実態"` のみ。
   - `status`：`"researched"` / `"needs_check"` / `"not_stated"` のみ。**`"verified"` は絶対に設定しない**（Phase 3 の人による確認専用）。
   - `verifier`：Phase 1 では必ず `null`。
@@ -41,12 +46,13 @@ alwaysApply: true
   - `chudo`（中道改革連合）：清算手続き中。`https://craj.jp/` を参照。
   - `genzei`（減税日本・ゆうこく連合）：`http://genzeiyukoku.jp/`（HTTPのみ、2026年1月末以降更新停止）。未記載項目は無理に埋めず `not_stated`。
 
-## 4. 必須の検証とコミット手順
-- `data/cells/{項目ID}.json` を作成・更新したら、**コミット前に必ず**以下を実行し、`Validation PASSED` を確認すること：
+## 4. 必須の検証（URL実在・抜粋照合込み）とコミット手順
+- `data/cells/{項目ID}.json` を作成・更新したら、**コミット前に必ず `-CheckUrls` 付きで検証**し、`Validation PASSED` を確認すること：
   ```powershell
-  powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId <項目ID>
+  powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId <項目ID> -CheckUrls
   ```
-- 複数項目を連続で進める場合も、**1項目ごとに検証 → 単独コミット**を行う。
+- `WARN`（抜粋がHTML本文から見つからない／資料が2年以上前など）が出た場合は、実ページを再確認し、捏造や不正確な抜粋でないことを確かめてから修正または `notes` に理由を書くこと。
+- 高精度を保つため、1チャットで扱う項目数は **最大2〜3項目**（実態データ `D01`・`D04` は1項目単独）に抑え、**1項目ごとに検証 → 単独コミット**を行う。
 - コミットメッセージは `DESIGN.md` 8-2 の形式に従う：
   ```text
   data({項目ID}): {項目名}の各党の立場を調査

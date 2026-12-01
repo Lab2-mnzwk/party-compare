@@ -28,39 +28,37 @@
 
 ---
 
-## 2. 【一気に進める用】テーマ別バッチ調査プロンプト
+## 2. 【高精度・推奨】小バッチ調査プロンプト（1チャット2〜3項目）
 
-対象項目を入れ替えて使います（推奨分割：`P01〜P05`、`M01〜M03`、`O01〜O02`、`M04〜M06`、`M07〜M09`）。  
+精度を高く保つため、1チャットあたり **2〜3項目** に分けるのが最も安定します（推奨分割：`P01〜P02`、`P03〜P05`、`M01〜M03`、`O01〜O02`、`M04〜M06`、`M07〜M09`）。  
 ※`data/source_index.json` を作らずに始める場合は `@data/source_index.json` を削除してください。
 
 ```text
 @DESIGN.md @data/parties.json @data/items.json @data/phase0-summary.md @data/source_index.json
 
-目的：Phase 1 調査として、以下の対象項目を上から順に1項目ずつ完了させてください。
+目的：Phase 1 調査として、以下の対象項目を上から順に1項目ずつ高精度で完了させてください。
 
-対象項目：
+対象項目（精度重視のため2〜3項目単位）：
 - P01：目指す社会
 - P02：日米安保・自衛隊の役割
-- P03：安保法制
-- P04：原発
-- P05：憲法改正
 
-各項目での手順（1項目ごとに完了→検証→コミットしてから次へ進む）：
+各項目での手順（1項目ごとに完了→URL実在・抜粋照合→コミットしてから次へ進む）：
 1. `data/items.json` の定義と `position_tags`、`data/parties.json` の全14党を確認する。
-2. 全14党の一次資料を実際に開いて確認し、`data/cells/{項目ID}.json` を作成する（`checked_at: "2026-12-01"`, `researcher: "cursor:grok-4.7-high-fast"`, `verifier: null`）。
-3. `powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId {項目ID}` を実行し、エラー0件（Validation PASSED）にする。WARN が出た場合も根拠が一次資料か再確認する。
-4. `DESIGN.md` 8-2 のコミットメッセージ形式で、その1ファイルのみを単独コミットする。
+2. 全14党の一次資料URLを実際に開いて本文を確認し、**原文からそのまま40字以内の `excerpt` を抜き出してから** `summary` と `position_tag` を記述する（記憶による記述・推測埋めは禁止）。
+3. `data/cells/{項目ID}.json` に出力する（`checked_at: "2026-12-01"`, `researcher: "cursor:grok-4.7-high-fast"`, `verifier: null`）。
+4. `powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId {項目ID} -CheckUrls` を実行し、エラー0件（Validation PASSED）にする。WARN が出た場合は実ページを再確認し、抜粋の修正または `notes` への根拠追記を行う。
+5. `DESIGN.md` 8-2 のコミットメッセージ形式で、その1ファイルのみを単独コミットする。
 
 最終報告：
 - 項目×党の `status` 一覧表
 - `needs_check` / `not_stated` とした党と理由
-- 解釈に迷った点
-- `git log --oneline -8`
+- 解釈に迷った点・WARN が残った場合の理由
+- `git log --oneline -5`
 ```
 
 ---
 
-## 3. 【単項目用】1項目だけ調査するプロンプト（`DESIGN.md` 8-2 準拠）
+## 3. 【最高精度・単項目用】1項目だけ調査するプロンプト（`DESIGN.md` 8-2 準拠）
 
 `{項目ID}` `{項目名}` を差し替えて使います。
 
@@ -70,8 +68,8 @@
 目的：項目「{項目ID}：{項目名}」について全14党の立場を一次資料に基づき調査し、`data/cells/{項目ID}.json` を作成・コミットしてください。
 
 手順：
-1. `data/parties.json` の全14党について一次資料を実際に開いて確認し、`data/cells/{項目ID}.json` に出力する（`researcher: "cursor:grok-4.7-high-fast"`, `verifier: null`）。
-2. `powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId {項目ID}` を実行し、Validation PASSED を確認する。
+1. `data/parties.json` の全14党について一次資料を実際に開いて本文を確認し、原文から40字以内の `excerpt` を抜き出してから `data/cells/{項目ID}.json` に出力する（`researcher: "cursor:grok-4.7-high-fast"`, `verifier: null`）。
+2. `powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId {項目ID} -CheckUrls` を実行し、Validation PASSED を確認する。
 3. `DESIGN.md` 8-2 の形式でコミットする。
 
 完了報告：党ごとの `status` 一覧、`needs_check`/`not_stated` の理由、解釈に迷った点、`git log --oneline -3`。
@@ -94,7 +92,7 @@
    - `inochi` は対象年次が旧党名「れいわ新選組」名義である旨を `notes` に明記する。
    - 対象年次の収支報告書が存在しない2026年結党の党（`minkai`・`chudo`・`genzei` 等）は推測せず `position_tag: "該当データなし"`、`status: "not_stated"` とし理由を `notes` に書く。
    - PDF等で数値が確認できない党は推測で0埋めせず `status: "needs_check"` とし、確認先URLを `notes` に書く。
-3. `powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId D01` を実行し、Validation PASSED を確認してから `DESIGN.md` 8-2 の形式でコミットする。
+3. `powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId D01 -CheckUrls` を実行し、Validation PASSED を確認してから `DESIGN.md` 8-2 の形式でコミットする。
 
 完了報告：採用した年次・基準、党ごとの `status`、数値確認できた党／できなかった党の理由、`git log --oneline -3`。
 ```

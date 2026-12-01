@@ -5,20 +5,24 @@
 .DESCRIPTION
   data/cells/{項目ID}.json が DESIGN.md・data/parties.json・data/items.json の
   ルールを満たしているか機械チェックします。
+  -CheckUrls を指定すると、sources[].url へ実際に HTTP アクセスしてリンク切れ（404等）
+  および HTML 本文中の excerpt 一致も検証します（ハルシネーション・URL捏造防止）。
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId P01
-  powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1
+  powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId P01 -CheckUrls
+  powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -CheckUrls
 #>
 [CmdletBinding()]
 param(
   [string]$ItemId = "",
+  [switch]$CheckUrls,
   [switch]$AllowVerified
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.SecurityProtocolType]::Tls13
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $partiesPath = Join-Path $repoRoot 'data\parties.json'
@@ -43,9 +47,9 @@ $allowedStatuses = if ($AllowVerified) {
   @('researched', 'needs_check', 'not_stated')
 }
 
-$nonPrimaryDomains = @(
+# DESIGN.md 6-2: 報道機関・Wikipedia・まとめサイト等は一次資料(sources)にしない
+$forbiddenSourceDomains = @(
   'wikipedia.org',
-  'ja.wikipedia.org',
   'nhk.or.jp',
   'asahi.com',
   'yomiuri.co.jp',
@@ -58,8 +62,46 @@ $nonPrimaryDomains = @(
   'fnn.jp',
   'tbs.co.jp',
   'ntv.co.jp',
-  'tv-asahi.co.jp'
+  'tv-asahi.co.jp',
+  'go2senkyo.com'
 )
+
+$urlCache = @{}
+
+function Normalize-Text([string]$s) {
+  if ([string]::IsNullOrEmpty($s)) { return "" }
+  $t = $s -replace '&nbsp;', ' ' -replace '&amp;', '&' -replace '&lt;', '<' -replace '&gt;', '>' -replace '&quot;', '"'
+  $t = [regex]::Replace($t, '\s+', '')
+  return $t
+}
+
+function Fetch-UrlInfo([string]$url) {
+  if ($urlCache.ContainsKey($url)) { return $urlCache[$url] }
+  $info = @{ ok = $false; status = 0; isPdf = $false; text = ""; error = "" }
+  try {
+    $res = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 15 -Headers @{'User-Agent' = 'Mozilla/5.0 (compatible; party-compare-validator/1.0)'}
+    $info.ok = $true
+    $info.status = [int]$res.StatusCode
+    $ctype = [string]$res.Headers['Content-Type']
+    if ($ctype -match 'application/pdf' -or $url -match '\.pdf(\?.*)?$') {
+      $info.isPdf = $true
+    } else {
+      $bytes = $res.RawContentStream.ToArray()
+      if ($bytes -and $bytes.Length -gt 0) {
+        $enc = if ($ctype -match 'shift_jis|sjis|cp932') { [System.Text.Encoding]::GetEncoding('shift_jis') } else { [System.Text.Encoding]::UTF8 }
+        $html = $enc.GetString($bytes)
+      } else {
+        $html = [string]$res.Content
+      }
+      $plain = [regex]::Replace($html, '<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>', ' ')
+      $info.text = Normalize-Text $plain
+    }
+  } catch {
+    $info.error = $_.Exception.Message
+  }
+  $urlCache[$url] = $info
+  return $info
+}
 
 $targetFiles = @()
 if ($ItemId -ne "") {
@@ -108,35 +150,35 @@ foreach ($file in $targetFiles) {
 
     foreach ($row in $rows) {
       $propNames = @($row.PSObject.Properties.Name)
-      $pId = if ($propNames -contains 'party') { [string]$row.party } else { '<missing>' }
+      $partyId = if ($propNames -contains 'party') { [string]$row.party } else { '<missing>' }
 
       foreach ($rf in $requiredFields) {
         if ($propNames -notcontains $rf) {
-          $errors.Add("[$pId] Missing required field: '$rf'")
+          $errors.Add("[$partyId] Missing required field: '$rf'")
         }
       }
 
-      if ($pId -ne '<missing>') {
-        if ($expectedPartyIds -notcontains $pId) {
-          $errors.Add("[$pId] Unknown party ID (not in data/parties.json)")
+      if ($partyId -ne '<missing>') {
+        if ($expectedPartyIds -notcontains $partyId) {
+          $errors.Add("[$partyId] Unknown party ID (not in data/parties.json)")
         }
-        if ($seenParties.ContainsKey($pId)) {
-          $errors.Add("[$pId] Duplicate entry for party")
+        if ($seenParties.ContainsKey($partyId)) {
+          $errors.Add("[$partyId] Duplicate entry for party")
         } else {
-          $seenParties[$pId] = $true
+          $seenParties[$partyId] = $true
         }
       }
 
       if ($propNames -contains 'item' -and [string]$row.item -ne $stem) {
-        $errors.Add("[$pId] Field 'item' ('$($row.item)') does not match filename '$stem'")
+        $errors.Add("[$partyId] Field 'item' ('$($row.item)') does not match filename '$stem'")
       }
 
+      $st = if ($propNames -contains 'status') { [string]$row.status } else { '' }
       if ($propNames -contains 'status') {
-        $st = [string]$row.status
         if ($st -eq 'verified' -and -not $AllowVerified) {
-          $errors.Add("[$pId] status='verified' is forbidden in Phase 1/2 (human Phase 3 only)")
+          $errors.Add("[$partyId] status='verified' is forbidden in Phase 1/2 (human Phase 3 only)")
         } elseif ($allowedStatuses -notcontains $st) {
-          $errors.Add("[$pId] Invalid status '$st' (allowed: $($allowedStatuses -join ', '))")
+          $errors.Add("[$partyId] Invalid status '$st' (allowed: $($allowedStatuses -join ', '))")
         }
       }
 
@@ -144,64 +186,82 @@ foreach ($file in $targetFiles) {
         $pt = [string]$row.position_tag
         $allowedTags = @($itemDef.position_tags)
         if ($allowedTags -notcontains $pt) {
-          $errors.Add("[$pId] Invalid position_tag '$pt' (allowed: $($allowedTags -join ' / '))")
+          $errors.Add("[$partyId] Invalid position_tag '$pt' (allowed: $($allowedTags -join ' / '))")
+        }
+        if ($st -eq 'not_stated' -and $pt -notin @('明記なし', '該当データなし')) {
+          $warnings.Add("[$partyId] status='not_stated' but position_tag='$pt' (usually '明記なし' or '該当データなし')")
         }
       }
 
       if ($propNames -contains 'summary') {
         $sum = [string]$row.summary
         if ([string]::IsNullOrWhiteSpace($sum)) {
-          $errors.Add("[$pId] Field 'summary' must not be empty")
+          $errors.Add("[$partyId] Field 'summary' must not be empty")
         } elseif ($sum.Length -gt 100) {
-          $warnings.Add("[$pId] Field 'summary' is $($sum.Length) chars (target ~80 chars)")
+          $warnings.Add("[$partyId] Field 'summary' is $($sum.Length) chars (target ~80 chars)")
         }
       }
 
       if ($propNames -contains 'checked_at') {
         $ca = [string]$row.checked_at
         if ($ca -notmatch '^\d{4}-\d{2}-\d{2}$') {
-          $errors.Add("[$pId] Field 'checked_at' ('$ca') must match YYYY-MM-DD")
+          $errors.Add("[$partyId] Field 'checked_at' ('$ca') must match YYYY-MM-DD")
         }
       }
 
       if ($propNames -contains 'researcher') {
         if ([string]::IsNullOrWhiteSpace([string]$row.researcher)) {
-          $errors.Add("[$pId] Field 'researcher' must not be empty")
+          $errors.Add("[$partyId] Field 'researcher' must not be empty")
         }
       }
 
       if (-not $AllowVerified -and ($propNames -contains 'verifier') -and $null -ne $row.verifier -and [string]$row.verifier -ne "") {
-        $errors.Add("[$pId] Field 'verifier' must be null in Phase 1")
+        $errors.Add("[$partyId] Field 'verifier' must be null in Phase 1")
+      }
+
+      if ($st -eq 'needs_check' -and ($propNames -contains 'notes') -and [string]::IsNullOrWhiteSpace([string]$row.notes)) {
+        $errors.Add("[$partyId] status='needs_check' requires an explanation in 'notes'")
       }
 
       if ($propNames -contains 'sources') {
         $srcs = @($row.sources)
-        $st = if ($propNames -contains 'status') { [string]$row.status } else { '' }
         if ($st -eq 'researched' -and $srcs.Count -lt 1) {
-          $errors.Add("[$pId] status='researched' requires at least 1 entry in 'sources'")
+          $errors.Add("[$partyId] status='researched' requires at least 1 entry in 'sources'")
         }
         $sIdx = 0
         foreach ($s in $srcs) {
           $sIdx++
           if ($null -eq $s) {
-            $errors.Add("[$pId] sources[$sIdx] is null")
+            $errors.Add("[$partyId] sources[$sIdx] is null")
             continue
           }
           $sProps = @($s.PSObject.Properties.Name)
           foreach ($sf in @('url', 'title', 'publisher', 'source_type', 'excerpt')) {
             if ($sProps -notcontains $sf -or [string]::IsNullOrWhiteSpace([string]$s.$sf)) {
-              $errors.Add("[$pId] sources[$sIdx] missing/empty '$sf'")
+              $errors.Add("[$partyId] sources[$sIdx] missing/empty '$sf'")
             }
           }
           if ($sProps -contains 'url') {
             $u = [string]$s.url
             if ($u -notmatch '^https?://') {
-              $errors.Add("[$pId] sources[$sIdx].url must start with http:// or https:// ('$u')")
+              $errors.Add("[$partyId] sources[$sIdx].url must start with http:// or https:// ('$u')")
             } else {
-              foreach ($dom in $nonPrimaryDomains) {
-                if ($u -match [regex]::Escape($dom)) {
-                  $warnings.Add("[$pId] sources[$sIdx].url looks like a non-primary/news domain ('$dom'): verify DESIGN.md 6-1/6-2")
+              $uriHost = try { ([uri]$u).Host.ToLower() } catch { "" }
+              foreach ($dom in $forbiddenSourceDomains) {
+                if ($uriHost -eq $dom -or $uriHost.EndsWith(".$dom")) {
+                  $errors.Add("[$partyId] sources[$sIdx].url uses non-primary domain '$dom' (DESIGN.md 6-2: move to notes with status='needs_check')")
                   break
+                }
+              }
+              if ($CheckUrls) {
+                $info = Fetch-UrlInfo $u
+                if (-not $info.ok) {
+                  $errors.Add("[$partyId] sources[$sIdx].url unreachable: $u ($($info.error))")
+                } elseif (-not $info.isPdf -and ($sProps -contains 'excerpt') -and -not [string]::IsNullOrWhiteSpace([string]$s.excerpt)) {
+                  $normEx = Normalize-Text ([string]$s.excerpt)
+                  if ($info.text.Length -gt 200 -and $normEx.Length -ge 6 -and -not $info.text.Contains($normEx)) {
+                    $warnings.Add("[$partyId] sources[$sIdx].excerpt not found verbatim in fetched HTML (check JS rendering or verify exact quote): '$($s.excerpt)'")
+                  }
                 }
               }
             }
@@ -209,26 +269,32 @@ foreach ($file in $targetFiles) {
           if ($sProps -contains 'source_type') {
             $stype = [string]$s.source_type
             if (@('主張', '実態') -notcontains $stype) {
-              $errors.Add("[$pId] sources[$sIdx].source_type ('$stype') must be '主張' or '実態'")
+              $errors.Add("[$partyId] sources[$sIdx].source_type ('$stype') must be '主張' or '実態'")
             }
           }
           if ($sProps -contains 'excerpt') {
             $ex = [string]$s.excerpt
             if ($ex.Length -gt 40) {
-              $errors.Add("[$pId] sources[$sIdx].excerpt is $($ex.Length) chars (max 40 chars)")
+              $errors.Add("[$partyId] sources[$sIdx].excerpt is $($ex.Length) chars (max 40 chars)")
+            }
+          }
+          if ($sProps -contains 'published_at') {
+            $pa = [string]$s.published_at
+            if ($pa -match '^(20\d{2})' -and [int]$Matches[1] -le 2024) {
+              $warnings.Add("[$partyId] sources[$sIdx].published_at='$pa' is 2+ years old (DESIGN.md 6-3: note in 'notes' and search newer source)")
             }
           }
         }
       }
 
-      if ($null -ne $itemDef -and $itemDef.has_figures -and ($propNames -contains 'status') -and [string]$row.status -eq 'researched') {
+      if ($null -ne $itemDef -and $itemDef.has_figures -and $st -eq 'researched') {
         if ($propNames -notcontains 'figures' -or $null -eq $row.figures) {
-          $errors.Add("[$pId] Item '$stem' has_figures=true and status='researched', so 'figures' object is required")
+          $errors.Add("[$partyId] Item '$stem' has_figures=true and status='researched', so 'figures' object is required")
         } else {
           $fProps = @($row.figures.PSObject.Properties.Name)
           foreach ($ff in @('year', 'basis', 'unit', 'values')) {
             if ($fProps -notcontains $ff) {
-              $errors.Add("[$pId] figures missing required field '$ff'")
+              $errors.Add("[$partyId] figures missing required field '$ff'")
             }
           }
         }
