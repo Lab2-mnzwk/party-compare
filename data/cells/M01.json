@@ -291,9 +291,25 @@
   {
     "party": "mirai",
     "item": "M01",
-    "summary": "自党として法人・団体からの寄付は受け付けず個人寄付のみで活動すると公表（法制上の全面禁止の明記は未確認）。",
+    "summary": "参政党と企業・団体献金を禁止する法案を共同提出した。自党では法人・団体からの寄附を受け付けず、個人寄附のみとする。",
     "position_tag": "禁止",
     "sources": [
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22105014.htm",
+        "title": "第221回国会 衆法第14号 政治資金規正法改正案要綱",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-06-12",
+        "excerpt": "企業・団体による献金・パーティー対価の支払の禁止"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE293A.htm",
+        "title": "第221回国会 衆法第14号 議案審議経過情報",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-06-12",
+        "excerpt": "参政党"
+      },
       {
         "url": "https://team-mir.ai/support/donation",
         "title": "ご寄付に関するご案内",
@@ -312,10 +328,10 @@
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": "antigravity:gemini",
-    "notes": "確認できたのは自党が法人・団体の寄付を受け付けない規則と、個人寄付のみで活動するという公表。トップページには企業・団体献金0円の表示もある。全党を対象に企業・団体献金を禁じる法案の本文は、公式サイト上では確認できなかった。政党支部経由の別段の記述もない。寄付案内とトップに制定日の記載は確認できなかった。"
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2026年6月12日提出の第221回国会衆法第14号は、政党支部への寄附も含め、会社や労働組合などによる政治活動への寄附を禁止する。自党の寄附受付方針は寄附案内で確認した。"
   },
   {
     "party": "hoshu",

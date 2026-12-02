@@ -234,9 +234,25 @@
   {
     "party": "mirai",
     "item": "M02",
-    "summary": "2026年衆院選の選挙公報で、自党は企業団体献金・政治資金パーティーともゼロと掲げている（法制上の全面禁止の明記は未確認）。",
-    "position_tag": "禁止",
+    "summary": "参政党と企業・団体によるパーティー券購入を禁止する法案を共同提出した。自党の開催実績は選挙公報でゼロと公表した。",
+    "position_tag": "規制強化（公開基準引下げ等）",
     "sources": [
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22105014.htm",
+        "title": "第221回国会 衆法第14号 政治資金規正法改正案要綱",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-06-12",
+        "excerpt": "政治資金パーティーの対価の支払をしてはならない。"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE293A.htm",
+        "title": "第221回国会 衆法第14号 議案審議経過情報",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-06-12",
+        "excerpt": "参政党"
+      },
       {
         "url": "https://team-mir.ai/election/shugiin-2026/senkyo-koho",
         "title": "選挙公報（衆議院選挙2026）",
@@ -247,10 +263,10 @@
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": "antigravity:gemini",
-    "notes": "確認できたのは自党の実績として政治資金パーティーがゼロという選挙公報の記載。開催を法律で禁じる法案や、購入者公開の金額基準は公式サイト上では確認できなかった。公報ページに制定日の記載は確認できなかった。比例ブロックの複数候補の公報に同じ文言がある。"
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2026年6月12日提出の第221回国会衆法第14号は、会社や労働組合などによる対価の支払いを禁止する。開催全般の禁止や購入者の公開基準の引下げは盛り込んでいない。自党の開催実績は2026年衆院選の選挙公報で確認した。"
   },
   {
     "party": "hoshu",
