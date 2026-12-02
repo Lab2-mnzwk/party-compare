@@ -1,0 +1,231 @@
+[
+  {
+    "party": "ldp",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党の2025年参院選総括（https://storage2.jimin.jp/pdf/news/information/211343_1.pdf）は友好団体による支援に触れるが団体名がない。寄附案内で国民政治協会を党自身の政治資金団体と明記しているためD02bで扱った。"
+  },
+  {
+    "party": "ishin",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党規約（https://o-ishin.jp/about/agreement/）と維新八策2026を確認した。団体献金の規則には党内等の例外があり、支持団体の有無についての表明とは区別した。"
+  },
+  {
+    "party": "minkai",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式noteの綱領・規約（https://note.com/drp_japan2026/n/n4b5501e6069d）で確認した。"
+  },
+  {
+    "party": "cdp",
+    "item": "D02a",
+    "summary": "連合による選挙支援を受けてきたことを公表し、今後も密に連携するとしている。",
+    "position_tag": "公表あり",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/news/20260408_0188",
+        "title": "【幹事長会見】「3党での統一自治体選挙最大化と中東情勢の実態調査実施を」田名部幹事長",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2026-04-08",
+        "excerpt": "これまで支援を受けてきた連合"
+      },
+      {
+        "url": "https://cdp-japan.jp/news/20260608_0315",
+        "title": "連合より、「2026年度 連合の政策要請」に関する要請を受け、意見交換",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2026-06-04",
+        "excerpt": "今後も連合との連携を密にしながら"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "幹事長会見と政策要請の意見交換で確認。"
+  },
+  {
+    "party": "komei",
+    "item": "D02a",
+    "summary": "創価学会を支持団体とし、公明党はその支持を受ける政党だと説明している。",
+    "position_tag": "公表あり",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/content/p415539/",
+        "title": "創価学会との関係性",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "創価学会という支持団体（宗教法人）が"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式ページで支持団体名を公表している。掲載日の記載なし。"
+  },
+  {
+    "party": "dpfp",
+    "item": "D02a",
+    "summary": "定期大会の活動方針で、連合とその構成組織（産別）を支援団体として挙げている。",
+    "position_tag": "公表あり",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/wp-content/uploads/2026/04/b13cf326c486f3fd6d101f675e927f07.pdf",
+        "title": "国民民主党第6回定期大会議案書（2026年度活動方針）",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2026-04-05",
+        "excerpt": "支援団体である連合並びに構成組織（産別）"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "個別の産別団体名は当該資料にはない。"
+  },
+  {
+    "party": "sanseito",
+    "item": "D02a",
+    "summary": "特定の支援団体や資金源を持たず、宗教団体・企業・業界団体などの支援は受けていないと説明している。",
+    "position_tag": "組織に依存しない旨を表明",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/about/",
+        "title": "参政党とは？",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "特定の支援団体も資金源もありません"
+      },
+      {
+        "url": "https://sanseito.jp/why_sanseito/",
+        "title": "参政党ってどんな党？",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "大企業や宗教団体などの支援のない"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党自身の説明。"
+  },
+  {
+    "party": "jcp",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党の紹介（https://www.jcp.or.jp/web_jcp/）は企業・団体献金を受け取らず党費や購読料、個人の募金等で運営するという財政基盤の説明。2025年参院選の党の総括には後援会の記述があるが、外部の支持団体名は確認できなかった。"
+  },
+  {
+    "party": "inochi",
+    "item": "D02a",
+    "summary": "大企業、労働組合、宗教団体などに依存せず、ボランティアと寄附に支えられていると説明している。",
+    "position_tag": "組織に依存しない旨を表明",
+    "sources": [
+      {
+        "url": "https://inochinoto.jp/",
+        "title": "トップページ",
+        "publisher": "いのちの党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "大企業・労働組合、宗教団体などの組織に頼らず"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "改称後の公式サイトでの党自身の説明。"
+  },
+  {
+    "party": "sdp",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党則第28条（https://sdp.or.jp/party_rules/）は支持・協力団体の制度を定めている。現行の党の掲載資料で具体的な団体名は確認できなかった。"
+  },
+  {
+    "party": "mirai",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式寄附案内（https://team-mir.ai/support/donation）は法人・団体から寄附を受け付けないと説明する。支持・推薦や特定組織への依存の有無の表明とは区別した。"
+  },
+  {
+    "party": "hoshu",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式の寄附案内（https://hoshuto.jp/donate/）は個人寄附の法令上の説明。党の公表資料で外部の支持・推薦団体は確認できなかった。"
+  },
+  {
+    "party": "chudo",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2026年5月の三党の選挙協力文書（https://craj.jp/files/download/2026/1Bga/6axX/LAQh/20261Bga6axXLAQh243Cus73.pdf）や国労との会合（https://craj.jp/news/20260309_0223）は、他党との協力や政策要請の記録として扱った。"
+  },
+  {
+    "party": "genzei",
+    "item": "D02a",
+    "summary": "党が公表する支持・推薦団体は確認できず、団体の有無は未確認。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式サイト（http://genzeiyukoku.jp/）の理念とニュースを確認した。"
+  }
+]

@@ -1,0 +1,546 @@
+[
+  {
+    "party": "ldp",
+    "item": "D02b",
+    "summary": "法人寄附は証明書の無償提供。政治団体の最多は党の政治資金団体の国民政治協会で、同協会を除く上位は清和政策研究会、志帥会、九州国会議員の会。",
+    "position_tag": "寄附元を確認",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000050_113704.pdf",
+        "title": "令和7年分政治資金収支報告書（自由民主党本部・収入(4) PDF11–12・109・111頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "一般財団法人 国民政治協会"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 1740200,
+        "政治団体からの寄附": 2856355025
+      },
+      "main_donors": {
+        "法人その他の団体": [
+          {
+            "name": "GMOグローバルサイン（株）",
+            "amount": 1740200,
+            "notes": "国会議員用証明書一式の無償提供"
+          }
+        ],
+        "政治団体": [
+          {
+            "name": "清和政策研究会",
+            "amount": 238629579,
+            "notes": "党内派閥の政治団体"
+          },
+          {
+            "name": "志帥会",
+            "amount": 214537269,
+            "notes": "党内派閥の政治団体"
+          },
+          {
+            "name": "九州国会議員の会",
+            "amount": 14478177,
+            "notes": ""
+          }
+        ],
+        "党自身の政治資金団体": [
+          {
+            "name": "一般財団法人 国民政治協会",
+            "amount": 2300000000,
+            "notes": "自由民主党の政治資金団体"
+          }
+        ]
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。党公式の寄附案内（https://www.jimin.jp/involved/donate/）で国民政治協会の位置付けを確認。政治団体合計には同協会23億円を含む。"
+  },
+  {
+    "party": "ishin",
+    "item": "D02b",
+    "summary": "政党本部の法人その他の団体・政治団体からの寄附はいずれも0円。",
+    "position_tag": "法人・政治団体からの寄附なし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000070_0185.pdf",
+        "title": "令和7年分政治資金収支報告書（日本維新の会本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
+  },
+  {
+    "party": "minkai",
+    "item": "D02b",
+    "summary": "2026年の結党のため、令和7年分の政党本部の収支報告書は公表一覧にない。",
+    "position_tag": "該当データなし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+        "title": "令和7年分政治資金収支報告書（総務大臣届出分）公表一覧",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "政党本部"
+      }
+    ],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "対象年は未結党。寄附額は該当なし。"
+  },
+  {
+    "party": "cdp",
+    "item": "D02b",
+    "summary": "法人寄附はGMOグローバルサインの56万3200円のみ。政治団体からの寄附は0円。",
+    "position_tag": "寄附元を確認",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000110_040701.pdf",
+        "title": "令和7年分政治資金収支報告書（立憲民主党本部・総括表・収入(1) PDF2・27頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "GMOグローバルサイン"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 563200,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [
+          {
+            "name": "GMOグローバルサイン（株）",
+            "amount": 563200,
+            "notes": ""
+          }
+        ],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。"
+  },
+  {
+    "party": "komei",
+    "item": "D02b",
+    "summary": "政党本部の法人その他の団体・政治団体からの寄附はいずれも0円。",
+    "position_tag": "法人・政治団体からの寄附なし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000010_029501.pdf",
+        "title": "令和7年分政治資金収支報告書（公明党本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
+  },
+  {
+    "party": "dpfp",
+    "item": "D02b",
+    "summary": "法人寄附の上位はアスリー、NOSAN、GMOグローバルサイン。政治団体からの寄附は0円。",
+    "position_tag": "寄附元を確認",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000020_045601.pdf",
+        "title": "令和7年分政治資金収支報告書（国民民主党本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000020_045603.pdf",
+        "title": "令和7年分政治資金収支報告書（国民民主党本部・収入(3) PDF61–62頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "株式会社アスリー"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 1543600,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [
+          {
+            "name": "株式会社アスリー",
+            "amount": 500000,
+            "notes": ""
+          },
+          {
+            "name": "株式会社NOSAN",
+            "amount": 300000,
+            "notes": ""
+          },
+          {
+            "name": "GMOグローバルサイン株式会社",
+            "amount": 193600,
+            "notes": "電子証明書発行の無償提供"
+          }
+        ],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。法人などの寄附合計には、寄附元の名称が集計表に出ない「その他の寄附」14万円を含む。"
+  },
+  {
+    "party": "sanseito",
+    "item": "D02b",
+    "summary": "政党本部の法人その他の団体・政治団体からの寄附はいずれも0円。",
+    "position_tag": "法人・政治団体からの寄附なし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000030_116901.pdf",
+        "title": "令和7年分政治資金収支報告書（参政党本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
+  },
+  {
+    "party": "jcp",
+    "item": "D02b",
+    "summary": "政党本部の法人その他の団体・政治団体からの寄附はいずれも0円。",
+    "position_tag": "法人・政治団体からの寄附なし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000090_228001.pdf",
+        "title": "令和7年分政治資金収支報告書（日本共産党本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
+  },
+  {
+    "party": "inochi",
+    "item": "D02b",
+    "summary": "旧れいわ新選組本部への法人寄附の上位はソリューション開発、ネオネクリエーション、オフィス・まかべ。政治団体は党の県総支部のみ。",
+    "position_tag": "寄附元を確認",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000120_042903.pdf",
+        "title": "令和7年分政治資金収支報告書（れいわ新選組本部・収入(3) PDF50–53頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "れいわ新選組参議院宮城県総支部"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 4588100,
+        "政治団体からの寄附": 123023
+      },
+      "main_donors": {
+        "法人その他の団体": [
+          {
+            "name": "株式会社 ソリューション開発",
+            "amount": 1000000,
+            "notes": ""
+          },
+          {
+            "name": "株式会社 ネオネクリエーション",
+            "amount": 1000000,
+            "notes": ""
+          },
+          {
+            "name": "オフィス・まかべ 株式会社",
+            "amount": 550000,
+            "notes": ""
+          }
+        ],
+        "政治団体": [
+          {
+            "name": "れいわ新選組参議院宮城県総支部",
+            "amount": 123023,
+            "notes": "党の県総支部"
+          }
+        ],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。法人などの寄附合計には名称が明細に出ない「その他の寄附」28万円を含む。同額の寄附元2社は報告書の掲載順。"
+  },
+  {
+    "party": "sdp",
+    "item": "D02b",
+    "summary": "政党本部の法人その他の団体・政治団体からの寄附はいずれも0円。",
+    "position_tag": "法人・政治団体からの寄附なし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000040_0173.pdf",
+        "title": "令和7年分政治資金収支報告書（社会民主党本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
+  },
+  {
+    "party": "mirai",
+    "item": "D02b",
+    "summary": "政治団体からの寄附の最多はデジタル民主主義を考える会。次いで須田英太郎後援会、高山聡史後援会。法人寄附は0円。",
+    "position_tag": "寄附元を確認",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000060_0092.pdf",
+        "title": "令和7年分政治資金収支報告書（チームみらい本部・総括表・寄附の内訳 PDF2・25頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "デジタル民主主義を考える会"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 37697690
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [
+          {
+            "name": "デジタル民主主義を考える会",
+            "amount": 21000000,
+            "notes": "国会議員関係政治団体"
+          },
+          {
+            "name": "須田英太郎後援会",
+            "amount": 6099340,
+            "notes": "国会議員関係政治団体"
+          },
+          {
+            "name": "高山聡史後援会",
+            "amount": 5999340,
+            "notes": "国会議員関係政治団体"
+          }
+        ],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。明細の政治団体9件はいずれも国会議員関係政治団体。党自身の政治資金団体の欄とは区別した。"
+  },
+  {
+    "party": "hoshu",
+    "item": "D02b",
+    "summary": "政党本部の法人その他の団体・政治団体からの寄附はいずれも0円。",
+    "position_tag": "法人・政治団体からの寄附なし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/000080_0073.pdf",
+        "title": "令和7年分政治資金収支報告書（日本保守党本部・収入項目別金額の内訳）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      }
+    ],
+    "figures": {
+      "year": 2025,
+      "basis": "令和7年分の政党本部の政治資金収支報告書（総務大臣届出分）",
+      "unit": "円",
+      "values": {
+        "法人その他の団体からの寄附": 0,
+        "政治団体からの寄附": 0
+      },
+      "main_donors": {
+        "法人その他の団体": [],
+        "政治団体": [],
+        "党自身の政治資金団体": []
+      }
+    },
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
+  },
+  {
+    "party": "chudo",
+    "item": "D02b",
+    "summary": "2026年の結党のため、令和7年分の政党本部の収支報告書は公表一覧にない。",
+    "position_tag": "該当データなし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+        "title": "令和7年分政治資金収支報告書（総務大臣届出分）公表一覧",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "政党本部"
+      }
+    ],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "対象年は未結党。寄附額は該当なし。"
+  },
+  {
+    "party": "genzei",
+    "item": "D02b",
+    "summary": "2026年の結党のため、令和7年分の政党本部の収支報告書は公表一覧にない。",
+    "position_tag": "該当データなし",
+    "sources": [
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+        "title": "令和7年分政治資金収支報告書（総務大臣届出分）公表一覧",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "政党本部"
+      }
+    ],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "対象年は未結党。寄附額は該当なし。"
+  }
+]
