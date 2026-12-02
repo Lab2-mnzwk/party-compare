@@ -135,8 +135,8 @@
   {
     "party": "sanseito",
     "item": "M04",
-    "summary": "代表は連座制は導入してよいと述べ、党として資金を扱うため自党の争点にはならないとも説明した。",
-    "position_tag": "導入・強化に賛成",
+    "summary": "代表は連座制の導入に肯定的な考えを示した。議員本人に責任を問う条件や罰則は示していない。",
+    "position_tag": "方向性のみ表明",
     "sources": [
       {
         "url": "https://sanseito.jp/2020/news/11484/",
@@ -144,14 +144,14 @@
         "publisher": "参政党",
         "source_type": "主張",
         "published_at": "2024-06-08",
-        "excerpt": "連座制云々がそもそも我々からすると"
+        "excerpt": "導入されたらいいのではないか"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "2024年6月8日掲載の5月22日記者会見報告で、2年以上前。同じ発言に「導入されたらいいのではないか」とある。2026年政策カタログ（https://sanseito.jp/political_measures_2026/specific_policies/）に連座制・確認書の語は確認できなかった。撤回する新しい資料もなかったため、会見の発言を採用した。"
+    "notes": "2024年5月22日の定例会見（6月8日掲載、2年以上前）で代表が導入に言及した。党として資金を扱うという説明は自党の運用。発言から制度の適用要件や罰則は確認できず、2026年政策カタログ（https://sanseito.jp/political_measures_2026/specific_policies/）にも連座制の具体案は見当たらなかった。"
   },
   {
     "party": "jcp",
@@ -177,23 +177,23 @@
   {
     "party": "inochi",
     "item": "M04",
-    "summary": "前身のれいわ新選組として、声明のとおり連座制の導入など政治家本人の処罰強化を求めると国会で表明した。",
-    "position_tag": "導入・強化に賛成",
+    "summary": "旧党名のれいわ新選組として連座制の導入と議員本人の処罰強化を求めた。連座制を含む法案の提出は確認できなかった。",
+    "position_tag": "方向性のみ表明",
     "sources": [
       {
-        "url": "https://kokkai.ndl.go.jp/simple/detail?minId=121604575X00220241210",
-        "title": "衆院政治改革特別委員会（第216回国会）高井崇志議員",
-        "publisher": "国会会議録検索システム",
+        "url": "https://www.shugiin.go.jp/internet/itdb_kaigiroku.nsf/html/kaigiroku/034321620241210002.htm",
+        "title": "第216回国会 衆院政治改革特別委員会 高井崇志議員発言",
+        "publisher": "衆議院",
         "source_type": "主張",
         "published_at": "2024-12-10",
         "excerpt": "連座制の導入等、政治家本人の処罰強化"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "発言は前身のれいわ新選組の高井議員が、2024年4月26日声明を引用したもの。現行の基本政策（https://inochinoto.jp/policy/）は2024年9月の政策を踏襲すると書き、連座制の語はなかった。旧サイトの声明（https://reiwa-shinsengumi.com/comment/20361/）はSSLエラーで本文を開けなかった。2024年12月10日は年次が2024年で、検証上2年以上前の警告対象。撤回する新しい資料は確認できなかった。ボランティア向けQ&Aの連座制は公選法の選挙違反の説明で、政治資金の制度ではない。"
+    "notes": "高井議員は2024年12月10日の衆院政治改革特別委員会で同年4月26日の党声明を引用した（声明は2年以上前）。現行基本政策と、第213〜222回国会の衆法・参法の政治資金規正法改正案を確認した範囲では、旧党名を含め、同党が連座制を含む法案を提出・共同提出した記録は見つからなかった。"
   },
   {
     "party": "sdp",

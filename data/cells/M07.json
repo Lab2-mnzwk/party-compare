@@ -182,12 +182,12 @@
   {
     "party": "chudo",
     "item": "M07",
-    "summary": "2026年衆院選の政策は、政治資金の世襲を制限して国民本位の政治にすると記している。",
-    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "summary": "政治資金の世襲を制限する方針を掲げている。引き継ぎの禁止や課税など、具体的な方法は示していない。",
+    "position_tag": "方向性のみ表明",
     "sources": [
       {
-        "url": "https://craj.jp/election2026/policies/reform/",
-        "title": "第5の柱 不断の政治改革と選挙制度改革",
+        "url": "https://craj.jp/static/downloads/craj_policies-2026-text_20260122.pdf",
+        "title": "2026年衆院選 政策パンフレット 第5の柱（19頁）",
         "publisher": "中道改革連合",
         "source_type": "主張",
         "published_at": null,
@@ -195,10 +195,10 @@
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "衆院選2026の第5の柱は、企業・団体献金の受け手制限などと並べて「政治資金の世襲制限」と書く。禁止か課税か、代表者交代の制限かは定義していない。政治資金の項目なので、候補者の世襲一般ではなく資金の世襲制限と読んだ。ページに制定日は確認できなかった。清算手続き中で、2026年9月の分裂後にこの記述を更新したページは確認できなかった。"
+    "notes": "2026年衆院選の政策パンフレット第5の柱に政治資金の世襲制限がある。禁止・課税・代表者交代の制限のどれを採るかは記載されていない。清算手続き中で、2026年9月の分裂後の方針の更新は確認できなかった。"
   },
   {
     "party": "genzei",

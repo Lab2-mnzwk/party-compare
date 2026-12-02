@@ -98,8 +98,8 @@
   {
     "party": "dpfp",
     "item": "P03",
-    "summary": "平和安全法制に問題があったとした上で、国際平和支援法や重要影響事態法の見直しを掲げている。",
-    "position_tag": "一部廃止",
+    "summary": "国際平和支援法と重要影響事態安全確保法の見直しを掲げている。どの条項を廃止・改正するかは示していない。",
+    "position_tag": "方向性のみ表明",
     "sources": [
       {
         "url": "https://new-kokumin.jp/wp-content/uploads/2022/12/04bb86651d010c4a9e3938877d461c83.pdf",
@@ -119,10 +119,10 @@
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": "antigravity:gemini",
-    "notes": "現行の安全保障ページ（https://new-kokumin.jp/policies/security）を開いたが、平和安全法制の維持・廃止の文言はなかった。明示は2022年12月7日の安全保障政策PDFで、2年以上前。国際平和支援法と重要影響事態安全確保法の見直しを記し、法制全体の廃止とは書いていないため一部廃止とした。"
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2022年12月7日の安全保障政策（2年以上前）は、遠方での関与を抑制し、日本が主体的に判断するために両法を見直す方針を示す。改廃する条項と改正後の要件は記載していない。現行の安全保障ページ（https://new-kokumin.jp/policies/security）に平和安全法制の維持・廃止の明記は確認できなかった。"
   },
   {
     "party": "sanseito",
