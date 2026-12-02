@@ -31,7 +31,7 @@
   {
     "party": "ishin",
     "item": "M04",
-    "summary": "政治資金規正法を見直し、収支報告について政治家本人の責任を一義的にして罰則を強めるとしている。",
+    "summary": "政治団体代表者にも収支報告の記載・提出を義務付け、違反時に直接処罰する法案を提出した。維新八策2026でも政治家本人の責任と罰則の強化を掲げる。",
     "position_tag": "導入・強化に賛成",
     "sources": [
       {
@@ -41,13 +41,37 @@
         "source_type": "主張",
         "published_at": null,
         "excerpt": "政治家本人への責任を一義化し厳罰化します"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/kaiji204.htm",
+        "title": "第204回国会 議案情報（参法第33号）",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2021-06-08",
+        "excerpt": "政治資金規正法及び政党助成法の一部を改正する法律案"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g20406033.htm",
+        "title": "第204回国会 参法第33号 法案本文",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2021-06-08",
+        "excerpt": "代表者による収支報告書等の不提出、不記載、虚偽記入等を処罰の対象"
+      },
+      {
+        "url": "https://o-ishin.jp/news/2021/06/08/10754.html",
+        "title": "政治団体収支報告書代表者責任強化法案の提出について",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2021-06-08",
+        "excerpt": "政治団体収支報告書代表者責任強化法案の提出について"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "八策2026のページに制定日の記載は確認できなかった。連座制という語はなく、本人責任の一義化と厳罰化と読んだ。2024年1月29日の政治改革大綱にも罰則強化があるが、2年以上前のため八策2026を採用した。"
+    "notes": "204-参-33は2021年提出（2年以上前）で審議未了。代表者本人を記載・提出の義務者とし、不提出・不記載・虚偽記入等を処罰する内容。維新八策2026でも本人責任の強化を確認した。"
   },
   {
     "party": "minkai",

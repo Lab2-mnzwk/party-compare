@@ -151,8 +151,8 @@
   {
     "party": "sanseito",
     "item": "M02",
-    "summary": "政治資金パーティーは今後も行うとし、収入と使途の透明化を重視している。2025年も自党のパーティー開催を告知している。",
-    "position_tag": "存続",
+    "summary": "企業・団体による政治資金パーティー券の購入を禁止する法案をチームみらいと共同提出した。自党のパーティーは継続する方針。",
+    "position_tag": "規制強化（公開基準引下げ等）",
     "sources": [
       {
         "url": "https://sanseito.jp/2020/news/10251/",
@@ -169,13 +169,29 @@
         "source_type": "主張",
         "published_at": "2025-04-07",
         "excerpt": "政治資金パーティー「参政党フェス2025"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE293A.htm",
+        "title": "第221回国会 衆法第14号 議案審議経過",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-06-12",
+        "excerpt": "参政党; チームみらい"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22105014.htm",
+        "title": "第221回国会 衆法第14号 法案要綱",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-06-12",
+        "excerpt": "企業・団体による献金・パーティー対価の支払の禁止"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": "antigravity:gemini",
-    "notes": "2024年1月24日会見（掲載2024年2月7日）は、パーティーをやめさせると活動に支障が出るとして継続し、いくら入り何に使ったかを透明化すると述べている。2年以上前。購入者公開の金額基準（5万円超、全面公開など）は確認できなかった。2025年3月26日会見（掲載4月7日）は「参政党フェス2025」の開催を告知しており、継続の方針は変わっていない。金額基準がないため、規制強化ではなく存続とした。"
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "221-衆-14は会社・労働組合などによる対価の支払を禁じる案。公開基準の引き下げを定めた法案ではない。2024年の会見は2年以上前で、2025年の開催告知とともに自党の実践を示す。"
   },
   {
     "party": "jcp",

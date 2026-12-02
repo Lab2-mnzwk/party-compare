@@ -23,8 +23,8 @@
   {
     "party": "ishin",
     "item": "M09",
-    "summary": "並立制の廃止や中選挙区制を検討している。当面の措置として、衆院比例定数を31議席減らす法案を自民・国民民主と共同提出した。",
-    "position_tag": "方向性のみ表明",
+    "summary": "当面は並立制を維持し、比例31議席削減と修正サン＝ラグ式への変更を共同提案。維新八策2026では並立制廃止や中選挙区制も検討している。",
+    "position_tag": "並立制を維持し、投票・配分の方式を変更",
     "sources": [
       {
         "url": "https://o-ishin.jp/policy/8saku2026.html",
@@ -57,13 +57,21 @@
         "source_type": "主張",
         "published_at": "2026-11-12",
         "excerpt": "抜本改革」の結論を得るまでの間の措置"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22205003.htm",
+        "title": "第222回国会 衆法第3号 衆院選挙制度見直し案の要綱",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2026-11-12",
+        "excerpt": "修正サン＝ラグ式の導入"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "維新八策2026では、並立制の廃止や中選挙区制の導入を選択肢として検討している。2026年11月12日に共同提出した第222回国会衆法第3号は、比例定数を31議席削減し議席配分方式を変える暫定案。区分は、抜本改革で採用する方式が検討段階にあることを反映する。"
+    "notes": "222-衆-3を自民・国民民主と共同提出。並立制の枠内で比例の議席配分をドント式から修正サン＝ラグ式に変える案を区分に反映した。八策2026の抜本改革は検討段階。"
   },
   {
     "party": "minkai",

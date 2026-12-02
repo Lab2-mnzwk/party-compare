@@ -227,8 +227,8 @@
   {
     "party": "mirai",
     "item": "M06",
-    "summary": "調研費を透明性のためサイトで公開し、年内の未使用分は国庫に返還するとしている。",
-    "position_tag": "使途公開・残金返納に賛成",
+    "summary": "所属議員の調研費の使途を公開し、法令に従って未使用分を返還する。公開・返還・日割りの法規制に対する党の立場は確認できなかった。",
+    "position_tag": "明記なし",
     "sources": [
       {
         "url": "https://marumie.team-mir.ai/about",
@@ -245,13 +245,29 @@
         "source_type": "主張",
         "published_at": null,
         "excerpt": "年内に使わなかった未使用分は国庫に返還します"
+      },
+      {
+        "url": "https://note.com/team_mirai_jp/n/n9ec9166d0e1e",
+        "title": "調研費の使い方ガイドライン",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": "2026-11-20",
+        "excerpt": "使い道の公開と、使わなかった分の返還が法律で義務になりました"
+      },
+      {
+        "url": "https://note.com/team_mirai_jp/n/n9f2bb8a873ee",
+        "title": "定例会見原稿（2026年11月20日）",
+        "publisher": "チームみらい",
+        "source_type": "主張",
+        "published_at": "2026-11-20",
+        "excerpt": "調査研究広報滞在費、いわゆる調研費の使い道を、このサイトで公開"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "公開の文は党の実践として書かれている。未使用分の返還は、同じ段落の調研費の説明文にあり、義務化を求める立法の文言ではない。日割りの是非は書いていない。個別議員ページは、法令の公開に先行する試験公開とも説明している。ページの制定日は確認できず、収支の時点表示は2026年12月1日だった。"
+    "notes": "党公式のガイドラインと定例会見を追加確認した。すでに法定されている使途公開・残額返還と、所属議員の先行公開や党内ルールの説明が中心で、法規制の是非・見直しへの見解は確認できなかった。"
   },
   {
     "party": "hoshu",

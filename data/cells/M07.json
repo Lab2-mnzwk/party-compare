@@ -14,7 +14,7 @@
   {
     "party": "ishin",
     "item": "M07",
-    "summary": "親族の間で政治団体と資金を引き継ぐことについて、規制または課税の立法を検討すると記している。",
+    "summary": "親族への政治団体の引き継ぎや一定の寄附を制限する法案を共同提出した。維新八策2026では親族間の継承への規制または課税の立法を検討している。",
     "position_tag": "引き継ぎ制限・課税強化に賛成",
     "sources": [
       {
@@ -24,13 +24,29 @@
         "source_type": "主張",
         "published_at": null,
         "excerpt": "規制あるいは課税措置を講ずる立法を検討します"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDBA6.htm",
+        "title": "第216回国会 衆法第9号 議案審議経過",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2024-12-09",
+        "excerpt": "日本維新の会; 参政党"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g21605009.htm",
+        "title": "第216回国会 衆法第9号 政治資金世襲禁止法案要綱",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2024-12-09",
+        "excerpt": "国会議員関係政治団体の代表者の異動の制限"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "八策2026は、親族間の政治団体とその資金の継承について、透明性・公平性の観点から規制または課税の立法を検討すると書く。方向は制限か課税であり、現行維持ではない。文言は「検討」なので、禁止の成立までは書いていない。令和6年1月29日の政治改革大綱（https://o-ishin.jp/taiko/）は同じ趣旨を「立法を早急に策定する」としており、新しい八策の方が弱い。大綱は2年以上前のため、本文の根拠は八策2026にした。八策ページの当該箇所に制定日は確認できなかった。"
+    "notes": "216-衆-9は配偶者・三親等内の親族への代表者交代や一定の寄附を制限する案で、課税強化は盛り込んでいない。八策2026の検討の記述とあわせ、共同提出を区分の根拠とした。"
   },
   {
     "party": "minkai",
@@ -92,14 +108,31 @@
   {
     "party": "sanseito",
     "item": "M07",
-    "summary": "政策カタログと国会報告を確認したが、資金管理団体の親族間引き継ぎへの態度は書かれていない。",
-    "position_tag": "明記なし",
-    "sources": [],
-    "status": "not_stated",
-    "checked_at": "2026-12-01",
-    "researcher": "cursor:grok-4.7-high-fast",
+    "summary": "国会議員関係政治団体の代表者を親族が引き継ぐことや、一定の寄附を制限する法案を共同提出した。",
+    "position_tag": "引き継ぎ制限・課税強化に賛成",
+    "sources": [
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDBA6.htm",
+        "title": "第216回国会 衆法第9号 議案審議経過",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2024-12-09",
+        "excerpt": "日本維新の会; 参政党"
+      },
+      {
+        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g21605009.htm",
+        "title": "第216回国会 衆法第9号 政治資金世襲禁止法案要綱",
+        "publisher": "衆議院",
+        "source_type": "主張",
+        "published_at": "2024-12-09",
+        "excerpt": "国会議員関係政治団体の代表者の異動の制限"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "政策カタログ（https://sanseito.jp/political_measures_2026/、2026年1月31日更新）と一覧、第216回臨時国会の国会報告（https://sanseito.jp/news/n329/）に、資金管理団体の親族間引き継ぎはない。立憲民主党の2024年12月9日ニュースは共同提出者に参政党の鈴木敦を挙げるが、他党の記述なので参政党の根拠にはしない。参政党自身のページで同法案への態度を確認できなかった。"
+    "notes": "衆議院の216-衆-9の審議経過に参政党が提出会派として記載されている。法案は配偶者・三親等内の親族への代表者交代や一定の寄附を制限する案。"
   },
   {
     "party": "jcp",

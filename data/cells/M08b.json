@@ -127,23 +127,39 @@
   {
     "party": "sanseito",
     "item": "M08b",
-    "summary": "一定規模以上の宗教法人に第三者監査を導入し、資金の出所や活動実態の確認を強めると提言した。",
-    "position_tag": "強化・救済に賛成",
+    "summary": "旧統一教会問題を受けた規制や被害救済について、党としての立場を確認できなかった。",
+    "position_tag": "明記なし",
     "sources": [
       {
-        "url": "https://sanseito.jp/nppoj/wp-content/uploads/%E3%80%90%E6%9C%80%E7%B5%82%E7%89%88%E3%80%91%E5%A4%96%E5%9B%BD%E4%BA%BAPT%E6%8F%90%E8%A8%80ver16.pdf",
-        "title": "外国人政策プロジェクトチーム提言",
+        "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/210/syuh/s210057.htm",
+        "title": "非営利組織や政治団体への寄附規制に関する神谷宗幣議員の質問主意書",
+        "publisher": "参議院",
+        "source_type": "主張",
+        "published_at": "2022-12-07",
+        "excerpt": "高額寄附取り立てなどによる被害の救済"
+      },
+      {
+        "url": "https://sanseito.jp/news/n9355/",
+        "title": "街頭活動における宗教勧誘行為および当党の対応に関するご報告",
         "publisher": "参政党",
         "source_type": "主張",
-        "published_at": null,
-        "excerpt": "一定規模以上の宗教法人に対する会計の透明化や第三者監査の導入"
+        "published_at": "2026-07-02",
+        "excerpt": "当党の活動趣旨とも相容れないものです。"
+      },
+      {
+        "url": "https://www.sangiin.go.jp/japanese/touhyoulist/212/212-1213-v001.htm",
+        "title": "第212回国会 旧統一教会問題の被害救済特例法案 本会議投票結果",
+        "publisher": "参議院",
+        "source_type": "主張",
+        "published_at": "2023-12-13",
+        "excerpt": "起立採決により可決されました"
       }
     ],
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "外国人政策の党提言10頁の宗教法人規制で判定した。旧統一教会の被害救済への態度は確認できなかった。2025年4月の会見での教団との関係の否定は規制・救済の判定に使用していない。"
+    "notes": "2026年版政策カタログと関連の国会資料を確認した。外国人政策提言の宗教法人一般の監査と、街頭活動中の宗教勧誘への党内対応は、この項目の判定から除いた。神谷宗幣議員の2022年12月の質問主意書（2年以上前）は救済の必要性と広範な寄附規制への懸念を述べるが、党名義の方針は確認できなかった。2022年・2023年の該当法案の参議院本会議は起立採決で個別の賛否は確認できない。"
   },
   {
     "party": "jcp",
