@@ -1,0 +1,284 @@
+[
+  {
+    "party": "ldp",
+    "item": "M08b",
+    "summary": "旧統一教会問題を受け、被害者の訴訟支援や宗教法人の財産処分の通知を定める特例法を進めた。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/information/207223.html",
+        "title": "旧統一教会を巡る問題 被害者救済特例法が成立",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2023-12-13",
+        "excerpt": "被害者救済特例法が12月13日の参院本会議で可決"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2023年の成立時の党の説明。国民民主党・公明党との共同提出。資料は2年以上前。"
+  },
+  {
+    "party": "ishin",
+    "item": "M08b",
+    "summary": "解散命令の請求を妥当とし、被害者救済のため宗教法人の財産を保全する法案を立憲民主党と共同提出した。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/news/2023/10/12/15199.html",
+        "title": "旧統一教会への解散命令請求にあたって",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2023-10-12",
+        "excerpt": "解散命令請求が出されることは妥当な判断である"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2023年10月に財産保全の立法方針を表明。11月21日の共同提出は参議院事務局の資料（https://www.sangiin.go.jp/japanese/annai/chousa/rippou_chousa/backnumber/2024pdf/20240412151.pdf）で確認。資料は2年以上前。"
+  },
+  {
+    "party": "minkai",
+    "item": "M08b",
+    "summary": "宗教団体への規制や旧統一教会の被害救済に関する党の立場は、確認した一次資料で見つからなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d、綱領は2026年9月17日）と2026年11月の会見に、旧統一教会や他の宗教団体との調査、関係断絶、被害救済はなかった。結党前に所属した立憲民主党の政策は、民主改革の会の資料ではないので使わない。"
+  },
+  {
+    "party": "cdp",
+    "item": "M08b",
+    "summary": "教団財産の散逸を防ぐ法案を共同提出し、政策集でも実効的な被害者救済に向け法改正を検討するとしている。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/visions/policies2025/12",
+        "title": "立憲民主党 政策集2025「消費者」",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "実効的な被害者救済策とするべく、弾力的な改正を検討します"
+      },
+      {
+        "url": "https://cdp-japan.jp/news/20231121_7036",
+        "title": "一日も早い財産保全の法整備の実現を「旧統一教会財産保全法案」を衆院に提出",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2023-11-21",
+        "excerpt": "裁判所は必要な財産の保全処分を命ずることができる"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2025年の政策集に加え、裁判所による財産保全を可能にする2023年の共同提出法案を確認した。"
+  },
+  {
+    "party": "komei",
+    "item": "M08b",
+    "summary": "被害者の訴訟費用の支援と教団財産の監視を強める救済法案を自民党・国民民主党と共同提出した。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://www.komei.or.jp/komeinews/p330405/",
+        "title": "被害者救済法 旧統一教会問題、与野党合意で成立",
+        "publisher": "公明党",
+        "source_type": "主張",
+        "published_at": "2023-12-18",
+        "excerpt": "自民、公明、国民民主の3党が提出した救済法"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2023年の機関紙の党の主張。2022年の幹事長見解にある団体との関わりへの慎重姿勢とは、救済立法への賛否を分けた。資料は2年以上前。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M08b",
+    "summary": "訴訟費用の支援と、解散命令を請求された宗教法人の不動産処分の事前通知を含む救済法案を共同提出した。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://new-kokumin.jp/news/diet/20231121_3",
+        "title": "【法案提出】被害者救済法案を提出",
+        "publisher": "国民民主党",
+        "source_type": "主張",
+        "published_at": "2023-11-21",
+        "excerpt": "被害者救済のために、我々としても早期成立に向けて"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2023年11月の共同提出時の党の説明。公表から2年以上たつ。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M08b",
+    "summary": "一定規模以上の宗教法人に第三者監査を導入し、資金の出所や活動実態の確認を強めると提言した。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://sanseito.jp/nppoj/wp-content/uploads/%E3%80%90%E6%9C%80%E7%B5%82%E7%89%88%E3%80%91%E5%A4%96%E5%9B%BD%E4%BA%BAPT%E6%8F%90%E8%A8%80ver16.pdf",
+        "title": "外国人政策プロジェクトチーム提言",
+        "publisher": "参政党",
+        "source_type": "主張",
+        "published_at": null,
+        "excerpt": "一定規模以上の宗教法人に対する会計の透明化や第三者監査の導入"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "外国人政策の党提言10頁の宗教法人規制で判定した。旧統一教会の被害救済への態度は確認できなかった。2025年4月の会見での教団との関係の否定は規制・救済の判定に使用していない。"
+  },
+  {
+    "party": "jcp",
+    "item": "M08b",
+    "summary": "被害者救済法の改正と教団財産の保全措置を求め、自民党と旧統一教会の関係の全容解明も求めている。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://www.jcp.or.jp/web_policy/16323.html",
+        "title": "2026総選挙政策アピール 重点政策",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2026-01-21",
+        "excerpt": "自民党と統一協会の癒着の全貌解明を求めます"
+      },
+      {
+        "url": "https://www.jcp.or.jp/web_policy/12548.html",
+        "title": "10、自民党政治と統一協会",
+        "publisher": "日本共産党",
+        "source_type": "主張",
+        "published_at": "2025-06",
+        "excerpt": "被害者救済法をすみやかに改正し"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2026年総選挙政策は関係解明、2025年6月政策は救済・財産保全の具体策を記載。党資料の表記は「統一協会」。"
+  },
+  {
+    "party": "inochi",
+    "item": "M08b",
+    "summary": "前身のれいわ新選組は、包括的な財産保全を盛り込んだ立憲・維新案に賛成し、被害者救済基金の設置も求めた。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://web.archive.org/web/20241029012941/https://reiwa-shinsengumi.com/comment/19518/",
+        "title": "旧統一教会の被害者救済法案について（党公式声明の保存版）",
+        "publisher": "れいわ新選組",
+        "source_type": "主張",
+        "published_at": "2023-12-05",
+        "excerpt": "野党案（立憲・維新）には賛成した。"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2023年の前身の党声明は与党案に反対した理由を財産保全の不足と説明し、国会の特別委員会で政府・与党との関係を調べるよう求めた。元のURLは証明書の有効期間エラーのため、同じ党公式声明の保存版を採用。現行基本政策では更新を確認できなかった。"
+  },
+  {
+    "party": "sdp",
+    "item": "M08b",
+    "summary": "被害者救済の特例法に賛成し、より包括的な財産保全と旧統一教会・自民党の関係の解明を求めた。",
+    "position_tag": "強化・救済に賛成",
+    "sources": [
+      {
+        "url": "https://sdp.or.jp/statement/2025-3-27/",
+        "title": "【談話】旧統一教会解散命令を歓迎する",
+        "publisher": "社会民主党",
+        "source_type": "主張",
+        "published_at": "2025-03-27",
+        "excerpt": "被害者救済の実現と旧統一教会と自民党との癒着の全容解明"
+      },
+      {
+        "url": "https://kokkai.ndl.go.jp/txt/121215206X00620231212/159",
+        "title": "参議院法務委員会・福島みずほ党首の賛成討論",
+        "publisher": "国立国会図書館",
+        "source_type": "主張",
+        "published_at": "2023-12-12",
+        "excerpt": "包括的な財産保全が必要だと考えます"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2023年の参院委員会で党首が立憲民主・社民会派を代表し賛成討論した。2025年の党幹事長談話は解散命令を歓迎し、救済と自民党との関係解明を続けるとした。清算人の権限強化は談話が紹介する日弁連の提案。"
+  },
+  {
+    "party": "mirai",
+    "item": "M08b",
+    "summary": "宗教団体への規制や旧統一教会の被害救済に関する党の立場は、確認した一次資料で見つからなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "声が届くマニフェスト（https://policy.team-mir.ai/）と党サイトの確認範囲に、旧統一教会との調査・断絶・被害救済はなかった。政治資金の見える化は、宗教団体との関係とは別の項目である。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M08b",
+    "summary": "宗教法人の買収に対する規制強化を掲げる。規制の具体的な要件や旧統一教会の被害救済策は示していない。",
+    "position_tag": "方向性のみ表明",
+    "sources": [
+      {
+        "url": "https://hoshuto.jp/policy/",
+        "title": "日本保守党の重点政策項目",
+        "publisher": "日本保守党",
+        "source_type": "主張",
+        "published_at": "2026-08-06",
+        "excerpt": "宗教法人の買収等に関する規制強化"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "買収に関する規制の方向性を収録した。旧統一教会問題に特化した提案は確認できなかった。"
+  },
+  {
+    "party": "chudo",
+    "item": "M08b",
+    "summary": "宗教団体への規制や旧統一教会の被害救済に関する党の立場は、確認した一次資料で見つからなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "基本政策（https://craj.jp/party/policies/）と衆院選2026の第5の柱（https://craj.jp/election2026/policies/reform/）、2026年主要政策パンフレットに、旧統一教会との調査、関係断絶、被害救済はなかった。清算手続き中で、分裂後にこの項目を追加したページも確認できなかった。"
+  },
+  {
+    "party": "genzei",
+    "item": "M08b",
+    "summary": "宗教団体への規制や旧統一教会の被害救済に関する党の立場は、確認した一次資料で見つからなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式サイト（http://genzeiyukoku.jp/）は理念、結党の挨拶、候補者名簿が中心で、旧統一教会や宗教団体との関係、被害救済はない。別ページは確認できず、掲載の最新予定は2026年1月末から2月1日のテレビ出演である。"
+  }
+]

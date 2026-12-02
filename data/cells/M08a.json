@@ -1,0 +1,206 @@
+[
+  {
+    "party": "ldp",
+    "item": "M08a",
+    "summary": "衆参の所属議員379人を対象に旧統一教会・関連団体との接点を点検し、179人に接点があったと公表した。",
+    "position_tag": "調査・公表あり",
+    "sources": [
+      {
+        "url": "https://www.jimin.jp/news/press/204166.html",
+        "title": "旧統一教会及び関連団体との関係について 茂木幹事長記者会見",
+        "publisher": "自由民主党",
+        "source_type": "主張",
+        "published_at": "2022-09-08",
+        "excerpt": "今回、氏名を公表した議員本人が出席をし"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2022年の国会議員の点検結果。2024年10月の衆院本会議でも岸田首相が従来の点検と追加報告の方針を説明したが、新たな全体調査結果は確認できなかった。"
+  },
+  {
+    "party": "ishin",
+    "item": "M08a",
+    "summary": "所属国会議員62人を対象に旧統一教会・関連団体との接点を自己申告で調べ、13人に接点があったと公表した。",
+    "position_tag": "調査・公表あり",
+    "sources": [
+      {
+        "url": "https://o-ishin.jp/news/2022/07/30/12761.html",
+        "title": "藤田文武幹事長 囲み会見（公式動画）",
+        "publisher": "日本維新の会",
+        "source_type": "主張",
+        "published_at": "2022-07-30",
+        "excerpt": "接点があった議員は13名"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式ページ内の会見動画25分49秒〜26分15秒の発言を字幕で確認。接点の多くは関連団体の催しへの参加。抜粋は記事本文ではなく動画内の発言。2022年の中間報告で、新しい全体調査の党公表資料は確認できなかった。"
+  },
+  {
+    "party": "minkai",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式noteの綱領・規約（https://note.com/drp_japan2026/n/n4b5501e6069d）と党会見を確認した。結党前の立憲民主党の結果は引き継いでいない。"
+  },
+  {
+    "party": "cdp",
+    "item": "M08a",
+    "summary": "旧統一教会・関連団体との接点を党内で調べ、所属国会議員14人の接点を公表した。",
+    "position_tag": "調査・公表あり",
+    "sources": [
+      {
+        "url": "https://cdp-japan.jp/article/20220823_4316",
+        "title": "西村幹事長記者会見（旧統一教会問題）",
+        "publisher": "立憲民主党",
+        "source_type": "主張",
+        "published_at": "2022-08-23",
+        "excerpt": "旧統一教会および関連団体との関係について全党調査を実施"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2022年の国会議員の結果。地方議員の調査は別扱い。11月1日の党会見では推薦確認書を結んだ例は確認されなかったと説明。新しい全体調査の公表は確認できなかった。"
+  },
+  {
+    "party": "komei",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式の幹事長見解（https://www.komei.or.jp/komeinews/p253547/）は宗教団体と政治の関係を説明する。党の救済法記事や公式FAQも確認した。"
+  },
+  {
+    "party": "dpfp",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党の情報開示（https://new-kokumin.jp/about/disclosure）、2022年の党内ヒアリングと2023年の救済法案資料を確認した。党のヒアリングは規制に関するもので、所属議員の接点の調査結果は確認できなかった。"
+  },
+  {
+    "party": "sanseito",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "2025年の党会見（https://sanseito.jp/news/n3182/）と2022年の党声明（https://sanseito.jp/2020/news/5283/）で関係や組織的支援を否定している。所属議員を対象にした調査の公表とは区別した。"
+  },
+  {
+    "party": "jcp",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党の2025年6月政策と2026年総選挙政策を確認。他党との接点の解明を求める立場はM08bに記載した。"
+  },
+  {
+    "party": "inochi",
+    "item": "M08a",
+    "summary": "前身のれいわ新選組は、所属国会議員を調査し旧統一教会との接点は確認されなかったと公表した。",
+    "position_tag": "調査・公表あり",
+    "sources": [
+      {
+        "url": "https://www.youtube.com/watch?v=UgVUAZRTGac&t=397s",
+        "title": "れいわ新選組 2022年8月5日公式記者会見",
+        "publisher": "れいわ新選組（現・いのちの党）",
+        "source_type": "主張",
+        "published_at": "2022-08-05",
+        "excerpt": "全議員に対して調査済みですので"
+      }
+    ],
+    "status": "researched",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式会見の字幕6分44秒〜8分18秒。大石政審会長が全議員を調査し接点がないと回答。地方議員3人は会見時点で別途調べると代表が説明した。抜粋は動画の字幕。現名称での再調査の公表は確認できなかった。"
+  },
+  {
+    "party": "sdp",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党の旧統一教会解散命令に関する談話（https://sdp.or.jp/statement/2025-3-27/）と党の選挙資料を確認。他党との接点の解明を求める立場はM08bに記載した。"
+  },
+  {
+    "party": "mirai",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式のマニフェスト（https://policy.team-mir.ai/）と党規約・所属議員誓約（https://team-mir.ai/policies/pledge）を確認した。"
+  },
+  {
+    "party": "hoshu",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式の重点政策（https://hoshuto.jp/policy/）と党の国会活動の掲載範囲を確認した。"
+  },
+  {
+    "party": "chudo",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "党公式の基本政策（https://craj.jp/party/policies/）と衆院選政策の政治改革欄を確認。前身の政党の調査結果は引き継いでいない。"
+  },
+  {
+    "party": "genzei",
+    "item": "M08a",
+    "summary": "所属議員と宗教団体の接点を党として調べ、公表したかは一次資料で確認できなかった。",
+    "position_tag": "明記なし",
+    "sources": [],
+    "status": "not_stated",
+    "checked_at": "2026-12-02",
+    "researcher": "codex:gpt-6",
+    "verifier": null,
+    "notes": "公式サイト（http://genzeiyukoku.jp/）の理念、結党の挨拶、候補者関連情報を確認した。"
+  }
+]
