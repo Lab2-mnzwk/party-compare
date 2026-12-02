@@ -38,7 +38,7 @@
         "excerpt": "交付を停止し、当該衆議院議員又は参議院議員が当該事件に関し刑に処せられたときは"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -157,7 +157,7 @@
         "excerpt": "一定額の政党交付金の返納や受取り辞退を可能とする法律を制定します"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -223,7 +223,7 @@
         "excerpt": "2,715,454,000"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",

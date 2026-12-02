@@ -109,7 +109,7 @@
         "excerpt": "自衛隊の継戦能力を強化します。"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -225,7 +225,7 @@
         "excerpt": "国民の合意での憲法第九条の完全実施（自衛隊の解消）に向かっての前進"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",

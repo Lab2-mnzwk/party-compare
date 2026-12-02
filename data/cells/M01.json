@@ -327,7 +327,7 @@
         "excerpt": "個人からの寄付のみで活動中"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,

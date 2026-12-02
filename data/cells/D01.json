@@ -217,7 +217,7 @@
         "その他": 355602
       }
     },
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",

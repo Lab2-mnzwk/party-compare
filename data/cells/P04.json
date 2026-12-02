@@ -22,7 +22,7 @@
         "excerpt": "次世代革新炉やフュージョンエネルギーの早期の社会実装"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -59,7 +59,7 @@
         "excerpt": "③再稼働に加えて、新増設も実施する"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -100,7 +100,7 @@
         "excerpt": "地元合意がないままの原子力発電所の再稼働は認めません。"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -150,7 +150,7 @@
         "excerpt": "原子力発電所の再稼働・リプレース・新増設"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -187,7 +187,7 @@
         "excerpt": "既存の原発で安全性を確認し、一部は再稼働を行う"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
@@ -279,7 +279,7 @@
         "excerpt": "次世代型原子力（SMR、高温ガス炉など）の技術開発と普及"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",

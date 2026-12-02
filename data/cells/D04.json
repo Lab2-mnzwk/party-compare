@@ -370,7 +370,7 @@
       },
       "grant_amount": 0
     },
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
@@ -574,7 +574,7 @@
       },
       "grant_amount": 247060000
     },
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,

@@ -135,7 +135,7 @@
         "excerpt": "9条2項に規定する「戦力」との関係を整理するなど、本質的な議論"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -172,7 +172,7 @@
         "excerpt": "九条についても根本的な改正を掲げています。"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",

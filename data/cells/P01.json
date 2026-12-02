@@ -272,7 +272,7 @@
         "excerpt": "テクノロジーで政治をかえる。あなたと一緒に未来をつくる。"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",

@@ -35,7 +35,7 @@
         "excerpt": "現行の「存立危機事態」の要件に代えて、「米軍等防護事態」"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
@@ -68,7 +68,7 @@
         "excerpt": "現行の安保法制については、立憲主義および憲法の平和主義に基づき、違憲部分を廃止"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
