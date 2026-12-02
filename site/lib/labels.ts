@@ -10,6 +10,12 @@ export function formatAmount(amount: number, unit: string): string {
   return `${formatted}${unit}`;
 }
 
+export function formatShare(amount: number, total: number): string {
+  if (!Number.isFinite(total) || total === 0) return "—";
+  const pct = Math.round((amount / total) * 1000) / 10;
+  return `${pct.toFixed(1)}％`;
+}
+
 export function verificationLabel(status: string, verifier: string | null | undefined): string {
   const hasVerifier = typeof verifier === "string" && verifier.trim() !== "";
   if (status === "verified") return "作成者が確認";

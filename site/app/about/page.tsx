@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { reportFormUrl } from "@/lib/data";
+import { loadPartiesFile, reportFormUrl } from "@/lib/data";
+import { formatDate } from "@/lib/labels";
 
 export const metadata: Metadata = {
   title: "このサイトについて",
@@ -13,10 +14,27 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const formUrl = reportFormUrl();
+  const partiesFile = loadPartiesFile();
+  const shugiin = partiesFile.diet_sources.shugiin;
+  const sangiin = partiesFile.diet_sources.sangiin;
 
   return (
     <>
       <h1>このサイトについて</h1>
+
+      <section>
+        <h2>掲載の範囲</h2>
+        <p>
+          本表は、{formatDate(partiesFile.as_of)}時点で衆参いずれかに議席を持ち、政党要件を満たす政党。参考欄は、議席はあるが政党要件を満たさない団体と、清算手続き中の団体。
+        </p>
+        <p>
+          衆議院の会派人数は
+          <a href={shugiin.url}>{formatDate(shugiin.as_of)}の衆議院の公表資料</a>
+          、参議院の会派人数は
+          <a href={sangiin.url}>{formatDate(sangiin.as_of)}の参議院の公表資料</a>
+          による。
+        </p>
+      </section>
 
       <section>
         <h2>データの集め方と検証の手順</h2>

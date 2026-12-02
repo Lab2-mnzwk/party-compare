@@ -1,5 +1,5 @@
 import { FiguresView } from "@/components/FiguresView";
-import type { Cell, Party } from "@/lib/data";
+import { hasDisplayableFigures, type Cell, type Party } from "@/lib/data";
 import { formatDate, verificationLabel, verifierName } from "@/lib/labels";
 
 export function PartyBlock({
@@ -24,12 +24,13 @@ export function PartyBlock({
 function PartyBody({ cell }: { cell: Cell }) {
   const sources = cell.sources ?? [];
   const notes = (cell.notes ?? "").trim();
+  const showFigures = hasDisplayableFigures(cell.figures);
   return (
     <>
       <p>区分: {cell.position_tag}</p>
       <p>{cell.summary}</p>
-      {cell.figures || cell.item === "D01" || cell.item === "D02b" || cell.item === "D04" ? (
-        <FiguresView figures={cell.figures} positionTag={cell.position_tag} />
+      {showFigures && cell.figures ? (
+        <FiguresView figures={cell.figures} positionTag={cell.position_tag} itemId={cell.item} />
       ) : null}
       <h4>根拠</h4>
       {sources.length === 0 ? (
@@ -53,10 +54,17 @@ function PartyBody({ cell }: { cell: Cell }) {
         <li>確認日: {formatDate(cell.checked_at)}</li>
       </ul>
       {notes ? (
-        <details>
-          <summary>注記</summary>
-          <p className="notes">{notes}</p>
-        </details>
+        showFigures ? (
+          <details>
+            <summary>注記</summary>
+            <p className="notes">{notes}</p>
+          </details>
+        ) : (
+          <div>
+            <h4>注記</h4>
+            <p className="notes">{notes}</p>
+          </div>
+        )
       ) : null}
     </>
   );

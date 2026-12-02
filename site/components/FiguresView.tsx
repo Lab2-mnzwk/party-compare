@@ -1,4 +1,4 @@
-import { formatAmount } from "@/lib/labels";
+import { formatAmount, formatShare } from "@/lib/labels";
 import type { Donor, Figures } from "@/lib/data";
 
 type Row = { label: string; amount: number; note?: string };
@@ -8,11 +8,13 @@ function MoneyTable({
   rows,
   unit,
   labelHeading,
+  shareTotal,
 }: {
   caption: string;
   rows: Row[];
   unit: string;
   labelHeading: string;
+  shareTotal?: number;
 }) {
   if (rows.length === 0) {
     return (
@@ -22,6 +24,7 @@ function MoneyTable({
     );
   }
   const showNote = rows.some((row) => row.note && row.note.trim() !== "");
+  const showShare = typeof shareTotal === "number";
   return (
     <div className="table-scroll">
       <table>
@@ -32,6 +35,7 @@ function MoneyTable({
           <tr>
             <th scope="col">{labelHeading}</th>
             <th scope="col">金額</th>
+            {showShare ? <th scope="col">割合</th> : null}
             {showNote ? <th scope="col">注記</th> : null}
           </tr>
         </thead>
@@ -40,11 +44,15 @@ function MoneyTable({
             <tr key={`${row.label}-${index}`}>
               <th scope="row">{row.label}</th>
               <td className="num">{formatAmount(row.amount, unit)}</td>
+              {typeof shareTotal === "number" ? (
+                <td className="num">{formatShare(row.amount, shareTotal)}</td>
+              ) : null}
               {showNote ? <td>{row.note?.trim() ? row.note : ""}</td> : null}
             </tr>
           ))}
         </tbody>
       </table>
+      {showShare ? <p>割合は、上の区分の合計を100％として計算。</p> : null}
     </div>
   );
 }
@@ -66,21 +74,20 @@ function donorRows(donors: Donor[] | undefined): Row[] {
 export function FiguresView({
   figures,
   positionTag,
+  itemId,
 }: {
-  figures: Figures | null | undefined;
+  figures: Figures;
   positionTag: string;
+  itemId: string;
 }) {
-  if (!figures) {
-    return <p>数値の記録はありません。</p>;
-  }
-
   const unit = figures.unit ?? "";
   const values = figures.values ?? {};
   const valueEntries = Object.entries(values);
   const allZero = valueEntries.length > 0 && valueEntries.every(([, amount]) => amount === 0);
   const showAsNotReceived = positionTag === "不受給" && (valueEntries.length === 0 || allZero);
   const org = figures.political_funding_organization;
-  const hasGrant = Object.prototype.hasOwnProperty.call(figures, "grant_amount");
+  const shareTotal =
+    itemId === "D01" ? valueEntries.reduce((sum, [, amount]) => sum + amount, 0) : undefined;
 
   return (
     <div className="figures">
@@ -89,16 +96,14 @@ export function FiguresView({
       {figures.basis ? <p>集計の基準: {figures.basis}</p> : null}
       {unit ? <p>単位: {unit}</p> : null}
 
-      {hasGrant ? (
-        <p>
-          交付額:{" "}
-          {typeof figures.grant_amount === "number"
-            ? formatAmount(figures.grant_amount, unit)
-            : "記録なし"}
-        </p>
+      {showAsNotReceived ? (
+        <>
+          <p>交付額: 不受給</p>
+          <p>支出: 不受給</p>
+        </>
+      ) : typeof figures.grant_amount === "number" ? (
+        <p>交付額: {formatAmount(figures.grant_amount, unit)}</p>
       ) : null}
-
-      {showAsNotReceived ? <p>支出: 不受給</p> : null}
 
       {!showAsNotReceived && valueEntries.length > 0 ? (
         <MoneyTable
@@ -106,10 +111,9 @@ export function FiguresView({
           labelHeading="項目"
           rows={valueRows(values)}
           unit={unit}
+          shareTotal={shareTotal}
         />
       ) : null}
-
-      {!showAsNotReceived && valueEntries.length === 0 ? <p>内訳: 数値の記録はありません。</p> : null}
 
       {figures.main_donors
         ? Object.entries(figures.main_donors).map(([group, donors]) => (
@@ -126,7 +130,7 @@ export function FiguresView({
       {org ? (
         <div>
           <h4>党の政治資金団体</h4>
-          <p>{org.name && org.name !== "" ? org.name : "記録なし"}</p>
+          {org.name ? <p>{org.name}</p> : null}
           {org.name === "なし" ? null : (
             <>
               {org.values ? (
