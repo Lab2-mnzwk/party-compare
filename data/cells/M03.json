@@ -75,7 +75,7 @@
         "excerpt": "2,815,744,000"
       }
     ],
-    "status": "researched",
+    "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
