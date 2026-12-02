@@ -155,16 +155,24 @@
   {
     "party": "dpfp",
     "item": "M03",
-    "summary": "令和8年分を受給している。2026年活動方針で交付金への過度な依存からの転換を掲げ、2024年大綱では交付金のあり方見直しも示した。",
+    "summary": "令和8年分を受給している。法令違反時の交付金の減額・停止を掲げ、交付を受ける政党の組織運営の透明性を高める制度を求める法案を2026年3月に再提出した。",
     "position_tag": "制度見直し・受給",
     "sources": [
       {
-        "url": "https://new-kokumin.jp/wp-content/uploads/2026/04/b13cf326c486f3fd6d101f675e927f07.pdf",
-        "title": "2026年度活動方針",
+        "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/meisai/m221100221001.htm",
+        "title": "第221回国会 参法第1号 政党ガバナンス強化法案の議案審議情報",
+        "publisher": "参議院",
+        "source_type": "主張",
+        "published_at": "2026-03-19",
+        "excerpt": "政党の組織及び管理運営の透明性及び公正性の向上"
+      },
+      {
+        "url": "https://election2026.new-kokumin.jp/policies/specifics/specifics5/",
+        "title": "第51回衆院選 政策各論5「正直な政治」をつらぬく（令和の政治改革）",
         "publisher": "国民民主党",
         "source_type": "主張",
-        "published_at": "2026-04-05",
-        "excerpt": "政党交付金に過度に依存しない"
+        "published_at": null,
+        "excerpt": "法令違反した場合の議員の厳罰化及び政党交付金の減額・停止"
       },
       {
         "url": "https://www.soumu.go.jp/main_content/001067570.pdf",
@@ -176,10 +184,10 @@
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
-    "notes": "第6回定期大会（2026年4月5日）の活動方針は、自主財源を広げ、交付金への過度な依存から転換する取り組みを続けるとする。制度の廃止ではない。規約（https://new-kokumin.jp/about/protocol1）第46条も経費に政党交付金を充てる。令和8年4月8日の交付決定は2,715,454,000円。2024年1月の「令和の政治改革大綱」にある交付金のあり方の見直しは2年以上前で、新しい活動方針を主出典としつつ要約にも見直し方針を補足した。"
+    "notes": "2026年度活動方針は交付金への過度な依存からの転換を掲げるが、自党の財務方針のため区分の根拠にしていない（決定8）。規約（https://new-kokumin.jp/about/protocol1）第46条も経費に政党交付金を充てる。令和8年4月8日の交付決定は2,715,454,000円。2024年1月の「令和の政治改革大綱」にも交付金のあり方の見直しがある。"
   },
   {
     "party": "sanseito",
