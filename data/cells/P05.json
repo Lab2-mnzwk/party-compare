@@ -144,8 +144,8 @@
   {
     "party": "sanseito",
     "item": "P05",
-    "summary": "現行憲法の一部修正（改憲）ではなく、国民主体で一から新しい憲法を創り直す「創憲」（新日本憲法構想案）を掲げている。",
-    "position_tag": "改正賛成（9条以外中心）",
+    "summary": "現行憲法の一部修正ではなく一から新しい憲法を創り直す「創憲」を掲げ、その構想案は自衛のための軍の保持を定めている。国会でも9条の根本的な改正を掲げると述べている。",
+    "position_tag": "9条改正賛成",
     "sources": [
       {
         "url": "https://sanseito.jp/political_measures_2026/specific_policies/",
@@ -157,18 +157,26 @@
       },
       {
         "url": "https://sanseito.jp/new_japanese_constitution/",
-        "title": "新日本憲法(構想案)",
+        "title": "新日本憲法（構想案）第20条",
         "publisher": "参政党",
         "source_type": "主張",
-        "published_at": null,
-        "excerpt": "現行憲法の一部を改正する「改憲」ではなく、国民自身が主体となって"
+        "published_at": "2025-05-17",
+        "excerpt": "（以下「自衛軍」という）を保持する。"
+      },
+      {
+        "url": "https://kokkai.ndl.go.jp/simple/detail?minId=122104183X01020260618&spkNum=0",
+        "title": "第221回国会 衆議院憲法審査会 第10号（和田政宗委員の発言）",
+        "publisher": "国立国会図書館（国会会議録検索システム）",
+        "source_type": "主張",
+        "published_at": "2026-06-18",
+        "excerpt": "九条についても根本的な改正を掲げています。"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
-    "notes": "Phase 2検証で新日本憲法（構想案）ページを追加。9条個別改正ではなく憲法全体を一から創り直す「創憲」の立場（行き過ぎた緊急事態条項には反対）。現行選択肢には「全面刷新（創憲）」に相当する区分がなく、確認したHTML本文に9条の直接言及もないため暫定的に「改正賛成（9条以外中心）」を維持しているが、Phase 3でタグ扱い（9条改正賛成に含めるか等）を確認推奨。"
+    "notes": "Phase 2検証で新日本憲法（構想案）ページを追加。参政党は憲法全体を一から創り直す「創憲」を掲げる（行き過ぎた緊急事態条項には反対）。構想案第20条と衆議院憲法審査会の発言を踏まえ、現行の選択肢では「9条改正賛成」とした（決定15）。"
   },
   {
     "party": "jcp",
