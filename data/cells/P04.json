@@ -31,7 +31,7 @@
   {
     "party": "ishin",
     "item": "P04",
-    "summary": "新規制基準に適合した原発の早期再稼働と、運転期間の延長、次世代革新炉への建て替えを掲げている。",
+    "summary": "新規制基準に適合した原発の早期再稼働と、運転期間の延長、次世代革新炉への建て替えを掲げている。2025年参院選の質問への回答では、新増設も実施する選択肢を選んでいる。",
     "position_tag": "推進・建て替えか新増設を容認",
     "sources": [
       {
@@ -49,10 +49,18 @@
         "source_type": "主張",
         "published_at": "2025-10-20",
         "excerpt": "既存原発の運転期間の延長や次世代革新炉への建て替え"
+      },
+      {
+        "url": "https://nishoren.net/cuj-21411",
+        "title": "第27回参院選 質問7に対する日本維新の会の回答",
+        "publisher": "日本維新の会（日本消費者連盟掲載）",
+        "source_type": "主張",
+        "published_at": "2025-06-27",
+        "excerpt": "③再稼働に加えて、新増設も実施する"
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
     "notes": "同じ政策集に、小型原子炉や高速炉など次世代型原子炉の実用化に向けた研究開発もある。日付は令和7年10月20日。"
@@ -272,10 +280,10 @@
       }
     ],
     "status": "researched",
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-02",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
-    "notes": "2030年時点で25基以上の運転を実現するともある。次世代型の普及は2030年代後半以降と書いているため、再稼働容認にとどまらず推進・新増設容認とした。"
+    "notes": "2030年時点で25基以上の運転を実現するともある。次世代型の普及は2030年代後半以降と書いているため、再稼働容認にとどまらず推進・建て替えか新増設を容認とした。"
   },
   {
     "party": "hoshu",
