@@ -12,6 +12,46 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "一般財団法人 国民政治協会"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
+      },
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/007210_192801.pdf",
+        "title": "令和7年分政治資金収支報告書（一般財団法人国民政治協会・1分冊・2頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/007210_192818.pdf",
+        "title": "令和7年分政治資金収支報告書（一般財団法人国民政治協会・18分冊・70–71頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "日本自動車工業会"
+      },
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/007210_192819.pdf",
+        "title": "令和7年分政治資金収支報告書（一般財団法人国民政治協会・19分冊・52頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "トヨタ自動車"
+      },
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/007210_192820.pdf",
+        "title": "令和7年分政治資金収支報告書（一般財団法人国民政治協会・20分冊・59頁、103頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "自由民主党本部"
       }
     ],
     "figures": {
@@ -54,13 +94,36 @@
             "notes": "自由民主党の政治資金団体"
           }
         ]
+      },
+      "political_funding_organization": {
+        "name": "一般財団法人国民政治協会",
+        "values": {
+          "法人その他の団体からの寄附": 2314724400,
+          "政治団体からの寄附": 436962364,
+          "個人からの寄附": 102210440,
+          "党本部への寄附": 2300000000
+        },
+        "main_corporate_donors": [
+          {
+            "name": "一般社団法人日本自動車工業会",
+            "amount": 78000000
+          },
+          {
+            "name": "一般社団法人日本電機工業会",
+            "amount": 77000000
+          },
+          {
+            "name": "トヨタ自動車株式会社",
+            "amount": 50000000
+          }
+        ]
       }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。党公式の寄附案内（https://www.jimin.jp/involved/donate/）で国民政治協会の位置付けを確認。政治団体合計には同協会23億円を含む。"
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。党公式の寄附案内（https://www.jimin.jp/involved/donate/）で国民政治協会の位置付けを確認。政治団体合計には同協会23億円を含む。 国民政治協会の入金額は同協会の総括表から、本部への寄附23億円は同協会の支出明細13件から取得し、党本部の入金明細と照合した。法人その他の団体の上位は公表明細の寄附元別年額。日本自動車工業会は4400万円と3400万円の2件を合算した。"
   },
   {
     "party": "ishin",
@@ -75,6 +138,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -89,6 +160,9 @@
         "法人その他の団体": [],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -110,13 +184,30 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "政党本部"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "対象年は未結党。寄附額は該当なし。"
+    "notes": "対象年は未結党。寄附額は該当なし。",
+    "figures": {
+      "year": 2025,
+      "basis": "政党本部の令和7年分の収支報告書は該当なし",
+      "unit": "円",
+      "values": {},
+      "political_funding_organization": {
+        "name": "なし"
+      }
+    }
   },
   {
     "party": "cdp",
@@ -131,6 +222,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "GMOグローバルサイン"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -151,6 +250,9 @@
         ],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -172,6 +274,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -186,6 +296,9 @@
         "法人その他の団体": [],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -215,6 +328,22 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "株式会社アスリー"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
+      },
+      {
+        "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/007220_0006.pdf",
+        "title": "令和7年分政治資金収支報告書（国民改革懇話会・2頁）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": "2026-11-27",
+        "excerpt": "支 出 総 額"
       }
     ],
     "figures": {
@@ -245,13 +374,23 @@
         ],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "国民改革懇話会",
+        "values": {
+          "法人その他の団体からの寄附": 0,
+          "政治団体からの寄附": 0,
+          "個人からの寄附": 0,
+          "党本部への寄附": 0
+        },
+        "main_corporate_donors": []
       }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。法人などの寄附合計には、寄附元の名称が集計表に出ない「その他の寄附」14万円を含む。"
+    "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。法人などの寄附合計には、寄附元の名称が集計表に出ない「その他の寄附」14万円を含む。 国民改革懇話会は総務大臣への届出があり、令和7年分の総括表で3区分の寄附と支出総額がいずれも0円。法人寄附の上位に該当する明細はない。"
   },
   {
     "party": "sanseito",
@@ -266,6 +405,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -280,6 +427,9 @@
         "法人その他の団体": [],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -301,6 +451,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -315,6 +473,9 @@
         "法人その他の団体": [],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -336,6 +497,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "れいわ新選組参議院宮城県総支部"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -372,6 +541,9 @@
           }
         ],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -393,6 +565,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -407,6 +587,9 @@
         "法人その他の団体": [],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -428,6 +611,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "デジタル民主主義を考える会"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -458,6 +649,9 @@
           }
         ],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -479,6 +673,14 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "法人その他の団体からの寄附"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "figures": {
@@ -493,6 +695,9 @@
         "法人その他の団体": [],
         "政治団体": [],
         "党自身の政治資金団体": []
+      },
+      "political_funding_organization": {
+        "name": "なし"
       }
     },
     "status": "researched",
@@ -514,13 +719,30 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "政党本部"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "対象年は未結党。寄附額は該当なし。"
+    "notes": "対象年は未結党。寄附額は該当なし。",
+    "figures": {
+      "year": 2025,
+      "basis": "政党本部の令和7年分の収支報告書は該当なし",
+      "unit": "円",
+      "values": {},
+      "political_funding_organization": {
+        "name": "なし"
+      }
+    }
   },
   {
     "party": "genzei",
@@ -535,12 +757,29 @@
         "source_type": "実態",
         "published_at": "2026-11-27",
         "excerpt": "政党本部"
+      },
+      {
+        "url": "https://www.soumu.go.jp/main_content/000788845.pdf",
+        "title": "政党・政治資金団体一覧（令和8年10月8日現在）",
+        "publisher": "総務省",
+        "source_type": "実態",
+        "published_at": null,
+        "excerpt": "[政治資金団体]"
       }
     ],
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
     "verifier": null,
-    "notes": "対象年は未結党。寄附額は該当なし。"
+    "notes": "対象年は未結党。寄附額は該当なし。",
+    "figures": {
+      "year": 2025,
+      "basis": "政党本部の令和7年分の収支報告書は該当なし",
+      "unit": "円",
+      "values": {},
+      "political_funding_organization": {
+        "name": "なし"
+      }
+    }
   }
 ]
