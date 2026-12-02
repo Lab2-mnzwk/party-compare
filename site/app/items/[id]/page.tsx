@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PartyBlock } from "@/components/PartyBlock";
-import { loadCells, loadItemNotes, loadItemsFile, loadPartiesFile, splitParties, type Cell } from "@/lib/data";
+import { loadCells, loadItemNotes, loadItemsFile, loadPartiesFile, reportFormUrl, splitParties, type Cell } from "@/lib/data";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -51,6 +51,7 @@ export default async function ItemPage({ params }: Props) {
     if (!byParty.has(cell.party)) byParty.set(cell.party, cell);
   }
   const note = (loadItemNotes()[item.id] ?? "").trim();
+  const formUrl = reportFormUrl();
 
   return (
     <>
@@ -91,6 +92,15 @@ export default async function ItemPage({ params }: Props) {
           <PartyBlock key={party.id} party={party} cell={byParty.get(party.id)} showCategory />
         ))}
       </section>
+
+      {formUrl ? (
+        <>
+          <p>この項目の記述に誤りや根拠の不足があれば、報告フォームからお知らせください。</p>
+          <p>
+            <a href={formUrl}>誤りの報告・項目の追加の提案</a>
+          </p>
+        </>
+      ) : null}
     </>
   );
 }

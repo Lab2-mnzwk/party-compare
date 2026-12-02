@@ -48,6 +48,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 .site-name { margin: 0; font-weight: 700; }
 
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 0.25rem;
+}
+
 .wrap {
   max-width: 40rem;
   margin: 0 auto;
