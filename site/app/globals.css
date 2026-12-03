@@ -223,7 +223,15 @@ abbr,
 .party-detail > summary span,
 .item-row > summary span { margin-right: 0.75rem; }
 
-.models { font-size: 0.85rem; color: var(--quiet); }
+.models,
+.verify-line {
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+
+.verify-line {
+  margin: 0.8rem 0 0;
+}
 
 .party {
   border-top: 1px solid var(--line);

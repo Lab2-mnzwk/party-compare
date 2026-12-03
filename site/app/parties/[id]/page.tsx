@@ -5,7 +5,6 @@ import { CellDetail } from "@/components/CellDetail";
 import { OpenAll } from "@/components/OpenAll";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { ShortLabel } from "@/components/ShortLabel";
-import { VerificationMark } from "@/components/VerificationMark";
 import {
   groupItems,
   loadCells,
@@ -15,7 +14,7 @@ import {
   reportFormUrl,
   type Cell,
 } from "@/lib/data";
-import { formatDate, missingCellLabel, missingVerificationLabel, verificationLabel } from "@/lib/labels";
+import { formatDate, missingCellLabel } from "@/lib/labels";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -93,7 +92,6 @@ export default async function PartyPage({ params }: Props) {
           {group.items.map((item) => {
             const cell = cellFor(item.id, party.id);
             const tag = cell?.position_tag ?? missingCellLabel(item.id);
-            const mark = cell ? verificationLabel(cell.status, cell.verifier) : missingVerificationLabel(item.id);
             return (
               <details key={item.id} className="item-row">
                 <summary>
@@ -102,9 +100,6 @@ export default async function PartyPage({ params }: Props) {
                   </span>
                   <span className="keep-term">
                     区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
-                  </span>
-                  <span className="keep-term">
-                    確認: <VerificationMark label={mark} />
                   </span>
                 </summary>
                 <div>

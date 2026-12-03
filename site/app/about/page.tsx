@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShortLabel } from "@/components/ShortLabel";
-import { loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
-import { formatDate } from "@/lib/labels";
+import { loadCells, loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
+import { formatDate, verificationLabel } from "@/lib/labels";
 import { orderParties } from "@/lib/order";
 
 export const metadata: Metadata = {
@@ -14,10 +14,24 @@ export const metadata: Metadata = {
   },
 };
 
+const STAGE_ORDER = ["AIが調査", "AIが照合", "作成者が確認"] as const;
+
+function stageCounts(items: { id: string }[]) {
+  const counts = new Map<string, number>(STAGE_ORDER.map((stage) => [stage, 0]));
+  for (const item of items) {
+    for (const cell of loadCells(item.id) ?? []) {
+      const stage = verificationLabel(cell.status, cell.verifier);
+      if (counts.has(stage)) counts.set(stage, (counts.get(stage) ?? 0) + 1);
+    }
+  }
+  return STAGE_ORDER.map((stage) => ({ stage, count: counts.get(stage) ?? 0 }));
+}
+
 export default function AboutPage() {
   const formUrl = reportFormUrl();
   const partiesFile = loadPartiesFile();
   const items = loadItemsFile().items;
+  const stages = stageCounts(items);
   const ordered = orderParties(partiesFile.parties, loadPartyReadings(), "yomi", 0);
   const parties = [...ordered.main, ...ordered.reference];
   const shugiin = partiesFile.diet_sources.shugiin;
@@ -135,7 +149,26 @@ export default function AboutPage() {
           <li>「作成者が確認」は、作成者が根拠を確かめた段階です。</li>
           <li>「確認中」は、判断を保留している段階です。</li>
         </ul>
-        <p>確認段階は上記の文字で示し、色分けはしません。調査と照合に使ったモデル名と確認日は、党の詳細を開いたときに表示します。</p>
+        <p>確認段階は上記の文字で示し、色分けはしません。調査と照合に使ったモデル名と確認日は、根拠を開いた末尾に1行で表示します。</p>
+        <div className="table-scroll">
+          <table>
+            <caption>確認段階ごとのマスの数</caption>
+            <thead>
+              <tr>
+                <th scope="col">確認段階</th>
+                <th scope="col">マスの数</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stages.map((stage) => (
+                <tr key={stage.stage}>
+                  <td>{stage.stage}</td>
+                  <td>{stage.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>

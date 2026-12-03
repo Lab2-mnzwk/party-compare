@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { OrderControls } from "@/components/partyOrder";
 import { ShortLabel } from "@/components/ShortLabel";
-import { VerificationMark } from "@/components/VerificationMark";
+import { VerificationLine } from "@/components/VerificationLine";
 import type { ModelLabelRule, Party } from "@/lib/data";
 import {
   defaultCompareQuery,
@@ -12,7 +12,7 @@ import {
   writeCompareSearch,
   type CompareQueryState,
 } from "@/lib/compareQuery";
-import { describeModel, formatDate, missingCellLabel, missingVerificationLabel, verificationLabel } from "@/lib/labels";
+import { formatDate, missingCellLabel, missingVerificationLabel } from "@/lib/labels";
 import { orderParties, type OrderMode } from "@/lib/order";
 
 const MAIN_CATEGORY = "国政政党";
@@ -445,23 +445,9 @@ function DetailBody({
               ))}
             </p>
           )}
-          <h3>確認段階</h3>
-          <p>
-            <VerificationMark label={verificationLabel(cell.status, cell.verifier)} />
-          </p>
-          <p className="models">
-            調査: {cell.researcher?.trim() ? describeModel(cell.researcher, modelLabels) : "記録なし"}
-            <br />
-            照合: {describeModel(cell.verifier, modelLabels)}
-            <br />
-            確認日: {formatDate(cell.checked_at)}
-          </p>
         </>
       ) : (
-        <>
-          <p>区分: {missingCellLabel(item.id)}</p>
-          <p>確認: {missingVerificationLabel(item.id)}</p>
-        </>
+        <p>区分: {missingCellLabel(item.id)}</p>
       )}
       <p>
         <Link href={`/items/${item.id}`}>この項目のページ</Link>
@@ -474,6 +460,17 @@ function DetailBody({
           <a href={formUrl}>この記述の誤りを報告</a>
         </p>
       ) : null}
+      {cell ? (
+        <VerificationLine
+          status={cell.status}
+          verifier={cell.verifier}
+          researcher={cell.researcher}
+          checkedAt={cell.checked_at}
+          modelLabels={modelLabels}
+        />
+      ) : (
+        <p className="verify-line">確認：{missingVerificationLabel(item.id)}</p>
+      )}
     </>
   );
 }

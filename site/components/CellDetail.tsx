@@ -2,7 +2,8 @@ import { FiguresView } from "@/components/FiguresView";
 import { LinkedText } from "@/components/LinkedText";
 import type { Cell, Source } from "@/lib/data";
 import { hasDisplayableFigures } from "@/lib/figures";
-import { describeModel, formatDate, type ModelLabelRule } from "@/lib/labels";
+import { VerificationLine } from "@/components/VerificationLine";
+import { formatDate, type ModelLabelRule } from "@/lib/labels";
 
 function repeatedUrls(sources: Source[]): Set<string> {
   const counts = new Map<string, number>();
@@ -51,13 +52,13 @@ export function CellDetail({ cell, modelLabels }: { cell: Cell; modelLabels: Mod
           </p>
         </>
       ) : null}
-      <p className="models">
-        調査: {cell.researcher?.trim() ? describeModel(cell.researcher, modelLabels) : "記録なし"}
-        <br />
-        照合: {describeModel(cell.verifier, modelLabels)}
-        <br />
-        確認日: {formatDate(cell.checked_at)}
-      </p>
+      <VerificationLine
+        status={cell.status}
+        verifier={cell.verifier}
+        researcher={cell.researcher}
+        checkedAt={cell.checked_at}
+        modelLabels={modelLabels}
+      />
     </>
   );
 }

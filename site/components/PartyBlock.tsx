@@ -1,9 +1,8 @@
 import { CellDetail } from "@/components/CellDetail";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { ShortLabel } from "@/components/ShortLabel";
-import { VerificationMark } from "@/components/VerificationMark";
 import type { Cell, Party } from "@/lib/data";
-import { verificationLabel, type ModelLabelRule } from "@/lib/labels";
+import type { ModelLabelRule } from "@/lib/labels";
 
 export function PartyBlock({
   party,
@@ -17,17 +16,13 @@ export function PartyBlock({
   modelLabels: ModelLabelRule[];
 }) {
   const tag = cell?.position_tag ?? "記録なし";
-  const mark = cell ? verificationLabel(cell.status, cell.verifier) : "記録なし";
   return (
     <details id={`party-${party.id}`} className="party party-detail">
       <summary>
         <span className="party-heading">{party.name}</span>
-        <span className="keep-term">
-          区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
-        </span>
-        <span className="keep-term">
-          確認: <VerificationMark label={mark} />
-        </span>
+          <span className="keep-term">
+            区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
+          </span>
       </summary>
       <div>
         <p>
