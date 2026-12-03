@@ -93,6 +93,31 @@ h4 { font-size: 1rem; margin: 1rem 0 0.2rem; }
   text-decoration: underline;
 }
 
+.tag-index a { margin-right: 0.15rem; }
+
+.open-all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.open-all button {
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.7rem;
+}
+
+.party-detail > summary {
+  cursor: pointer;
+}
+
+.party-heading { font-weight: 700; margin-right: 0.75rem; }
+
+.party-detail > summary span { margin-right: 0.75rem; }
+
+.models { font-size: 0.85rem; }
+
 .party {
   border-top: 1px solid var(--line);
   padding: 1rem 0 1.25rem;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { PartyComparison } from "@/components/PartyComparison";
-import { loadCells, loadItemNotes, loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
+import { loadCells, loadItemNotes, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -77,6 +77,8 @@ export default async function ItemPage({ params }: Props) {
         parties={partiesFile.parties}
         readings={loadPartyReadings()}
         cells={cells}
+        positionTags={item.position_tags}
+        modelLabels={loadModelLabels()}
         shugiinAsOf={partiesFile.diet_sources.shugiin.as_of}
         sangiinAsOf={partiesFile.diet_sources.sangiin.as_of}
       />

@@ -21,9 +21,26 @@ export function verificationLabel(status: string, verifier: string | null | unde
   if (status === "verified") return "作成者が確認";
   if (status === "needs_check") return "確認中";
   if (status === "researched" || status === "not_stated") {
-    return hasVerifier ? "別会社のAIが根拠と照合" : "AIが調査";
+    return hasVerifier ? "AIが照合" : "AIが調査";
   }
   return status;
+}
+
+export type ModelLabelRule = {
+  match: string[];
+  label: string;
+};
+
+export function describeModel(value: string | null | undefined, rules: ModelLabelRule[]): string {
+  const raw = typeof value === "string" ? value.trim() : "";
+  if (!raw) return "なし";
+  const lower = raw.toLowerCase();
+  for (const rule of rules) {
+    if (rule.match.some((word) => lower.includes(word.toLowerCase()))) {
+      return `${rule.label}（${raw}）`;
+    }
+  }
+  return raw;
 }
 
 export function verifierName(verifier: string | null | undefined): string {

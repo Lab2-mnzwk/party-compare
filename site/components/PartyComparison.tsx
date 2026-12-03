@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PartyBlock } from "@/components/PartyBlock";
-import type { Cell, Party } from "@/lib/data";
+import type { Cell, ModelLabelRule, Party } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
 import { orderParties, type OrderMode } from "@/lib/order";
 
@@ -10,6 +10,8 @@ type Props = {
   parties: Party[];
   readings: Record<string, string>;
   cells: Cell[];
+  positionTags: string[];
+  modelLabels: ModelLabelRule[];
   shugiinAsOf: string;
   sangiinAsOf: string;
 };
@@ -56,7 +58,26 @@ function criterion(order: OrderMode, shugiinAsOf: string, sangiinAsOf: string): 
   return "五十音順：党名の読みの五十音順。";
 }
 
-export function PartyComparison({ parties, readings, cells, shugiinAsOf, sangiinAsOf }: Props) {
+function openParty(id: string) {
+  const element = document.getElementById(`party-${id}`) as HTMLDetailsElement | null;
+  if (element) element.open = true;
+}
+
+function setAllParties(open: boolean) {
+  document.querySelectorAll<HTMLDetailsElement>("details.party-detail").forEach((element) => {
+    element.open = open;
+  });
+}
+
+export function PartyComparison({
+  parties,
+  readings,
+  cells,
+  positionTags,
+  modelLabels,
+  shugiinAsOf,
+  sangiinAsOf,
+}: Props) {
   const [order, setOrder] = useState<OrderMode>("yomi");
   const [seed, setSeed] = useState<number | null>(null);
   const byParty = new Map(cells.map((cell) => [cell.party, cell]));
@@ -75,6 +96,11 @@ export function PartyComparison({ parties, readings, cells, shugiinAsOf, sangiin
       setSeed(current.seed);
     };
     apply();
+    const openFromHash = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      if (id.startsWith("party-")) openParty(id.slice("party-".length));
+    };
+    openFromHash();
     window.addEventListener("popstate", apply);
     return () => window.removeEventListener("popstate", apply);
   }, []);
@@ -93,6 +119,7 @@ export function PartyComparison({ parties, readings, cells, shugiinAsOf, sangiin
   }
 
   const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
+  const ordered = [...sorted.main, ...sorted.reference];
 
   return (
     <>
@@ -114,9 +141,51 @@ export function PartyComparison({ parties, readings, cells, shugiinAsOf, sangiin
       <p>{criterion(order, shugiinAsOf, sangiinAsOf)}</p>
 
       <section>
+        <h2>区分ごとの党</h2>
+        <ul className="tag-index">
+          {positionTags.map((tag) => {
+            const matches = ordered.filter((party) => byParty.get(party.id)?.position_tag === tag);
+            return (
+              <li key={tag}>
+                {tag}：
+                {matches.length === 0
+                  ? "該当なし"
+                  : matches.map((party, index) => (
+                      <span key={party.id}>
+                        {index > 0 ? "、" : null}
+                        <a
+                          href={`#party-${party.id}`}
+                          onClick={() => openParty(party.id)}
+                        >
+                          {party.short_name}
+                        </a>
+                      </span>
+                    ))}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <p className="open-all">
+        <button type="button" onClick={() => setAllParties(true)}>
+          すべて開く
+        </button>
+        <button type="button" onClick={() => setAllParties(false)}>
+          すべて閉じる
+        </button>
+      </p>
+
+      <section>
         <h2>本表</h2>
         {sorted.main.map((party) => (
-          <PartyBlock key={party.id} party={party} cell={byParty.get(party.id)} showCategory={false} />
+          <PartyBlock
+            key={party.id}
+            party={party}
+            cell={byParty.get(party.id)}
+            showCategory={false}
+            modelLabels={modelLabels}
+          />
         ))}
       </section>
 
@@ -124,7 +193,13 @@ export function PartyComparison({ parties, readings, cells, shugiinAsOf, sangiin
         <h2>参考欄</h2>
         <p>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</p>
         {sorted.reference.map((party) => (
-          <PartyBlock key={party.id} party={party} cell={byParty.get(party.id)} showCategory />
+          <PartyBlock
+            key={party.id}
+            party={party}
+            cell={byParty.get(party.id)}
+            showCategory
+            modelLabels={modelLabels}
+          />
         ))}
       </section>
     </>

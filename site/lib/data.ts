@@ -97,9 +97,15 @@ export type Cell = {
   notes?: string;
 };
 
+export type ModelLabelRule = {
+  match: string[];
+  label: string;
+};
+
 export type SiteConfig = {
   reportFormUrl?: string;
   partyReadings?: Record<string, string>;
+  modelLabels?: ModelLabelRule[];
 };
 
 function readJson<T>(file: string): T {
@@ -128,6 +134,10 @@ export function reportFormUrl(): string {
 
 export function loadPartyReadings(): Record<string, string> {
   return loadConfig().partyReadings ?? {};
+}
+
+export function loadModelLabels(): ModelLabelRule[] {
+  return loadConfig().modelLabels ?? [];
 }
 
 export function loadCells(itemId: string): Cell[] | null {

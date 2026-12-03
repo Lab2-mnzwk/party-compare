@@ -1,34 +1,47 @@
 import { FiguresView } from "@/components/FiguresView";
 import type { Cell, Party } from "@/lib/data";
 import { hasDisplayableFigures } from "@/lib/figures";
-import { formatDate, verificationLabel, verifierName } from "@/lib/labels";
+import { describeModel, formatDate, verificationLabel, type ModelLabelRule } from "@/lib/labels";
 
 export function PartyBlock({
   party,
   cell,
   showCategory,
+  modelLabels,
 }: {
   party: Party;
   cell: Cell | undefined;
   showCategory: boolean;
+  modelLabels: ModelLabelRule[];
 }) {
+  const tag = cell?.position_tag ?? "記録がない";
+  const mark = cell ? verificationLabel(cell.status, cell.verifier) : "記録がない";
   return (
-    <article className="party">
-      <h3>{party.name}</h3>
-      {party.former_name ? <p>旧称: {party.former_name}</p> : null}
-      {showCategory ? <p>掲載: {party.category}</p> : null}
-      {cell ? <PartyBody cell={cell} /> : <p>この項目の記録がありません。</p>}
-    </article>
+    <details id={`party-${party.id}`} className="party party-detail">
+      <summary>
+        <span className="party-heading">{party.name}</span>
+        <span>区分: {tag}</span>
+        <span>確認: {mark}</span>
+      </summary>
+      <div>
+        {party.former_name ? <p>旧称: {party.former_name}</p> : null}
+        {showCategory ? <p>掲載: {party.category}</p> : null}
+        {cell ? (
+          <PartyBody cell={cell} modelLabels={modelLabels} />
+        ) : (
+          <p>この項目の記録がありません。</p>
+        )}
+      </div>
+    </details>
   );
 }
 
-function PartyBody({ cell }: { cell: Cell }) {
+function PartyBody({ cell, modelLabels }: { cell: Cell; modelLabels: ModelLabelRule[] }) {
   const sources = cell.sources ?? [];
   const notes = (cell.notes ?? "").trim();
   const showFigures = hasDisplayableFigures(cell.figures);
   return (
     <>
-      <p>区分: {cell.position_tag}</p>
       <p>{cell.summary}</p>
       {showFigures && cell.figures ? (
         <FiguresView figures={cell.figures} positionTag={cell.position_tag} itemId={cell.item} />
@@ -48,25 +61,19 @@ function PartyBody({ cell }: { cell: Cell }) {
           ))}
         </ul>
       )}
-      <ul className="check">
-        <li>確認段階: {verificationLabel(cell.status, cell.verifier)}</li>
-        <li>調査: {cell.researcher?.trim() ? cell.researcher : "記録なし"}</li>
-        <li>照合: {verifierName(cell.verifier)}</li>
-        <li>確認日: {formatDate(cell.checked_at)}</li>
-      </ul>
       {notes ? (
-        showFigures ? (
-          <details>
-            <summary>注記</summary>
-            <p className="notes">{notes}</p>
-          </details>
-        ) : (
-          <div>
-            <h4>注記</h4>
-            <p className="notes">{notes}</p>
-          </div>
-        )
+        <>
+          <h4>注記</h4>
+          <p className="notes">{notes}</p>
+        </>
       ) : null}
+      <p className="models">
+        調査: {cell.researcher?.trim() ? describeModel(cell.researcher, modelLabels) : "記録なし"}
+        <br />
+        照合: {describeModel(cell.verifier, modelLabels)}
+        <br />
+        確認日: {formatDate(cell.checked_at)}
+      </p>
     </>
   );
 }

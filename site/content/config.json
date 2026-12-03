@@ -15,5 +15,11 @@
     "hoshu": "にほんほしゅとう",
     "chudo": "ちゅうどうかいかくれんごう",
     "genzei": "げんぜいにほんゆうこくれんごう"
-  }
+  },
+  "modelLabels": [
+    { "match": ["grok"], "label": "Grok（xAI）" },
+    { "match": ["gpt", "codex"], "label": "GPT（OpenAI）" },
+    { "match": ["gemini"], "label": "Gemini（Google）" },
+    { "match": ["claude", "sonnet"], "label": "Claude（Anthropic）" }
+  ]
 }
