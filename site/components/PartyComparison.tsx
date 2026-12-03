@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { OrderControls, usePartyOrder } from "@/components/partyOrder";
 import { PartyBlock } from "@/components/PartyBlock";
+import { ShortLabel } from "@/components/ShortLabel";
 import type { Cell, ModelLabelRule, Party } from "@/lib/data";
 import { orderParties } from "@/lib/order";
 
@@ -61,7 +62,7 @@ export function PartyComparison({
             const matches = ordered.filter((party) => byParty.get(party.id)?.position_tag === tag);
             return (
               <li key={tag}>
-                <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>：
+                <span className={tag === "明記なし" ? "tag-unstated keep-term" : "keep-term"}>{tag}</span>：
                 {matches.length === 0
                   ? "該当なし"
                   : matches.map((party, index) => (
@@ -71,7 +72,7 @@ export function PartyComparison({
                           href={`#party-${party.id}`}
                           onClick={() => openParty(party.id)}
                         >
-                          <abbr title={party.name}>{party.short_name}</abbr>
+                          <ShortLabel name={party.name} shortName={party.short_name} />
                         </a>
                       </span>
                     ))}

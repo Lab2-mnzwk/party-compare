@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { OrderControls, orderQuery, usePartyOrder } from "@/components/partyOrder";
+import { ShortLabel } from "@/components/ShortLabel";
 import type { Item, Party } from "@/lib/data";
 import { orderParties } from "@/lib/order";
 
@@ -68,7 +69,7 @@ export function HomeEntries({
               {group.items.map((item) => (
                 <li key={item.id}>
                   <Link href={`/items/${item.id}${query}`}>
-                    <abbr title={item.name}>{item.short_name}</abbr>
+                    <ShortLabel name={item.name} shortName={item.short_name} />
                   </Link>
                   {item.id === "D03" ? "（準備中）" : null}
                 </li>
@@ -84,7 +85,7 @@ export function HomeEntries({
         <div className="party-links">
           {sorted.main.map((party) => (
             <Link key={party.id} href={`/parties/${party.id}${query}`}>
-              <abbr title={party.name}>{party.short_name}</abbr>
+              <ShortLabel name={party.name} shortName={party.short_name} />
             </Link>
           ))}
         </div>
@@ -93,7 +94,7 @@ export function HomeEntries({
         <div className="party-links">
           {sorted.reference.map((party) => (
             <Link key={party.id} href={`/parties/${party.id}${query}`}>
-              <abbr title={party.name}>{party.short_name}</abbr>
+              <ShortLabel name={party.name} shortName={party.short_name} />
             </Link>
           ))}
         </div>
@@ -105,11 +106,14 @@ export function HomeEntries({
           {money.map(({ item, href }) => (
             <li key={item.id}>
               <Link href={href}>
-                <abbr title={item.name}>{item.short_name}</abbr>
+                <ShortLabel name={item.name} shortName={item.short_name} />
               </Link>
             </li>
           ))}
         </ul>
+        <h3>
+          <Link href="/compare">比較表をつくる</Link>
+        </h3>
       </section>
     </div>
   );

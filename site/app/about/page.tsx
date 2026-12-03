@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShortLabel } from "@/components/ShortLabel";
 import { loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
 import { orderParties } from "@/lib/order";
@@ -34,7 +35,7 @@ export default function AboutPage() {
         <p>左右などの評価的な軸で政党を位置づけたり、立場を色分けしたりしません。</p>
       </section>
 
-      <section>
+      <section id="coverage">
         <h2>掲載の範囲</h2>
         <p>
           本表には、{formatDate(partiesFile.as_of)}時点で衆参いずれかに議席を持ち、政党要件を満たす政党を掲載します。参考欄には、議席はあるものの政党要件を満たさない団体と、清算手続き中の団体を掲載します。
@@ -79,7 +80,7 @@ export default function AboutPage() {
               {parties.map((party) => (
                 <tr key={party.id}>
                   <td>
-                    <abbr title={party.name}>{party.short_name}</abbr>
+                    <ShortLabel name={party.name} shortName={party.short_name} />
                   </td>
                   <td>{party.name}</td>
                 </tr>
@@ -100,7 +101,7 @@ export default function AboutPage() {
               {items.map((item) => (
                 <tr key={item.id}>
                   <td>
-                    <abbr title={item.name}>{item.short_name}</abbr>
+                    <ShortLabel name={item.name} shortName={item.short_name} />
                   </td>
                   <td>{item.name}</td>
                 </tr>
@@ -127,7 +128,7 @@ export default function AboutPage() {
         <p>
           判断を伴うマス（区分を付け替えたものなど）は作成者が根拠を確かめます。全項目を党ごとに横に並べて、書き方に党による偏りがないかを読みます。
         </p>
-        <h3>確認段階の印</h3>
+        <h3 id="verification">確認段階の印</h3>
         <ul>
           <li>「AIが調査」は、調査の記録があり、別の会社のモデルによる照合がまだない段階です。</li>
           <li>「AIが照合」は、調査とは別の会社のモデルが根拠と照合した段階です。</li>
@@ -154,6 +155,7 @@ export default function AboutPage() {
         <p>
           経済政策と社会保障は現時点では扱いません。各党の主張は、税率、給付額、対象、実施時期といった具体策の組み合わせで示されることが多く、選挙ごとに内容も変わります。区分に分けて並べると、その違いを取りこぼしやすくなります。需要があり必要になれば、同じ調査・検証の手順で加えます。
         </p>
+        <p>区分の並びは整理のための順で、優劣や評価を表すものではありません。</p>
         {formUrl ? <p>追加の提案は報告フォームで受け付けています。</p> : null}
       </section>
 
@@ -170,15 +172,6 @@ export default function AboutPage() {
           <Link href="/#disclosure">トップページの「作成者の立場」</Link>
         </p>
       </section>
-
-      {formUrl ? (
-        <section>
-          <h2>報告フォーム</h2>
-          <p>
-            <a href={formUrl}>誤りの報告・項目の追加の提案</a>
-          </p>
-        </section>
-      ) : null}
 
       <section>
         <h2>更新履歴</h2>

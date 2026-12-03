@@ -43,6 +43,11 @@ export default async function ItemPage({ params }: Props) {
         <h1>{item.name}</h1>
         <p>何を比べるか: {item.description}</p>
         <p className="preparing">準備中</p>
+        {reportFormUrl() ? (
+          <p>
+            <a href={reportFormUrl()}>この項目の誤りを報告</a>
+          </p>
+        ) : null}
       </>
     );
   }
@@ -96,12 +101,9 @@ export default async function ItemPage({ params }: Props) {
       />
 
       {formUrl ? (
-        <>
-          <p>この項目の記述に誤りや根拠の不足があれば、報告フォームからお知らせください。</p>
-          <p>
-            <a href={formUrl}>誤りの報告・項目の追加の提案</a>
-          </p>
-        </>
+        <p>
+          <a href={formUrl}>この項目の誤りを報告</a>
+        </p>
       ) : null}
     </>
   );

@@ -58,8 +58,8 @@ body:has(.compare-page) .wrap {
   display: block;
   width: 100%;
   min-width: 8.5rem;
-  max-width: 14rem;
   text-align: left;
+  white-space: nowrap;
   background: transparent;
   border: 2px solid transparent;
   color: var(--text);

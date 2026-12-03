@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CellDetail } from "@/components/CellDetail";
 import { OpenAll } from "@/components/OpenAll";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
+import { ShortLabel } from "@/components/ShortLabel";
 import {
   groupItems,
   loadCells,
@@ -12,7 +13,7 @@ import {
   reportFormUrl,
   type Cell,
 } from "@/lib/data";
-import { formatDate, missingCellLabel, verificationLabel } from "@/lib/labels";
+import { formatDate, missingCellLabel, missingVerificationLabel, verificationLabel } from "@/lib/labels";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -57,7 +58,13 @@ export default async function PartyPage({ params }: Props) {
   return (
     <>
       <h1>
-        {party.name}（<abbr title={party.name}>{party.short_name}</abbr>）
+        {party.short_name === party.name ? (
+          party.name
+        ) : (
+          <>
+            {party.name}（<ShortLabel name={party.name} shortName={party.short_name} />）
+          </>
+        )}
       </h1>
       {party.category !== MAIN_CATEGORY ? <p>参考欄の団体です。{party.category}。</p> : null}
       <p>
@@ -73,16 +80,17 @@ export default async function PartyPage({ params }: Props) {
           {group.items.map((item) => {
             const cell = cellFor(item.id, party.id);
             const tag = cell?.position_tag ?? missingCellLabel(item.id);
+            const mark = cell ? verificationLabel(cell.status, cell.verifier) : missingVerificationLabel(item.id);
             return (
               <details key={item.id} className="item-row">
                 <summary>
-                  <span className="party-heading">
-                    <abbr title={item.name}>{item.short_name}</abbr>
+                  <span className="item-title">
+                    <ShortLabel name={item.name} shortName={item.short_name} />
                   </span>
-                  <span>
+                  <span className="keep-term">
                     区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
                   </span>
-                  {cell ? <span>確認: {verificationLabel(cell.status, cell.verifier)}</span> : null}
+                  <span className="keep-term">確認: {mark}</span>
                 </summary>
                 <div>
                   <p>
@@ -102,7 +110,7 @@ export default async function PartyPage({ params }: Props) {
 
       {formUrl ? (
         <p>
-          <a href={formUrl}>誤りの報告・項目の追加の提案</a>
+          <a href={formUrl}>この党の記述の誤りを報告</a>
         </p>
       ) : null}
     </>

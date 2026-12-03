@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HomeEntries } from "@/components/HomeEntries";
-import { groupItems, loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
+import { groupItems, loadItemsFile, loadPartiesFile, loadPartyReadings } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
 import "./home.css";
 
@@ -8,7 +8,6 @@ export default function HomePage() {
   const itemsFile = loadItemsFile();
   const partiesFile = loadPartiesFile();
   const groups = groupItems(itemsFile.items);
-  const formUrl = reportFormUrl();
 
   return (
     <>
@@ -22,12 +21,6 @@ export default function HomePage() {
         shugiinAsOf={partiesFile.diet_sources.shugiin.as_of}
         sangiinAsOf={partiesFile.diet_sources.sangiin.as_of}
       />
-
-      <section>
-        <h2>
-          <Link href="/compare">比較表をつくる</Link>
-        </h2>
-      </section>
 
       <section id="disclosure">
         <h2>作成者の立場</h2>
@@ -44,12 +37,6 @@ export default function HomePage() {
           にまとめています。
         </p>
       </section>
-
-      {formUrl ? (
-        <p>
-          <a href={formUrl}>誤りの報告・項目の追加の提案</a>
-        </p>
-      ) : null}
     </>
   );
 }

@@ -10,7 +10,8 @@ import {
   writeCompareSearch,
   type CompareQueryState,
 } from "@/lib/compareQuery";
-import { describeModel, formatDate, missingCellLabel, verificationLabel } from "@/lib/labels";
+import { ShortLabel } from "@/components/ShortLabel";
+import { describeModel, formatDate, missingCellLabel, missingVerificationLabel, verificationLabel } from "@/lib/labels";
 import { orderParties, type OrderMode } from "@/lib/order";
 
 const MAIN_CATEGORY = "国政政党";
@@ -183,7 +184,7 @@ export function CompareView({
                   aria-pressed={query.itemIds.includes(item.id)}
                   onClick={() => toggleItem(item.id)}
                 >
-                  <abbr title={item.name}>{item.short_name}</abbr>
+                  <ShortLabel name={item.name} shortName={item.short_name} />
                 </button>
               ))}
             </div>
@@ -199,7 +200,7 @@ export function CompareView({
                   aria-pressed={!hidden.has(party.id)}
                   onClick={() => toggleParty(party.id)}
                 >
-                  <abbr title={party.name}>{party.short_name}</abbr>
+                  <ShortLabel name={party.name} shortName={party.short_name} />
                 </button>
               ))}
             </div>
@@ -234,7 +235,7 @@ export function CompareView({
                     </th>
                     {shownItems.map((item) => (
                       <th key={item.id} scope="col">
-                        <abbr title={item.name}>{item.short_name}</abbr>
+                        <ShortLabel name={item.name} shortName={item.short_name} />
                       </th>
                     ))}
                   </tr>
@@ -318,7 +319,7 @@ function PartyRow({
   return (
     <tr>
       <th className="party-col" scope="row">
-        <abbr title={party.name}>{party.short_name}</abbr>
+        <ShortLabel name={party.name} shortName={party.short_name} />
       </th>
       {items.map((item) => {
         const cell = cellMap.get(`${party.id}:${item.id}`);
@@ -388,7 +389,7 @@ function DetailBody({
               {sameTagParties.map((entry, index) => (
                 <span key={entry.id}>
                   {index > 0 ? "、" : null}
-                  <abbr title={entry.name}>{entry.short_name}</abbr>
+                  <ShortLabel name={entry.name} shortName={entry.short_name} />
                 </span>
               ))}
             </p>
@@ -404,7 +405,8 @@ function DetailBody({
           </p>
         </>
       ) : (
-        <p>{missingCellLabel(item.id)}</p>
+        <p>区分: {missingCellLabel(item.id)}</p>
+        <p>確認: {missingVerificationLabel(item.id)}</p>
       )}
       <p>
         <Link href={`/items/${item.id}`}>この項目のページ</Link>
@@ -414,7 +416,7 @@ function DetailBody({
       </p>
       {formUrl ? (
         <p>
-          <a href={formUrl}>誤りの報告・項目の追加の提案</a>
+          <a href={formUrl}>この記述の誤りを報告</a>
         </p>
       ) : null}
     </>

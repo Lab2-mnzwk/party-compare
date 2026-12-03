@@ -4,13 +4,23 @@ body:has(.home-entries) .wrap {
 
 .entry-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem;
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+
+.entry-tabs button {
+  flex: 1;
+  border-color: transparent;
+  background: transparent;
 }
 
 .entry-tabs button[aria-selected="true"] {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .entry-panel { display: none; }

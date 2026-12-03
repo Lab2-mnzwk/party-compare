@@ -1,5 +1,6 @@
 import { CellDetail } from "@/components/CellDetail";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
+import { ShortLabel } from "@/components/ShortLabel";
 import type { Cell, Party } from "@/lib/data";
 import { verificationLabel, type ModelLabelRule } from "@/lib/labels";
 
@@ -20,15 +21,16 @@ export function PartyBlock({
     <details id={`party-${party.id}`} className="party party-detail">
       <summary>
         <span className="party-heading">{party.name}</span>
-        <span>
+        <span className="keep-term">
           区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
         </span>
-        <span>確認: {mark}</span>
+        <span className="keep-term">確認: {mark}</span>
       </summary>
       <div>
         <p>
           <OrderAwareLink href={`/parties/${party.id}`}>
-            <abbr title={party.name}>{party.short_name}</abbr>のページ
+            <ShortLabel name={party.name} shortName={party.short_name} />
+            のページ
           </OrderAwareLink>
         </p>
         {party.former_name ? <p>旧称: {party.former_name}</p> : null}

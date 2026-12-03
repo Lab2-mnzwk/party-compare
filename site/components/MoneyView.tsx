@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import { OriginalPageLinks } from "@/components/OriginalPageLinks";
 import { OrderControls, usePartyOrder } from "@/components/partyOrder";
+import { ShortLabel } from "@/components/ShortLabel";
 import type { Party } from "@/lib/data";
 import type { OriginalPage } from "@/lib/figures";
 import {
@@ -81,7 +82,7 @@ export function MoneyView({
           return (
             <div className="money-row" key={party.id}>
               <div>
-                <abbr title={party.name}>{party.short_name}</abbr>
+                <ShortLabel name={party.name} shortName={party.short_name} />
               </div>
               <div className="money-bar" role="img" aria-label={incomeAriaLabel(party.name, party.id, values)}>
                 {INCOME_CATEGORIES.map((category) => {
@@ -110,7 +111,7 @@ export function MoneyView({
             <ul>
               {withoutIncome.map((party) => (
                 <li key={party.id}>
-                  <abbr title={party.name}>{party.short_name}</abbr>：{income[party.id]?.reason || "記録なし"}
+                  <ShortLabel name={party.name} shortName={party.short_name} />：{income[party.id]?.reason || "記録なし"}
                 </li>
               ))}
             </ul>
@@ -162,7 +163,7 @@ export function MoneyView({
                   return (
                     <tr key={party.id}>
                       <th className="party-col" scope="row">
-                        <abbr title={party.name}>{party.short_name}</abbr>
+                        <ShortLabel name={party.name} shortName={party.short_name} />
                       </th>
                       {INCOME_CATEGORIES.map((category) => (
                         <Fragment key={category.key}>
@@ -221,7 +222,7 @@ export function MoneyView({
                 return (
                   <tr key={party.id}>
                     <th className="party-col" scope="row">
-                      <abbr title={party.name}>{party.short_name}</abbr>
+                      <ShortLabel name={party.name} shortName={party.short_name} />
                     </th>
                     <td className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</td>
                     <td className="num">
