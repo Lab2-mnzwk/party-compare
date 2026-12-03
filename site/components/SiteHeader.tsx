@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 
 export function SiteHeader() {
   return (
@@ -9,9 +10,12 @@ export function SiteHeader() {
       <p className="site-name">
         <Link href="/">政党比較</Link>
       </p>
-      <nav aria-label="サイト内">
-        <Link href="/about">このサイトについて</Link>
-      </nav>
+      <div className="header-tools">
+        <nav aria-label="サイト内">
+          <Link href="/about">このサイトについて</Link>
+        </nav>
+        <ThemeSwitch className="theme-switch-header" />
+      </div>
     </header>
   );
 }
