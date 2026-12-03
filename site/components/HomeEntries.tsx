@@ -14,7 +14,11 @@ const ENTRIES = [
 
 type EntryId = (typeof ENTRIES)[number]["id"];
 
-const MONEY_IDS = ["D01", "D02b", "D04"];
+const MONEY_LINKS = [
+  { id: "D01", href: (query: string) => `/money${query}#income` },
+  { id: "D02b", href: (query: string) => `/money${query}#donations` },
+  { id: "D04", href: (query: string) => `/items/D04${query}` },
+];
 
 export function HomeEntries({
   groups,
@@ -33,9 +37,11 @@ export function HomeEntries({
   const { order, seed, choose } = usePartyOrder();
   const query = orderQuery(order, seed);
   const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
-  const money = MONEY_IDS.map((id) => groups.flatMap((group) => group.items).find((item) => item.id === id)).filter(
-    (item): item is Item => item != null,
-  );
+  const items = groups.flatMap((group) => group.items);
+  const money = MONEY_LINKS.flatMap((entry) => {
+    const item = items.find((candidate) => candidate.id === entry.id);
+    return item ? [{ item, href: entry.href(query) }] : [];
+  });
 
   return (
     <div className="home-entries">
@@ -96,15 +102,14 @@ export function HomeEntries({
       <section className={entry === "money" ? "entry-panel is-selected" : "entry-panel"} aria-label="お金">
         <h2>お金</h2>
         <ul>
-          {money.map((item) => (
+          {money.map(({ item, href }) => (
             <li key={item.id}>
-              <Link href={`/items/${item.id}${query}`}>
+              <Link href={href}>
                 <abbr title={item.name}>{item.short_name}</abbr>
               </Link>
             </li>
           ))}
         </ul>
-        <p>グラフのページは準備中。</p>
       </section>
     </div>
   );

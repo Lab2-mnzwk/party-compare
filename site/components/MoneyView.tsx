@@ -1,0 +1,261 @@
+"use client";
+
+import { Fragment, useState } from "react";
+import { OrderControls, usePartyOrder } from "@/components/partyOrder";
+import type { Party } from "@/lib/data";
+import {
+  INCOME_CATEGORIES,
+  categoryShareText,
+  grantAside,
+  incomeAriaLabel,
+  incomeTotal,
+  okuText,
+  yenText,
+  type IncomeValues,
+} from "@/lib/money";
+import { orderParties } from "@/lib/order";
+
+export type IncomeRecord = {
+  values: IncomeValues | null;
+  reason: string;
+};
+
+export type DonationRecord = {
+  positionTag: string;
+  hqAmount: number | null;
+  hqInKind: boolean;
+  orgName: string | null;
+  orgAmount: number | null;
+  missing: boolean;
+};
+
+export function MoneyView({
+  parties,
+  readings,
+  income,
+  donations,
+  shugiinAsOf,
+  sangiinAsOf,
+}: {
+  parties: Party[];
+  readings: Record<string, string>;
+  income: Record<string, IncomeRecord>;
+  donations: Record<string, DonationRecord>;
+  shugiinAsOf: string;
+  sangiinAsOf: string;
+}) {
+  const { order, seed, choose } = usePartyOrder();
+  const [tableOpen, setTableOpen] = useState(false);
+  const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
+  const ordered = [...sorted.main, ...sorted.reference];
+  const withIncome = ordered.filter((party) => income[party.id]?.values);
+  const withoutIncome = ordered.filter((party) => !income[party.id]?.values);
+
+  return (
+    <div className="money-page">
+      <h1>お金の流れ</h1>
+      <p>
+        令和7年分の政治資金収支報告書（総務大臣届出分）の数字です。対象は党本部と、党の政治資金団体です。都道府県の選挙管理委員会に届け出る政党支部の分は含みません。
+      </p>
+      <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+
+      <section id="income">
+        <h2>1. 本部の収入の内訳</h2>
+        <ul className="money-legend">
+          {INCOME_CATEGORIES.map((category) => (
+            <li key={category.key}>
+              <span className="money-swatch" style={{ background: category.color }} aria-hidden="true" />
+              {category.key}
+            </li>
+          ))}
+        </ul>
+        {withIncome.map((party) => {
+          const values = income[party.id].values;
+          if (!values) return null;
+          const total = incomeTotal(values);
+          return (
+            <div className="money-row" key={party.id}>
+              <div>
+                <abbr title={party.name}>{party.short_name}</abbr>
+              </div>
+              <div className="money-bar" role="img" aria-label={incomeAriaLabel(party.name, party.id, values)}>
+                {INCOME_CATEGORIES.map((category) => {
+                  const amount = values[category.key];
+                  if (amount <= 0) return null;
+                  return (
+                    <span
+                      key={category.key}
+                      style={{ width: `${(amount / total) * 100}%`, background: category.color }}
+                      title={`${category.key} ${categoryShareText(party.id, category.key, values)}`}
+                    />
+                  );
+                })}
+              </div>
+              <div className="money-aside">
+                <span>{grantAside(party.id, values)}</span>
+                <span>{okuText(total)}</span>
+              </div>
+            </div>
+          );
+        })}
+
+        {withoutIncome.length > 0 ? (
+          <>
+            <h3>記録なし</h3>
+            <ul>
+              {withoutIncome.map((party) => (
+                <li key={party.id}>
+                  <abbr title={party.name}>{party.short_name}</abbr>：{income[party.id]?.reason || "この項目の記録がありません。"}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        <p>
+          「その他」は、本年の収入額から政党交付金、企業団体献金、党費、機関紙等事業収入、個人寄付を差し引いた額です。政治団体からの寄附（自由民主党では、党の政治資金団体からの寄附）などを含みます。
+        </p>
+        <p>割合は、6区分の合計を100％として、小数点以下1桁に四捨五入しています。</p>
+
+        <p>
+          <button type="button" aria-expanded={tableOpen} onClick={() => setTableOpen((open) => !open)}>
+            数値を表で見る
+          </button>
+        </p>
+        {tableOpen ? (
+          <div className="money-scroll">
+            <table className="money-table">
+              <caption>本部の収入の内訳。金額の単位は円。</caption>
+              <thead>
+                <tr>
+                  <th className="party-col" scope="col" rowSpan={2}>
+                    党
+                  </th>
+                  {INCOME_CATEGORIES.map((category) => (
+                    <th key={category.key} scope="col" colSpan={2}>
+                      {category.key}
+                    </th>
+                  ))}
+                  <th scope="col" rowSpan={2}>
+                    合計
+                  </th>
+                </tr>
+                <tr>
+                  {INCOME_CATEGORIES.map((category) => (
+                    <Fragment key={category.key}>
+                      <th scope="col">金額</th>
+                      <th scope="col">割合</th>
+                    </Fragment>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {withIncome.map((party) => {
+                  const values = income[party.id].values;
+                  if (!values) return null;
+                  const total = incomeTotal(values);
+                  return (
+                    <tr key={party.id}>
+                      <th className="party-col" scope="row">
+                        <abbr title={party.name}>{party.short_name}</abbr>
+                      </th>
+                      {INCOME_CATEGORIES.map((category) => (
+                        <Fragment key={category.key}>
+                          <td className="num">{yenText(values[category.key])}</td>
+                          <td className="num">{categoryShareText(party.id, category.key, values)}</td>
+                        </Fragment>
+                      ))}
+                      <td className="num">{yenText(total)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </section>
+
+      <section id="donations">
+        <h2>2. 企業・団体献金：主張と実態</h2>
+        <div className="money-scroll">
+          <table className="money-table">
+            <caption>企業・団体献金の主張と、本部および党の政治資金団体が受けた額。</caption>
+            <thead>
+              <tr>
+                <th className="party-col" scope="col">
+                  党
+                </th>
+                <th scope="col">
+                  主張
+                  <a className="note-mark" href="#money-note-1">
+                    注1
+                  </a>
+                </th>
+                <th scope="col">
+                  本部が直接受けた額
+                  <a className="note-mark" href="#money-note-2">
+                    注2
+                  </a>
+                </th>
+                <th scope="col">
+                  党の政治資金団体が受けた額
+                  <a className="note-mark" href="#money-note-2">
+                    注2
+                  </a>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {ordered.map((party) => {
+                const row = donations[party.id];
+                const tag = row?.positionTag || "記録がない";
+                return (
+                  <tr key={party.id}>
+                    <th className="party-col" scope="row">
+                      <abbr title={party.name}>{party.short_name}</abbr>
+                    </th>
+                    <td className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</td>
+                    <td className="num">
+                      {row && row.hqAmount != null ? (
+                        <>
+                          {yenText(row.hqAmount)}
+                          {row.hqInKind ? (
+                            <a className="note-mark" href="#money-note-3">
+                              注3
+                            </a>
+                          ) : null}
+                        </>
+                      ) : (
+                        "記録なし"
+                      )}
+                    </td>
+                    <td>
+                      {row?.missing ? (
+                        "記録なし"
+                      ) : row?.orgName ? (
+                        <>
+                          <span className="num">{row.orgAmount != null ? yenText(row.orgAmount) : "記録なし"}</span>
+                          <br />
+                          {row.orgName}
+                        </>
+                      ) : (
+                        "団体なし"
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p id="money-note-1">
+          注1　「禁止」は、法律で企業・団体献金を禁じることへの立場です。今の法律のもとで寄附を受けることは、違法ではありません。
+        </p>
+        <p id="money-note-2">
+          注2　政党支部が受けた寄附は含みません。企業・団体献金の多くは政党支部が受けているため、0円は、企業・団体献金がないという意味ではありません。
+        </p>
+        <p id="money-note-3">注3　お金以外の提供の評価額を含みます。</p>
+      </section>
+    </div>
+  );
+}

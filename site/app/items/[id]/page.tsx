@@ -60,6 +60,11 @@ export default async function ItemPage({ params }: Props) {
       <p>
         <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
       </p>
+      {item.id === "D01" || item.id === "D02b" ? (
+        <p>
+          <Link href={item.id === "D01" ? "/money#income" : "/money#donations"}>この項目をお金のページで見る</Link>
+        </p>
+      ) : null}
       <h1>{item.name}</h1>
       <p>何を比べるか: {item.description}</p>
       <p>根拠の種類: {item.source_type}</p>
