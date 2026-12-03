@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { SummarySheet, type SummaryRow } from "@/components/SummarySheet";
-import type { ModelLabelRule } from "@/lib/labels";
+import type { ModelLabelMap } from "@/lib/labels";
 
 type Group = {
   category: string;
   rows: SummaryRow[];
 };
 
-export function PartyItems({ groups, modelLabels }: { groups: Group[]; modelLabels: ModelLabelRule[] }) {
+export function PartyItems({ groups, modelLabels }: { groups: Group[]; modelLabels: ModelLabelMap }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const ids = groups.flatMap((group) => group.rows.map((row) => row.id));
 

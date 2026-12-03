@@ -3,7 +3,7 @@ import { LinkedText } from "@/components/LinkedText";
 import type { Cell, Source } from "@/lib/data";
 import { hasDisplayableFigures } from "@/lib/figures";
 import { VerificationLine } from "@/components/VerificationLine";
-import { formatDate, type ModelLabelRule } from "@/lib/labels";
+import { formatDate, type ModelLabelMap } from "@/lib/labels";
 
 function repeatedUrls(sources: Source[]): Set<string> {
   const counts = new Map<string, number>();
@@ -21,7 +21,7 @@ export function CellDetail({
   omitSummary = false,
 }: {
   cell: Cell;
-  modelLabels: ModelLabelRule[];
+  modelLabels: ModelLabelMap;
   omitSummary?: boolean;
 }) {
   const sources = cell.sources ?? [];

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { describeModel, formatDate, verificationLabel, type ModelLabelRule } from "@/lib/labels";
+import { describeModel, formatDate, verificationLabel, type ModelLabelMap } from "@/lib/labels";
 
 type Props = {
   status: string;
   verifier: string | null;
   researcher: string | null;
   checkedAt: string | null;
-  modelLabels: ModelLabelRule[];
+  modelLabels: ModelLabelMap;
 };
 
 export function VerificationLine({ status, verifier, researcher, checkedAt, modelLabels }: Props) {

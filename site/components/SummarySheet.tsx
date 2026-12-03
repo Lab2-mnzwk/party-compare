@@ -5,7 +5,7 @@ import { CellDetail } from "@/components/CellDetail";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { ShortLabel } from "@/components/ShortLabel";
 import type { Cell } from "@/lib/data";
-import type { ModelLabelRule } from "@/lib/labels";
+import type { ModelLabelMap } from "@/lib/labels";
 
 export type SummaryRow = {
   id: string;
@@ -28,7 +28,7 @@ type Props = {
   rows: SummaryRow[];
   open: Record<string, boolean>;
   onToggle: (id: string) => void;
-  modelLabels: ModelLabelRule[];
+  modelLabels: ModelLabelMap;
   desktopLabel?: string;
   phoneLabel?: string;
 };

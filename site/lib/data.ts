@@ -105,15 +105,12 @@ export type Cell = {
   notes?: string;
 };
 
-export type ModelLabelRule = {
-  match: string[];
-  label: string;
-};
+export type ModelLabelMap = Record<string, string>;
 
 export type SiteConfig = {
   reportFormUrl?: string;
   partyReadings?: Record<string, string>;
-  modelLabels?: ModelLabelRule[];
+  modelLabels?: ModelLabelMap;
 };
 
 function readJson<T>(file: string): T {
@@ -144,15 +141,33 @@ export function loadPartyReadings(): Record<string, string> {
   return loadConfig().partyReadings ?? {};
 }
 
-export function loadModelLabels(): ModelLabelRule[] {
-  return loadConfig().modelLabels ?? [];
+export function loadModelLabels(): ModelLabelMap {
+  return loadConfig().modelLabels ?? {};
+}
+
+const warnedModels = new Set<string>();
+
+function warnUnmappedModels(cells: Cell[], itemId: string) {
+  const labels = loadModelLabels();
+  for (const cell of cells) {
+    for (const raw of [cell.researcher, cell.verifier]) {
+      const value = typeof raw === "string" ? raw.trim() : "";
+      if (!value) continue;
+      if (!Object.prototype.hasOwnProperty.call(labels, value) && !warnedModels.has(value)) {
+        warnedModels.add(value);
+        console.warn(`[modelLabels] 対応表にないモデル名: "${value}" (${itemId}/${cell.party})`);
+      }
+    }
+  }
 }
 
 export function loadCells(itemId: string): Cell[] | null {
   if (!/^[A-Za-z0-9]+$/.test(itemId)) return null;
   const file = path.join(dataDir, "cells", `${itemId}.json`);
   if (!fs.existsSync(file)) return null;
-  return readJson<Cell[]>(file);
+  const cells = readJson<Cell[]>(file);
+  warnUnmappedModels(cells, itemId);
+  return cells;
 }
 
 export function groupItems(items: Item[]): { category: string; items: Item[] }[] {

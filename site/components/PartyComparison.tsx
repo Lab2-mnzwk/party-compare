@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { OrderControls, usePartyOrder } from "@/components/partyOrder";
 import { ShortLabel } from "@/components/ShortLabel";
 import { SummarySheet, type SummaryRow } from "@/components/SummarySheet";
-import type { Cell, ModelLabelRule, Party } from "@/lib/data";
+import type { Cell, ModelLabelMap, Party } from "@/lib/data";
 import { orderParties } from "@/lib/order";
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
   readings: Record<string, string>;
   cells: Cell[];
   positionTags: string[];
-  modelLabels: ModelLabelRule[];
+  modelLabels: ModelLabelMap;
   shugiinAsOf: string;
   sangiinAsOf: string;
 };

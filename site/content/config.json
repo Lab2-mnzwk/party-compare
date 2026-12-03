@@ -16,10 +16,10 @@
     "chudo": "ちゅうどう",
     "genzei": "げんぜいゆうこく"
   },
-  "modelLabels": [
-    { "match": ["grok"], "label": "Grok（xAI）" },
-    { "match": ["gpt", "codex"], "label": "GPT（OpenAI）" },
-    { "match": ["gemini"], "label": "Gemini（Google）" },
-    { "match": ["claude", "sonnet"], "label": "Claude（Anthropic）" }
-  ]
+  "modelLabels": {
+    "cursor:grok-4.7-high-fast": "Grok 4.7（xAI）",
+    "codex:gpt-6": "GPT-6 Sol（OpenAI）",
+    "antigravity:gemini": "Gemini Neon（Google）",
+    "claude-sonnet": "Claude Sonnet 5.5（Anthropic）"
+  }
 }

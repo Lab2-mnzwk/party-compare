@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ORDER_OPTIONS, OrderControls } from "@/components/partyOrder";
 import { ShortLabel } from "@/components/ShortLabel";
 import { VerificationLine } from "@/components/VerificationLine";
-import type { ModelLabelRule, Party } from "@/lib/data";
+import type { ModelLabelMap, Party } from "@/lib/data";
 import {
   defaultCompareQuery,
   isCompareFiltered,
@@ -83,7 +83,7 @@ export function CompareView({
   parties: Party[];
   readings: Record<string, string>;
   cells: CompareCell[];
-  modelLabels: ModelLabelRule[];
+  modelLabels: ModelLabelMap;
   formUrl: string;
   shugiinAsOf: string;
   sangiinAsOf: string;
@@ -603,7 +603,7 @@ function DetailBody({
   item: CompareItem;
   cell: CompareCell | undefined;
   sameTagParties: Party[];
-  modelLabels: ModelLabelRule[];
+  modelLabels: ModelLabelMap;
   formUrl: string;
   headingRef: React.RefObject<HTMLDivElement | null>;
 }) {

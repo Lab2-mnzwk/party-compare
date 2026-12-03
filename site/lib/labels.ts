@@ -34,19 +34,13 @@ export function verificationLabel(status: string, verifier: string | null | unde
   return status;
 }
 
-export type ModelLabelRule = {
-  match: string[];
-  label: string;
-};
+export type ModelLabelMap = Record<string, string>;
 
-export function describeModel(value: string | null | undefined, rules: ModelLabelRule[]): string {
+export function describeModel(value: string | null | undefined, labels: ModelLabelMap): string {
   const raw = typeof value === "string" ? value.trim() : "";
   if (!raw) return "なし";
-  const lower = raw.toLowerCase();
-  for (const rule of rules) {
-    if (rule.match.some((word) => lower.includes(word.toLowerCase()))) {
-      return rule.label;
-    }
+  if (Object.prototype.hasOwnProperty.call(labels, raw)) {
+    return labels[raw];
   }
   return raw;
 }
