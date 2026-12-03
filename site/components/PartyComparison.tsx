@@ -55,7 +55,7 @@ function criterion(order: OrderMode, shugiinAsOf: string, sangiinAsOf: string): 
   if (order === "random") {
     return "ランダム：選んだときに決めた順。同じリンクでは同じ順になる。";
   }
-  return "五十音順：党名の読みの五十音順。";
+  return "五十音順：略称の読みの五十音順。";
 }
 
 function openParty(id: string) {

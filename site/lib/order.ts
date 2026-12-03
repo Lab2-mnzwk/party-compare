@@ -3,13 +3,14 @@ import type { Party } from "@/lib/data";
 export type OrderMode = "yomi" | "seats" | "random";
 
 const MAIN_CATEGORY = "国政政党";
+const yomiCollator = new Intl.Collator("ja");
 
 export function readingOf(party: Party, readings: Record<string, string>): string {
-  return readings[party.id] ?? party.name;
+  return readings[party.id] ?? party.short_name;
 }
 
 export function compareYomi(a: Party, b: Party, readings: Record<string, string>): number {
-  return readingOf(a, readings).localeCompare(readingOf(b, readings), "ja");
+  return yomiCollator.compare(readingOf(a, readings), readingOf(b, readings));
 }
 
 export function compareSeats(a: Party, b: Party, readings: Record<string, string>): number {
