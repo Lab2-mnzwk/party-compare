@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LinkedText } from "@/components/LinkedText";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { PartyComparison } from "@/components/PartyComparison";
-import { loadCells, loadItemNotes, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
+import { ShortLabel } from "@/components/ShortLabel";
+import { loadCells, loadItemNotes, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl, type Item } from "@/lib/data";
+import { formatDate } from "@/lib/labels";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -26,10 +29,52 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function SiteNotice({ asOf }: { asOf: string }) {
+  return (
+    <p>
+      個人が運営し、政党の公式資料や公的データにもとづいて作成しています。データは{formatDate(asOf)}時点です。
+      <Link href="/about">このサイトについて</Link>
+    </p>
+  );
+}
+
+function ItemPager({ item }: { item: Item }) {
+  const same = loadItemsFile().items.filter((entry) => entry.category === item.category);
+  const index = same.findIndex((entry) => entry.id === item.id);
+  const prev = index > 0 ? same[index - 1] : null;
+  const next = index >= 0 && index < same.length - 1 ? same[index + 1] : null;
+  if (!prev && !next) return null;
+  return (
+    <nav className="item-pager" aria-label="同じ分野の項目">
+      {prev ? (
+        <p>
+          <OrderAwareLink href={`/items/${prev.id}`}>
+            前の項目: <ShortLabel name={prev.name} shortName={prev.short_name} />
+          </OrderAwareLink>
+        </p>
+      ) : null}
+      {next ? (
+        <p>
+          <OrderAwareLink href={`/items/${next.id}`}>
+            次の項目: <ShortLabel name={next.name} shortName={next.short_name} />
+          </OrderAwareLink>
+        </p>
+      ) : null}
+    </nav>
+  );
+}
+
 export default async function ItemPage({ params }: Props) {
   const { id } = await params;
-  const item = loadItemsFile().items.find((entry) => entry.id === id);
+  const itemsFile = loadItemsFile();
+  const item = itemsFile.items.find((entry) => entry.id === id);
   if (!item) notFound();
+  const formUrl = reportFormUrl();
+  const report = formUrl ? (
+    <p>
+      <a href={formUrl}>この項目の誤りを報告</a>
+    </p>
+  ) : null;
 
   if (item.id === "D03") {
     return (
@@ -41,13 +86,11 @@ export default async function ItemPage({ params }: Props) {
           <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
         </p>
         <h1>{item.name}</h1>
+        <SiteNotice asOf={itemsFile.as_of} />
         <p>何を比べるか: {item.description}</p>
         <p className="preparing">準備中</p>
-        {reportFormUrl() ? (
-          <p>
-            <a href={reportFormUrl()}>この項目の誤りを報告</a>
-          </p>
-        ) : null}
+        <ItemPager item={item} />
+        {report}
       </>
     );
   }
@@ -55,7 +98,6 @@ export default async function ItemPage({ params }: Props) {
   const partiesFile = loadPartiesFile();
   const cells = loadCells(item.id) ?? [];
   const note = (loadItemNotes()[item.id] ?? "").trim();
-  const formUrl = reportFormUrl();
 
   return (
     <>
@@ -71,22 +113,16 @@ export default async function ItemPage({ params }: Props) {
         </p>
       ) : null}
       <h1>{item.name}</h1>
+      <SiteNotice asOf={itemsFile.as_of} />
       <p>何を比べるか: {item.description}</p>
       <p>根拠の種類: {item.source_type}</p>
-
-      <section>
-        <h2>区分の選択肢</h2>
-        <ul>
-          {item.position_tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-      </section>
 
       {note ? (
         <aside>
           <h2>この項目の注記</h2>
-          <p>{note}</p>
+          <p className="notes">
+            <LinkedText text={note} />
+          </p>
         </aside>
       ) : null}
 
@@ -100,11 +136,8 @@ export default async function ItemPage({ params }: Props) {
         sangiinAsOf={partiesFile.diet_sources.sangiin.as_of}
       />
 
-      {formUrl ? (
-        <p>
-          <a href={formUrl}>この項目の誤りを報告</a>
-        </p>
-      ) : null}
+      <ItemPager item={item} />
+      {report}
     </>
   );
 }

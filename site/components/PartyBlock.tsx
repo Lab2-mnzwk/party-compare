@@ -1,6 +1,7 @@
 import { CellDetail } from "@/components/CellDetail";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { ShortLabel } from "@/components/ShortLabel";
+import { VerificationMark } from "@/components/VerificationMark";
 import type { Cell, Party } from "@/lib/data";
 import { verificationLabel, type ModelLabelRule } from "@/lib/labels";
 
@@ -24,7 +25,9 @@ export function PartyBlock({
         <span className="keep-term">
           区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
         </span>
-        <span className="keep-term">確認: {mark}</span>
+        <span className="keep-term">
+          確認: <VerificationMark label={mark} />
+        </span>
       </summary>
       <div>
         <p>

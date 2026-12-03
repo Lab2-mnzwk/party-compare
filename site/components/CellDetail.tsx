@@ -1,12 +1,24 @@
 import { FiguresView } from "@/components/FiguresView";
-import type { Cell } from "@/lib/data";
+import { LinkedText } from "@/components/LinkedText";
+import type { Cell, Source } from "@/lib/data";
 import { hasDisplayableFigures } from "@/lib/figures";
 import { describeModel, formatDate, type ModelLabelRule } from "@/lib/labels";
+
+function repeatedUrls(sources: Source[]): Set<string> {
+  const counts = new Map<string, number>();
+  for (const source of sources) counts.set(source.url, (counts.get(source.url) ?? 0) + 1);
+  const repeated = new Set<string>();
+  for (const [url, count] of counts) {
+    if (count > 1) repeated.add(url);
+  }
+  return repeated;
+}
 
 export function CellDetail({ cell, modelLabels }: { cell: Cell; modelLabels: ModelLabelRule[] }) {
   const sources = cell.sources ?? [];
   const notes = (cell.notes ?? "").trim();
   const showFigures = hasDisplayableFigures(cell.figures);
+  const repeated = repeatedUrls(sources);
   return (
     <>
       <p>{cell.summary}</p>
@@ -24,6 +36,9 @@ export function CellDetail({ cell, modelLabels }: { cell: Cell; modelLabels: Mod
               <p className="source-meta">
                 {source.source_type}　発行者: {source.publisher}　日付: {formatDate(source.published_at)}
               </p>
+              {repeated.has(source.url) ? (
+                <p className="source-excerpt">抜粋: {source.excerpt?.trim() ? source.excerpt : "抜粋の記載なし"}</p>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -31,7 +46,9 @@ export function CellDetail({ cell, modelLabels }: { cell: Cell; modelLabels: Mod
       {notes ? (
         <>
           <h4>注記</h4>
-          <p className="notes">{notes}</p>
+          <p className="notes">
+            <LinkedText text={notes} />
+          </p>
         </>
       ) : null}
       <p className="models">
