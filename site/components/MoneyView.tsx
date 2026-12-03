@@ -124,7 +124,7 @@ export function MoneyView({
           </>
         ) : (
           <>
-            <p className="money-caption">本部の収入の内訳。金額の単位は円。</p>
+            <p className="money-caption">本部の収入の内訳です（金額の単位は円）。</p>
             <div className="money-scroll">
               <table className="money-table">
                 <thead>
@@ -191,7 +191,7 @@ export function MoneyView({
 
       <section id="donations">
         <h2>2. 企業・団体献金：主張と実態</h2>
-        <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額（政党支部が受けた分は除く）。</p>
+        <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額です（政党支部が受けた分は除きます）。</p>
         <div className="money-scroll">
           <table className="money-table">
             <thead>

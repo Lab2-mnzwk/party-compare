@@ -207,6 +207,8 @@ body:has(.compare-page) .wrap {
 
 .compare-detail-head h2 {
   margin: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .compare-detail-target:focus {

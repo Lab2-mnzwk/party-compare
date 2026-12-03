@@ -97,7 +97,7 @@ export default async function PartyPage({ params }: Props) {
       ) : null}
       <p>
         衆院 {party.seats.shugiin} 議席（{formatDate(shugiin.as_of)}の公表資料）、参院 {party.seats.sangiin} 議席（
-        {formatDate(sangiin.as_of)}の公表資料）。
+        {formatDate(sangiin.as_of)}の公表資料）です。
       </p>
 
       <nav className="party-toc" aria-label="分野への目次">

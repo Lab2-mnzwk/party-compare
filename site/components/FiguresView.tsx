@@ -61,7 +61,7 @@ function MoneyTable({
           ))}
         </tbody>
       </table>
-      {showShare ? <p>割合は、上の区分の合計を100％として計算。</p> : null}
+      {showShare ? <p className="figures-meta">割合は、上の区分の合計を100％として計算しています。</p> : null}
     </div>
   );
 }
@@ -104,12 +104,15 @@ export function FiguresView({
   const shareTotal =
     itemId === "D01" ? valueEntries.reduce((sum, [, amount]) => sum + amount, 0) : undefined;
 
+  const metaParts: string[] = [];
+  if (typeof figures.year === "number") metaParts.push(`年次: ${figures.year}年`);
+  if (figures.basis) metaParts.push(`集計の基準: ${figures.basis}`);
+  if (unit) metaParts.push(`単位: ${unit}`);
+
   return (
     <div className="figures">
       <h4>数値</h4>
-      {typeof figures.year === "number" ? <p>年次: {figures.year}年</p> : null}
-      {figures.basis ? <p>集計の基準: {figures.basis}</p> : null}
-      {unit ? <p>単位: {unit}</p> : null}
+      {metaParts.length > 0 ? <p className="figures-meta">{metaParts.join(" ／ ")}</p> : null}
 
       {showAsNotReceived ? (
         <>

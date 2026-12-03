@@ -125,7 +125,7 @@ export function PartyComparison({
 
       <section>
         <h2>参考欄</h2>
-        <p>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</p>
+        <p>議席はあるものの政党要件を満たさない団体と、清算手続き中の団体を載せています。</p>
         <SummarySheet
           column="党"
           rows={sorted.reference.map((party) => partyRow(party, byParty.get(party.id), true))}

@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <h1>政党比較</h1>
-      <p className="lead">政治とお金の流れ、安全保障・原発・憲法などへの立場を、根拠つきで並べる。</p>
+      <p className="lead">政治とお金の流れ、安全保障・原発・憲法などへの立場を、根拠つきで並べています。</p>
 
       <HomeEntries
         groups={groups}
@@ -32,7 +32,7 @@ export default function HomePage() {
       <section id="as-of">
         <h2>データの時点</h2>
         <p>
-          比較項目の時点は{formatDate(itemsFile.as_of)}、政党一覧の時点は{formatDate(partiesFile.as_of)}。出典と確かめ方は
+          比較項目の時点は{formatDate(itemsFile.as_of)}、政党一覧の時点は{formatDate(partiesFile.as_of)}です。出典と確かめ方は
           <Link href="/about">このサイトについて</Link>
           にまとめています。
         </p>

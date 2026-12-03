@@ -154,7 +154,7 @@ export function HomeEntries({
           ))}
         </div>
         <h3>参考欄</h3>
-        <p>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</p>
+        <p>議席はあるものの政党要件を満たさない団体と、清算手続き中の団体を載せています。</p>
         <div className="party-links">
           {sorted.reference.map((party) => (
             <Link key={party.id} href={`/parties/${party.id}${query}`}>

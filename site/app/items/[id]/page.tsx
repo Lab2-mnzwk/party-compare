@@ -132,12 +132,12 @@ export default async function ItemPage({ params }: Props) {
       </p>
 
       {note ? (
-        <aside>
-          <h2>この項目の注記</h2>
+        <details className="item-note-box">
+          <summary>この項目の注記（集計の範囲・見方）</summary>
           <p className="notes">
             <LinkedText text={note} />
           </p>
-        </aside>
+        </details>
       ) : null}
 
       <PartyComparison

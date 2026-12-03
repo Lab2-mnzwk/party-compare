@@ -46,12 +46,12 @@ export function orderQuery(order: OrderMode, seed: number | null): string {
 
 export function criterion(order: OrderMode, shugiinAsOf: string, sangiinAsOf: string): string {
   if (order === "seats") {
-    return `議席数順：衆参の議席数の合計の多い順。衆院は${formatDate(shugiinAsOf)}、参院は${formatDate(sangiinAsOf)}の公表資料による。`;
+    return `議席数順：衆参の議席数の合計が多い順に並べます。衆院は${formatDate(shugiinAsOf)}、参院は${formatDate(sangiinAsOf)}の公表資料に基づきます。`;
   }
   if (order === "random") {
-    return "ランダム：選んだときに決めた順。同じリンクでは同じ順になる。";
+    return "ランダム：選んだときに決めた順に並べます。同じリンクを開けば同じ順に並びます。";
   }
-  return "五十音順：略称の読みの五十音順。";
+  return "五十音順：略称の読みの五十音順に並べます。";
 }
 
 export function usePartyOrder() {

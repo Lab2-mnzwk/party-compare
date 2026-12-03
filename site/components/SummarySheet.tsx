@@ -61,7 +61,7 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Prop
         const glyph = isOpen ? "▾" : "▸";
         const detailId = `${row.anchor}-detail`;
         return (
-          <div key={row.id} id={row.anchor} className="sheet-entry">
+          <div key={row.id} id={row.anchor} className={isOpen ? "sheet-entry is-open" : "sheet-entry"}>
             <div
               className="sheet-row"
               role="row"
@@ -71,7 +71,9 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Prop
                 <RowTitle row={row} />
               </span>
               <span className="sheet-tag" role="cell">
-                <span className={row.tag === "明記なし" ? "tag-unstated" : undefined}>{row.tag}</span>
+                <span className={row.tag === "明記なし" ? "sheet-tag-badge tag-unstated" : "sheet-tag-badge"}>
+                  {row.tag}
+                </span>
               </span>
               <span className="sheet-summary" role="cell">
                 {row.summary}

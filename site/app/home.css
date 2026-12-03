@@ -67,7 +67,10 @@ body:has(.home-entries) .wrap {
     padding: 0.25rem 0.9rem 1rem;
   }
 
-  .entry-panel h2 { margin-top: 0.8rem; }
+  .entry-panel h2 {
+    margin-top: 0.8rem;
+    border-bottom-width: 1px;
+  }
 
   .home-compare-link {
     grid-column: 1 / -1;
