@@ -17,7 +17,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2023年の成立時の党の説明。国民民主党・公明党との共同提出。資料は2年以上前。"
   },
   {
@@ -38,7 +38,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2023年10月に財産保全の立法方針を表明。11月21日の共同提出は参議院事務局の資料（https://www.sangiin.go.jp/japanese/annai/chousa/rippou_chousa/backnumber/2024pdf/20240412151.pdf）で確認。資料は2年以上前。"
   },
   {
@@ -50,7 +50,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d、綱領は2026年9月17日）と2026年11月の会見に、旧統一教会や他の宗教団体との調査、関係断絶、被害救済はなかった。結党前に所属した立憲民主党の政策は、民主改革の会の資料ではないので使わない。"
   },
   {
@@ -79,7 +79,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2025年の政策集に加え、裁判所による財産保全を可能にする2023年の共同提出法案を確認した。"
   },
   {
@@ -100,7 +100,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2023年の機関紙の党の主張。2022年の幹事長見解にある団体との関わりへの慎重姿勢とは、救済立法への賛否を分けた。資料は2年以上前。"
   },
   {
@@ -121,7 +121,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2023年11月の共同提出時の党の説明。公表から2年以上たつ。"
   },
   {
@@ -158,7 +158,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年版政策カタログと関連の国会資料を確認した。外国人政策提言の宗教法人一般の監査と、街頭活動中の宗教勧誘への党内対応は、この項目の判定から除いた。神谷宗幣議員の2022年12月の質問主意書（2年以上前）は救済の必要性と広範な寄附規制への懸念を述べるが、党名義の方針は確認できなかった。2022年・2023年の該当法案の参議院本会議は起立採決で個別の賛否は確認できない。"
   },
   {
@@ -187,7 +187,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年総選挙政策は関係解明、2025年6月政策は救済・財産保全の具体策を記載。党資料の表記は「統一協会」。"
   },
   {
@@ -208,7 +208,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2023年の前身の党声明は与党案に反対した理由を財産保全の不足と説明し、国会の特別委員会で政府・与党との関係を調べるよう求めた。元のURLは証明書の有効期間エラーのため、同じ党公式声明の保存版を採用。現行基本政策では更新を確認できなかった。"
   },
   {
@@ -237,7 +237,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2023年の参院委員会で党首が立憲民主・社民会派を代表し賛成討論した。2025年の党幹事長談話は解散命令を歓迎し、救済と自民党との関係解明を続けるとした。清算人の権限強化は談話が紹介する日弁連の提案。"
   },
   {
@@ -249,7 +249,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "声が届くマニフェスト（https://policy.team-mir.ai/）と党サイトの確認範囲に、旧統一教会との調査・断絶・被害救済はなかった。政治資金の見える化は、宗教団体との関係とは別の項目である。"
   },
   {
@@ -270,7 +270,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "買収に関する規制の方向性を収録した。旧統一教会問題に特化した提案は確認できなかった。"
   },
   {
@@ -282,7 +282,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "基本政策（https://craj.jp/party/policies/）と衆院選2026の第5の柱（https://craj.jp/election2026/policies/reform/）、2026年主要政策パンフレットに、旧統一教会との調査、関係断絶、被害救済はなかった。清算手続き中で、分裂後にこの項目を追加したページも確認できなかった。"
   },
   {
@@ -294,7 +294,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式サイト（http://genzeiyukoku.jp/）は理念、結党の挨拶、候補者名簿が中心で、旧統一教会や宗教団体との関係、被害救済はない。別ページは確認できず、掲載の最新予定は2026年1月末から2月1日のテレビ出演である。"
   }
 ]

@@ -190,7 +190,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "221-衆-14は会社・労働組合などによる対価の支払を禁じる案。公開基準の引き下げを定めた法案ではない。2024年の会見は2年以上前で、2025年の開催告知とともに自党の実践を示す。"
   },
   {
@@ -281,7 +281,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年6月12日提出の第221回国会衆法第14号は、会社や労働組合などによる対価の支払いを禁止する。開催全般の禁止や購入者の公開基準の引下げは盛り込んでいない。自党の開催実績は2026年衆院選の選挙公報で確認した。"
   },
   {

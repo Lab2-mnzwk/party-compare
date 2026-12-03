@@ -8,7 +8,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党の2025年参院選総括（https://storage2.jimin.jp/pdf/news/information/211343_1.pdf）は友好団体による支援に触れるが団体名がない。寄附案内で国民政治協会を党自身の政治資金団体と明記しているためD02bで扱った。"
   },
   {
@@ -20,7 +20,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党規約（https://o-ishin.jp/about/agreement/）と維新八策2026を確認した。団体献金の規則には党内等の例外があり、支持団体の有無についての表明とは区別した。"
   },
   {
@@ -32,7 +32,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式noteの綱領・規約（https://note.com/drp_japan2026/n/n4b5501e6069d）で確認した。"
   },
   {
@@ -61,7 +61,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "幹事長会見と政策要請の意見交換で確認。"
   },
   {
@@ -82,7 +82,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党公式ページで支持団体名を公表している。掲載日の記載なし。"
   },
   {
@@ -103,7 +103,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "個別の産別団体名は当該資料にはない。"
   },
   {
@@ -132,7 +132,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党自身の説明。"
   },
   {
@@ -144,7 +144,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党の紹介（https://www.jcp.or.jp/web_jcp/）は企業・団体献金を受け取らず党費や購読料、個人の募金等で運営するという財政基盤の説明。2025年参院選の党の総括には後援会の記述があるが、外部の支持団体名は確認できなかった。"
   },
   {
@@ -165,7 +165,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "改称後の公式サイトでの党自身の説明。"
   },
   {
@@ -177,7 +177,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党則第28条（https://sdp.or.jp/party_rules/）は支持・協力団体の制度を定めている。現行の党の掲載資料で具体的な団体名は確認できなかった。"
   },
   {
@@ -189,7 +189,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式寄附案内（https://team-mir.ai/support/donation）は法人・団体から寄附を受け付けないと説明する。支持・推薦や特定組織への依存の有無の表明とは区別した。"
   },
   {
@@ -201,7 +201,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式の寄附案内（https://hoshuto.jp/donate/）は個人寄附の法令上の説明。党の公表資料で外部の支持・推薦団体は確認できなかった。"
   },
   {
@@ -213,7 +213,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年5月の三党の選挙協力文書（https://craj.jp/files/download/2026/1Bga/6axX/LAQh/20261Bga6axXLAQh243Cus73.pdf）や国労との会合（https://craj.jp/news/20260309_0223）は、他党との協力や政策要請の記録として扱った。"
   },
   {
@@ -225,7 +225,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式サイト（http://genzeiyukoku.jp/）の理念とニュースを確認した。"
   }
 ]

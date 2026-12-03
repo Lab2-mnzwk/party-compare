@@ -122,7 +122,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。党公式の寄附案内（https://www.jimin.jp/involved/donate/）で国民政治協会の位置付けを確認。政治団体合計には同協会23億円を含む。国民政治協会の入金額は同協会の総括表から、本部への寄附23億円は同協会の支出明細13件から取得し、党本部の入金明細と照合した。同協会の法人寄附明細234頁をOCRで走査し、上位候補は原本画像で寄附元別の年額を照合した。日本自動車工業会は4400万円と3400万円の2件を合算した。寄附元別の順位には、名称の記載がない「その他の寄附」を含めていない。"
   },
   {
@@ -168,7 +168,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
   },
   {
@@ -197,7 +197,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "対象年は未結党。寄附額は該当なし。",
     "figures": {
       "year": 2025,
@@ -258,7 +258,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。"
   },
   {
@@ -304,7 +304,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
   },
   {
@@ -389,7 +389,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。法人などの寄附合計には、寄附元の名称が集計表に出ない「その他の寄附」14万円を含む。 国民改革懇話会は総務大臣への届出があり、令和7年分の総括表で3区分の寄附と支出総額がいずれも0円。法人寄附の上位に該当する明細はない。"
   },
   {
@@ -435,7 +435,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
   },
   {
@@ -481,7 +481,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
   },
   {
@@ -549,7 +549,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。法人などの寄附合計には名称が明細に出ない「その他の寄附」28万円を含む。同額の寄附元2社は報告書の掲載順。"
   },
   {
@@ -595,7 +595,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
   },
   {
@@ -657,7 +657,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。明細の政治団体9件はいずれも国会議員関係政治団体。党自身の政治資金団体の欄とは区別した。"
   },
   {
@@ -703,7 +703,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公表明細の団体名ごとに年額を合算し、法人その他の団体・政治団体それぞれの上位3件を掲載。党自身の政治資金団体は別掲し、区分の合計には含める。報告書に記載された金額。"
   },
   {
@@ -732,7 +732,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "対象年は未結党。寄附額は該当なし。",
     "figures": {
       "year": 2025,
@@ -770,7 +770,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "対象年は未結党。寄附額は該当なし。",
     "figures": {
       "year": 2025,

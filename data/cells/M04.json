@@ -25,7 +25,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年5月17日の党ニュースは「連座制に相当する厳罰化」と書く。同年6月10日の参院政治改革特委で、法案提出者の小倉議員は連座制の導入を検討したが、責任主義などの指摘から規正法への導入は困難だとし、確認書方式にしたと説明した。党ニュースの表現と提出者説明が食い違うため、制度の中身は提出者説明を採り、タグは一部強化・慎重とした。2025〜2026年のJファイルや党ニュースに、この点の新しい再掲は確認できなかった。いずれも2024年で2年以上前。"
   },
   {
@@ -70,7 +70,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "204-参-33は2021年提出（2年以上前）で審議未了。代表者本人を記載・提出の義務者とし、不提出・不記載・虚偽記入等を処罰する内容。維新八策2026でも本人責任の強化を確認した。"
   },
   {
@@ -82,7 +82,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d）の綱領第5の柱と規約第39条を確認した。連座制、確認書、公民権停止の語はなかった。2026年11月の会見記事にも該当記述は確認できなかった。"
   },
   {
@@ -103,7 +103,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "政策集2025の選挙・政治改革ページ。制定日の記載は確認できなかった。代表者を記載・提出義務者に加え、確認書方式を改める内容である。"
   },
   {
@@ -124,7 +124,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2025年4月30日の政治改革ページ。確認書を義務化し、会計責任者が不記載や虚偽記載で処罰され、確認を怠った議員に罰金と公民権停止を科す内容を、いわゆる連座制として説明している。立憲民主党が求める、代表者自身を記載義務者にする方式とは異なる。"
   },
   {
@@ -153,7 +153,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "政策各論5に制定日は確認できなかった。連座制の語はなく、議員の厳罰化と政党交付金の減額・停止である。連座制の明記は2024年6月5日の参院提出記事で、2年以上前。2026年の政策がこれを撤回した記述は確認できなかった。"
   },
   {
@@ -174,7 +174,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年5月22日の定例会見（6月8日掲載、2年以上前）で代表が導入に言及した。党として資金を扱うという説明は自党の運用。発言から制度の適用要件や罰則は確認できず、2026年政策カタログ（https://sanseito.jp/political_measures_2026/specific_policies/）にも連座制の具体案は見当たらなかった。"
   },
   {
@@ -195,7 +195,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年4月29日のしんぶん赤旗で、2年以上前。書記局長が、参院提出法案に監督義務と連座制を明記していると説明した。2026年1月の政策ページ（https://www.jcp.or.jp/web_policy/16505.html）は企業・団体献金や第三者機関に触れるが、連座制の再掲は確認できなかった。撤回する新しい資料もなかった。"
   },
   {
@@ -216,7 +216,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "高井議員は2024年12月10日の衆院政治改革特別委員会で同年4月26日の党声明を引用した（声明は2年以上前）。現行基本政策と、第213〜222回国会の衆法・参法の政治資金規正法改正案を確認した範囲では、旧党名を含め、同党が連座制を含む法案を提出・共同提出した記録は見つからなかった。"
   },
   {
@@ -237,7 +237,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年4月9日の見解で、2年以上前。2026年衆院選公約（https://sdp.or.jp/2026election/）は企業・団体献金の全面禁止までで、連座制の再掲は確認できなかった。撤回する新しい資料もなかった。"
   },
   {
@@ -249,7 +249,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "マニフェスト（https://policy.team-mir.ai/policies/digital-democracy）はまる見え政治資金と複式簿記・発生主義を掲げ、連座制・確認書・公民権停止の党方針はなかった。議員誓約（https://team-mir.ai/policies/pledge）は党員の資金処理と監査協力で、法律上の連座制ではない。政策ページの提案コメントに議員本人の責任を問う案があるが、党が採用した記述ではなかった。"
   },
   {
@@ -261,7 +261,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）は歳費引下げ、政党交付金の半額、資金管理団体の世襲禁止までで、連座制・確認書の語はなかった。規約（https://hoshuto.jp/regulation/）は法令に従った収支報告と会計監査人の監査である。"
   },
   {
@@ -273,7 +273,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "第5の柱（https://craj.jp/election2026/policies/reform/）は献金の受け手制限と第三者機関で、連座制・確認書・公民権停止の語はなかった。清算手続き中で、分裂後の新しい方針も確認できなかった。"
   },
   {
@@ -285,7 +285,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、連座制、確認書、政治資金収支報告書の語はなかった。2026年1月末以降更新停止のため、未記載のままとした。"
   }
 ]

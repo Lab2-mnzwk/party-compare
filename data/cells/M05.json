@@ -17,7 +17,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年12月13日の党ニュース。提出したのは国会法改正案と政治資金委員会法案で、機関名は「政治資金監査委員会」。外交上の秘密などを理由に一般公開しない「公開方法工夫支出」の領収書写しを監査する役割として説明している。政治資金全体の監視委員会とは別の設計である。2025〜2026年のJファイルや党ニュースに、この機関の新しい再掲は確認できなかった。2年以上前。"
   },
   {
@@ -46,7 +46,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "大綱の日付はページ上「令和6年1月29日」で、2年以上前。登録政治資金監査人は形式的だとして、権能と第三者性のある機関の創設を書いている。八策2026に制定日はなく、第三者機関の創設は繰り返さず「外部監査の強化」と記す。創設を撤回する記述は確認できなかった。資金調達のあり方を検討する有識者会議は、監視機関とは別の話なので根拠にしていない。"
   },
   {
@@ -58,7 +58,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d）の規約第31条は党の決算を監査する会計監査で、外部の専門家を補助に委嘱できるとする。政治資金監視委員会など独立機関の設置は書かれていない。綱領第5の柱は政治資金の透明化までである。"
   },
   {
@@ -79,7 +79,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "政策集2025の選挙・政治改革ページ。制定日の記載は確認できなかった。同じ項目に、登録政治資金監査人の対象へ政党本部・支部と政治資金団体を加え、収入も監査する記述がある。機関の委員構成や個別権限の明細はこのページにはない。"
   },
   {
@@ -100,7 +100,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2025年4月30日の政治改革ページ。2026年1月までに設置が決まっているとし、制度設計の法律を与野党協議でリードすると書いている。委員の人数や任命手続の明細はこのページにはない。2026年12月時点で設置の完了を記した新しい党ページは確認できなかった。"
   },
   {
@@ -121,7 +121,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "政策各論5に制定日は確認できなかった。同じ節は「第三者機関による不断の監視」と書く。委員の構成や権限の明細はこのページにはない。2024年12月10日の提出記事（https://new-kokumin.jp/news/diet/20241210_1）は公明党との共同提出で、2年以上前。"
   },
   {
@@ -142,7 +142,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年6月8日掲載の5月22日記者会見報告で、2年以上前。チェック機能の強化は、現行の外部監査をより厳しくする話で、独立機関の権限や構成は述べていない。2026年政策カタログに政治資金監視委員会の語は確認できなかった。撤回する新しい資料もなかった。"
   },
   {
@@ -163,7 +163,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年1月の政策ページ。国民・公明提出の政治資金監視委員会設置には反対したと書き、監査のお墨付きやルール作りの丸投げになると批判している。同じページは、収支報告書を速やかに国民へ公開することを対案としている。"
   },
   {
@@ -184,7 +184,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年12月10日の発言で、年次が2024年のため検証上2年以上前の警告対象。公正取引委員会型の三条委員会を求めている。現行の基本政策（https://inochinoto.jp/policy/）に政治資金の第三者機関はなかった。旧サイトの2024年12月17日声明（https://reiwa-shinsengumi.com/comment/22595/）はSSLエラーで本文を開けなかった。検索上は、国会が委員を選ぶ設置法案への反対が記されているが、本文未確認のため根拠にはしていない。"
   },
   {
@@ -205,7 +205,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年4月9日の見解で、2年以上前。独立した第三者機関の設置、権限、構成は書かれていない。2026年衆院選公約（https://sdp.or.jp/2026election/）にも該当記述は確認できなかった。機関紙の2024年6月28日主張（https://sdp.or.jp/sdp-paper/shuchou-20/）は、改正法が第三者機関を検討に委ねたことを批判するが、自党の設置案ではない。"
   },
   {
@@ -217,7 +217,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "マニフェスト（https://policy.team-mir.ai/policies/digital-democracy）はまる見え政治資金、複式簿記、発生主義を掲げる。政治資金監視委員会など独立機関の設置は書かれていない。議員誓約の監査協力は党内の手続である。"
   },
   {
@@ -229,7 +229,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "規約（https://hoshuto.jp/regulation/）第9章は、会計年度ごとに収支報告を作成し会計監査人の監査を受けるとする。重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）に政治資金監視委員会の語はなかった。"
   },
   {
@@ -250,7 +250,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "衆院選2026の第5の柱。ページに制定日の記載は確認できなかった。対象は国会議員関係政治団体で、毎年チェックすると書く。委員の構成や個別権限の明細はない。2026年9月の分裂後に更新された新しい方針は確認できなかった。清算手続き中。"
   },
   {
@@ -262,7 +262,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、第三者機関、監査、政治資金の語はなかった。2026年1月末以降更新停止のため、未記載のままとした。"
   }
 ]

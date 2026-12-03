@@ -17,7 +17,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年11月11日の党サイト掲載の総理会見。使途公開と残金返還を早急に結論とする発言で、日割りの是非はこの会見にない。2025〜2026年のJファイルや党ニュースに、この点の新しい再掲は確認できなかった。2年以上前。"
   },
   {
@@ -46,7 +46,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "大綱の日付はページ上「令和6年1月29日」で、2年以上前。使途公開と残金返納の立法を求め、所属議員は使途と領収書を自主公開していると書く。八策2026に制定日はなく、使途公開を達成済み公約として継続すると記す。残金返納と日割りはこの八策の文にはない。返納の義務化を撤回する記述は確認できなかった。"
   },
   {
@@ -58,7 +58,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式noteの基本情報（https://note.com/drp_japan2026/n/n4b5501e6069d）の綱領第5の柱は政治資金の透明化、規約は会計監査までである。文通費、調査研究広報滞在費、使途公開、残金返納、日割りの語はなかった。"
   },
   {
@@ -87,7 +87,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "政策集2025の選挙・政治改革（https://cdp-japan.jp/visions/policies2025/10）と行政改革・行政監視（同/11）には、文通費の記述はなかった。義務化の条文は2022年11月17日の3党共同提出。同年記事は、日割り支給は既に実施されたとし、それだけでは不十分だと書いている。2024年12月2日の本部総会は、使途公開・報告と残余額の国庫返納の院内議論を確認した。いずれも2024年以前で、2022年分はさらに古い。撤回する新しい資料は確認できなかった。"
   },
   {
@@ -108,7 +108,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2025年4月30日の政治改革ページ。使途公開と未使用分の国庫返納を義務付ける改正歳費法が2024年の臨時国会で成立し、2025年8月1日施行、使途の範囲・公開方法・返還ルールは同年4月に与野党で合意したと書いている。"
   },
   {
@@ -137,7 +137,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "情報開示ページは、令和3年12月に使途公開の方針を決め、翌年5月を目途に公開すると書く。ページ自体の更新日はなく、残金返納の文言もない。返還の義務化は2022年11月17日の提出ニュースで、2年以上前。同ニュースは、名称変更と日割り支給だけでは不十分だと述べている。2026年の個別政策（https://new-kokumin.jp/policies/specifics/specifics5）に文通費の再掲は確認できなかった。"
   },
   {
@@ -158,7 +158,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "掲載は2024年6月8日、会見は2024年5月22日で、2年以上前。賛同は各党が公開する場合という条件付きで、残金返納と日割りの是非は述べていない。2026年の政策カタログに、この点の再掲は確認できなかった。"
   },
   {
@@ -179,7 +179,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年12月5日のしんぶん赤旗で、2年以上前。塩川議員は、座長私案（使途公開と残金返納の義務化）について三点を進めるうえでの具体化が必要だと述べた。義務化への反対は記事にない。日割りの是非もない。2026年1月の政策（https://www.jcp.or.jp/web_policy/16505.html）に文通費の再掲は確認できなかった。"
   },
   {
@@ -200,7 +200,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "発言は前身のれいわ新選組の高井議員が、2024年4月26日声明を引用したもの。使途公開までで、残金返納と日割りはこの発言にない。現行の基本政策（https://inochinoto.jp/policy/）は2024年9月の政策を踏襲すると書き、文通費の再掲は確認できなかった。旧サイトの声明はSSLエラーで本文を開けなかった。2024年12月10日は検証上2年以上前の警告対象。"
   },
   {
@@ -221,7 +221,7 @@
     "status": "researched",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2024年4月9日の見解で、2年以上前。日割りの是非はこの見解にない。2026年衆院選公約（https://sdp.or.jp/2026election/）に、使途報告や残金返納の再掲は確認できなかった。撤回する新しい資料もなかった。"
   },
   {
@@ -266,7 +266,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党公式のガイドラインと定例会見を追加確認した。すでに法定されている使途公開・残額返還と、所属議員の先行公開や党内ルールの説明が中心で、法規制の是非・見直しへの見解は確認できなかった。"
   },
   {
@@ -278,7 +278,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）は歳費引下げと政党交付金の半額までで、文通費・調研費・残金返納の語はなかった。規約（https://hoshuto.jp/regulation/）は法令に従った収支報告と会計監査人の監査である。"
   },
   {
@@ -290,7 +290,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "第5の柱（https://craj.jp/election2026/policies/reform/）は献金の受け手制限と第三者機関で、文通費・調研費・残金返納・日割りの語はなかった。清算手続き中で、分裂後の新しい方針も確認できなかった。"
   },
   {
@@ -302,7 +302,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式サイトは http://genzeiyukoku.jp/ の1ページのみ。2026-12-01に本文を確認し、文通費、調査研究広報滞在費、使途公開、残金返納の語はなかった。2026年1月末以降更新停止のため、未記載のままとした。"
   }
 ]

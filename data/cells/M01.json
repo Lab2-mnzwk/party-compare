@@ -330,7 +330,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年6月12日提出の第221回国会衆法第14号は、政党支部への寄附も含め、会社や労働組合などによる政治活動への寄附を禁止する。自党の寄附受付方針は寄附案内で確認した。"
   },
   {

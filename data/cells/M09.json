@@ -17,7 +17,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年11月12日に日本維新の会・国民民主党と共同提出した改正案は、小選挙区での民意の集約を重視しつつ、比例の配分をドント式から修正サンラグ式に切り替え、複数政党による共同名簿を認める。区分はこの法案で示した並立制の枠内の方式変更に基づく。"
   },
   {
@@ -70,7 +70,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "222-衆-3を自民・国民民主と共同提出。並立制の枠内で比例の議席配分をドント式から修正サン＝ラグ式に変える案を区分に反映した。八策2026の抜本改革は検討段階。"
   },
   {
@@ -99,7 +99,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年9月17日の綱領は民意を反映する制度改革を掲げる。小選挙区と比例代表の関係や、投票・配分方式の具体案は書いていない。10月27日の幹事長会見（翌28日公開）では、議員総会で了承した比例のみ31議席削減案への反対を説明した。"
   },
   {
@@ -128,7 +128,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "政策集2025では衆院の一票の較差と区割りの是正、参院の合区解消を掲げる。衆院の小選挙区と比例代表の関係や、投票・配分方式の具体案は示していない。2026年10月28日の幹事長会見では、比例31議席削減の根拠や区割りの説明を求めた。"
   },
   {
@@ -149,7 +149,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年11月2日の党機関紙は、定数を削る場合も並立制の導入時の3対2を保つべきだとし、小選挙区も削減対象に挙げる。2026年11月1日の幹事長発言（https://www.komei.or.jp/komeinews/p515430/）は第三者機関の議論を待つよう求めた。3対2は小選挙区と比例代表の議席数の比率を指す。"
   },
   {
@@ -244,7 +244,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年12月1日の党機関紙が、前日の衆院政治改革特別委員会での塩川議員の反対討論を掲載。比例の縮小が小選挙区中心の制度を強めると批判し、比例代表中心への抜本改革を求めた。"
   },
   {
@@ -273,7 +273,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "現行基本政策は旧党名時の2024年9月の政策を踏襲している。比例代表の強化を検討事項とし、採用する選挙方式や議席配分は決めていない。2026年12月1日の声明は、小選挙区を据え置く比例31議席削減法案に反対した理由を説明している。"
   },
   {
@@ -302,7 +302,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年衆院選公約で比例代表中心の制度を掲げる。2026年10月31日の幹事長談話では、衆院比例だけを31削減する合意に反対し、並立制が最善か議論するよう求めた。区分は衆院選公約が示した転換先に基づく。"
   },
   {
@@ -323,7 +323,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "党の意見表明は、協議が1年でまとまらなければ比例定数を45削る法案への反対を示し、小選挙区の投票と比例の配分にそれぞれ具体案を掲げる。両部門を存続させる提案として区分した。ページに公表日は確認できなかった。"
   },
   {
@@ -335,7 +335,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "重点政策（https://hoshuto.jp/policy/、2026年8月6日改訂）に、衆院の小選挙区・比例代表・中選挙区や、2026年秋の比例定数削減はない。議員歳費の引下げや政党交付金の半減は、選挙制度の方式ではない。"
   },
   {
@@ -356,7 +356,7 @@
     "status": "verified",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2026年衆院選の政策パンフレット第5の柱は、定数と選挙制度を一体で議論する方針。2026年2月24日の代表質問（https://craj.jp/news/20260224_0189）では比例定数だけを削減する方法を取らないよう求めた。秋の比例31議席削減法案への追加声明と、分裂後の方針の更新は確認できなかった。"
   },
   {
@@ -368,7 +368,7 @@
     "status": "not_stated",
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "公式サイト（http://genzeiyukoku.jp/）は理念、結党の挨拶、2026年衆院選の候補者名簿が中心で、小選挙区・比例代表の制度論や定数削減への態度はない。掲載の最新予定は2026年1月31日と2月1日のテレビ出演である。"
   }
 ]

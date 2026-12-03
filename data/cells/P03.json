@@ -121,7 +121,7 @@
     "status": "researched",
     "checked_at": "2026-12-02",
     "researcher": "codex:gpt-6",
-    "verifier": null,
+    "verifier": "claude-sonnet",
     "notes": "2022年12月7日の安全保障政策（2年以上前）は、遠方での関与を抑制し、日本が主体的に判断するために両法を見直す方針を示す。改廃する条項と改正後の要件は記載していない。現行の安全保障ページ（https://new-kokumin.jp/policies/security）に平和安全法制の維持・廃止の明記は確認できなかった。"
   },
   {
