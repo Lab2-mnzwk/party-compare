@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OrderControls } from "@/components/partyOrder";
 import { ShortLabel } from "@/components/ShortLabel";
 import { VerificationMark } from "@/components/VerificationMark";
@@ -82,6 +82,19 @@ export function CompareView({
 }) {
   const [query, setQuery] = useState<CompareQueryState>(() => defaultCompareQuery(groups));
   const [picked, setPicked] = useState<Pick | null>(null);
+  const filtersRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const details = filtersRef.current;
+    if (!details) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const openOnDesktop = () => {
+      if (desktop.matches) details.open = true;
+    };
+    openOnDesktop();
+    desktop.addEventListener("change", openOnDesktop);
+    return () => desktop.removeEventListener("change", openOnDesktop);
+  }, []);
 
   useEffect(() => {
     const parsed = parseCompareSearch(window.location.search, groups, mainIdsOf(parties));
@@ -169,7 +182,7 @@ export function CompareView({
     <div className="compare-page">
       <h1>比較表</h1>
       <div className={detailOpen ? "compare-layout has-detail" : "compare-layout"}>
-        <details className="compare-filters">
+        <details className="compare-filters" ref={filtersRef}>
           <summary className="compare-filter-summary">
             表示する項目・党を選ぶ
             <span className="compare-filter-count">
