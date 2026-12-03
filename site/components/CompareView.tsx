@@ -258,10 +258,11 @@ export function CompareView({
           {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
           {visible.length === 0 ? <p>表示する党がありません。</p> : null}
           {shownItems.length > 0 && visible.length > 0 ? (
-            <div className="compare-scroll">
-              <table className="compare-table">
-                <caption>行は党、列は項目。マスは区分。</caption>
-                <thead>
+            <>
+              <p className="compare-caption">行は党、列は項目。マスは区分。</p>
+              <div className="compare-scroll">
+                <table className="compare-table">
+                  <thead>
                   <tr>
                     <th className="party-col" scope="col">
                       党
@@ -305,8 +306,9 @@ export function CompareView({
                     />
                   ))}
                 </tbody>
-              </table>
-            </div>
+                </table>
+              </div>
+            </>
           ) : null}
         </div>
 

@@ -34,6 +34,11 @@ body:has(.compare-page) .wrap {
 
 .compare-narrow-hint { margin: 0 0 0.6rem; }
 
+.compare-caption {
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+}
+
 .compare-scroll {
   overflow-x: auto;
   border: 1px solid var(--line);
