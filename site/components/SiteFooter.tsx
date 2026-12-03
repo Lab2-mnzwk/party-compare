@@ -7,7 +7,9 @@ export function SiteFooter() {
     <footer className="wrap site-footer">
       {url ? (
         <p>
-          <a href={url}>誤りの報告・項目の追加の提案</a>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            誤りの報告・項目の追加の提案
+          </a>
         </p>
       ) : null}
       <ThemeSwitch className="theme-switch-bottom" />

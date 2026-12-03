@@ -112,7 +112,9 @@ export default async function PartyPage({ params }: Props) {
 
       {formUrl ? (
         <p>
-          <a href={formUrl}>この党の記述の誤りを報告</a>
+          <a href={formUrl} target="_blank" rel="noopener noreferrer">
+            この党の記述の誤りを報告
+          </a>
         </p>
       ) : null}
       <p className="unstated-note">

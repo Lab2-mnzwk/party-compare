@@ -30,22 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function SiteNotice({ asOf }: { asOf: string }) {
-  return (
-    <p className="item-notice">
-      個人が運営し、政党の公式資料や公的データにもとづいて作成しています。データは{formatDate(asOf)}時点です。
-      <Link href="/about">このサイトについて</Link>
-    </p>
-  );
-}
-
 function SourceTypeText({ text }: { text: string }) {
   const parts = text.split(/(主張|実態)/);
   return (
     <>
       {parts.map((part, index) =>
         part === "主張" || part === "実態" ? (
-          <Link key={`${part}-${index}`} href="/about#sources">
+          <Link key={`${part}-${index}`} href="/about#source-types">
             {part}
           </Link>
         ) : (
@@ -90,7 +81,9 @@ export default async function ItemPage({ params }: Props) {
   const formUrl = reportFormUrl();
   const report = formUrl ? (
     <p>
-      <a href={formUrl}>この項目の誤りを報告</a>
+      <a href={formUrl} target="_blank" rel="noopener noreferrer">
+        この項目の誤りを報告
+      </a>
     </p>
   ) : null;
 
@@ -102,8 +95,8 @@ export default async function ItemPage({ params }: Props) {
           <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
         </nav>
         <h1>{item.name}</h1>
-        <SiteNotice asOf={itemsFile.as_of} />
         <p className="item-meta">何を比べるか: {item.description}</p>
+        <p className="item-meta">データ時点: {formatDate(itemsFile.as_of)}</p>
         <p className="preparing">準備中</p>
         <ItemPager item={item} />
         {report}
@@ -125,10 +118,14 @@ export default async function ItemPage({ params }: Props) {
         ) : null}
       </nav>
       <h1>{item.name}</h1>
-      <SiteNotice asOf={itemsFile.as_of} />
       <p className="item-meta">何を比べるか: {item.description}</p>
       <p className="item-meta">
         根拠の種類: <SourceTypeText text={item.source_type} />
+        <span className="item-meta-sep" aria-hidden="true">
+          {" "}
+          ／{" "}
+        </span>
+        データ時点: {formatDate(itemsFile.as_of)}
       </p>
 
       {note ? (

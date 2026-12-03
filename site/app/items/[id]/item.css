@@ -84,32 +84,44 @@
   margin: 0.25rem 0;
 }
 
-.tag-index-order {
-  margin: 0.25rem 0 0.45rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--line-soft);
+.item-meta-sep {
+  color: var(--muted);
 }
 
-.tag-index-order .order-switch {
-  margin: 0.15rem 0;
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
 }
 
-.tag-index-order .order-switch legend {
+.table-controls-order .order-switch {
+  margin: 0;
+}
+
+.table-controls-order .order-switch legend {
   font-size: 0.85rem;
   color: var(--muted);
 }
 
-.tag-index-order .order-buttons {
+.table-controls-order .order-buttons {
   gap: 0.35rem;
 }
 
-.tag-index-order .order-buttons button {
-  padding: 0.2rem 0.55rem;
+.table-controls-order .order-buttons button,
+.table-controls .open-all button {
+  padding: 0.25rem 0.6rem;
   font-size: 0.92rem;
 }
 
-.tag-index-order p {
-  margin: 0.2rem 0 0;
+.table-controls-order p {
+  margin: 0.25rem 0 0;
   font-size: 0.85rem;
   color: var(--muted);
   line-height: 1.45;

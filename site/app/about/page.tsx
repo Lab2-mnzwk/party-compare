@@ -78,9 +78,13 @@ export default function AboutPage() {
         </p>
         <p>
           衆議院の会派人数は
-          <a href={shugiin.url}>{formatDate(shugiin.as_of)}の衆議院の公表資料</a>
+          <a href={shugiin.url} target="_blank" rel="noopener noreferrer">
+            {formatDate(shugiin.as_of)}の衆議院の公表資料
+          </a>
           、参議院の会派人数は
-          <a href={sangiin.url}>{formatDate(sangiin.as_of)}の参議院の公表資料</a>
+          <a href={sangiin.url} target="_blank" rel="noopener noreferrer">
+            {formatDate(sangiin.as_of)}の参議院の公表資料
+          </a>
           に基づきます。
         </p>
       </section>
@@ -94,7 +98,7 @@ export default function AboutPage() {
             議席数順では、衆参の議席数の合計が多い順に並べます。同数のときは衆院の議席数が多い順、それも同じときは略称の読みの五十音順に並べます。衆院は
             {formatDate(shugiin.as_of)}、参院は{formatDate(sangiin.as_of)}の公表資料に基づきます。
           </li>
-          <li>ランダムを選ぶと並べ替えます。ランダムを選んだときも、同じリンクを開けば同じ順に並びます。</li>
+          <li>ランダムを選ぶと、党の並びをランダムに表示します。同じURLを開けば、同じ順で表示されます。</li>
         </ul>
       </section>
 
@@ -103,6 +107,11 @@ export default function AboutPage() {
         <p>
           各党の公式サイト、公式note、機関紙の公式掲載、官公庁の公表資料、国会会議録を根拠にします。報道記事、Wikipedia、まとめサイト、選挙情報サイトは根拠にしません。新しい一次資料を優先し、根拠が見つからない場合は推測で埋めません。AIの出力をそのまま載せず、すべての記述に根拠を付けています。
         </p>
+        <h3 id="source-types">根拠の種類（主張と実態）</h3>
+        <ul>
+          <li>「主張」は、綱領・公約・公式サイト・党則など、党自身が掲げている方針や立場を根拠にしています。</li>
+          <li>「実態」は、政治資金収支報告書など、官公庁の公表資料に基づく実際の数値や記録を根拠にしています。</li>
+        </ul>
         <h3>調査</h3>
         <p>AIモデル（主に OpenAI の GPT や xAI の Grok）が、党の公式資料や公的データなどの一次資料を調べて記入します。</p>
         <h3>照合</h3>

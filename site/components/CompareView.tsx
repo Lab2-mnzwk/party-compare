@@ -698,7 +698,9 @@ function DetailBody({
             <ul className="sources">
               {sources.map((source, index) => (
                 <li key={`${source.url}-${index}`}>
-                  <a href={source.url}>{source.title || source.url}</a>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">
+                    {source.title || source.url}
+                  </a>
                   <p className="source-meta">
                     <span className="keep-term">発行者: {source.publisher}</span>{" "}
                     <span className="keep-term">{source.source_type}</span>{" "}
@@ -739,7 +741,9 @@ function DetailBody({
       </p>
       {formUrl ? (
         <p>
-          <a href={formUrl}>この記述の誤りを報告</a>
+          <a href={formUrl} target="_blank" rel="noopener noreferrer">
+            この記述の誤りを報告
+          </a>
         </p>
       ) : null}
       {cell ? (

@@ -8,7 +8,7 @@ export function LinkedText({ text }: { text: string }) {
     const url = match[0];
     if (start > cursor) nodes.push(text.slice(cursor, start));
     nodes.push(
-      <a key={`${start}-${url}`} href={url}>
+      <a key={`${start}-${url}`} href={url} target="_blank" rel="noopener noreferrer">
         {url}
       </a>,
     );

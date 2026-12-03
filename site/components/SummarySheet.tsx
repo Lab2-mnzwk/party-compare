@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { CellDetail } from "@/components/CellDetail";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { ShortLabel } from "@/components/ShortLabel";
@@ -39,15 +38,6 @@ function RowTitle({ row }: { row: SummaryRow }) {
 }
 
 export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Props) {
-  const toggleRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  function closeAndFocus(id: string) {
-    onToggle(id);
-    requestAnimationFrame(() => {
-      toggleRefs.current.get(id)?.focus();
-    });
-  }
-
   return (
     <div className="sheet" role="table">
       <div className="sheet-head" role="row">
@@ -80,10 +70,6 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Prop
               </span>
               <span className="sheet-arrow" role="cell">
                 <button
-                  ref={(el) => {
-                    if (el) toggleRefs.current.set(row.id, el);
-                    else toggleRefs.current.delete(row.id);
-                  }}
                   type="button"
                   className="sheet-toggle"
                   aria-expanded={isOpen}
@@ -120,11 +106,6 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Prop
                     {row.verifyFallback ? <p className="verify-line">確認：{row.verifyFallback}</p> : null}
                   </>
                 )}
-                <p className="sheet-detail-close">
-                  <button type="button" onClick={() => closeAndFocus(row.id)}>
-                    閉じる
-                  </button>
-                </p>
               </div>
             ) : null}
           </div>

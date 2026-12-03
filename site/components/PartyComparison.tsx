@@ -28,6 +28,7 @@ function partyRow(party: Party, cell: Cell | undefined, showCategory: boolean): 
     summary: cell?.summary ?? "",
     cell,
     linkHref: `/parties/${party.id}`,
+    linkText: `${party.name}のページを見る`,
     formerName: party.former_name ?? undefined,
     categoryNote: showCategory ? party.category : undefined,
   };
@@ -67,10 +68,7 @@ export function PartyComparison({
     <>
       <section id="tag-index">
         <div className="tag-index-head">
-          <h2>区分ごとの党</h2>
-        </div>
-        <div className="tag-index-order">
-          <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+          <h2>区分ごとの一覧</h2>
         </div>
         <ul className="tag-index">
           {positionTags.map((tag) => {
@@ -98,28 +96,30 @@ export function PartyComparison({
         </ul>
       </section>
 
-      <p className="open-all">
-        <button
-          type="button"
-          onClick={() => setOpen(Object.fromEntries(ordered.map((party) => [party.id, true])))}
-        >
-          すべて開く
-        </button>
-        <button type="button" onClick={() => setOpen({})}>
-          すべて閉じる
-        </button>
-      </p>
-
       <section>
         <h2>本表</h2>
+        <div className="table-controls">
+          <div className="table-controls-order">
+            <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+          </div>
+          <div className="open-all">
+            <button
+              type="button"
+              onClick={() => setOpen(Object.fromEntries(ordered.map((party) => [party.id, true])))}
+            >
+              すべて開く
+            </button>
+            <button type="button" onClick={() => setOpen({})}>
+              すべて閉じる
+            </button>
+          </div>
+        </div>
         <SummarySheet
           column="党"
           rows={sorted.main.map((party) => partyRow(party, byParty.get(party.id), false))}
           open={open}
           onToggle={toggle}
           modelLabels={modelLabels}
-          desktopLabel="根拠を開く"
-          phoneLabel="根拠を見る"
         />
       </section>
 

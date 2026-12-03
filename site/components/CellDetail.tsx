@@ -41,7 +41,9 @@ export function CellDetail({
         <ul className="sources">
           {sources.map((source, index) => (
             <li key={`${source.url}-${index}`}>
-              <a href={source.url}>{source.title || source.url}</a>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.title || source.url}
+              </a>
               <p className="source-meta">
                 {source.source_type}　発行者: {source.publisher}　日付: {formatDate(source.published_at)}
               </p>

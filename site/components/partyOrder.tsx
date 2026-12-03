@@ -49,7 +49,7 @@ export function criterion(order: OrderMode, shugiinAsOf: string, sangiinAsOf: st
     return `議席数順：衆参の議席数の合計が多い順に並べます。衆院は${formatDate(shugiinAsOf)}、参院は${formatDate(sangiinAsOf)}の公表資料に基づきます。`;
   }
   if (order === "random") {
-    return "ランダム：選んだときに決めた順に並べます。同じリンクを開けば同じ順に並びます。";
+    return "ランダム：党の並びをランダムに表示します。このURLを開くと、同じ順で表示されます。";
   }
   return "五十音順：略称の読みの五十音順に並べます。";
 }
