@@ -202,9 +202,20 @@ abbr,
   gap: 0.5rem;
 }
 
-.party-detail > summary,
+.party-detail > summary { cursor: pointer; }
+
 .item-row > summary {
   cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .item-row > summary .item-title {
+    flex-basis: 100%;
+  }
 }
 
 .party-heading { font-weight: 700; margin-right: 0.75rem; }
