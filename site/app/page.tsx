@@ -24,8 +24,9 @@ export default function HomePage() {
       />
 
       <section>
-        <h2>比較表をつくる</h2>
-        <p className="preparing">準備中</p>
+        <h2>
+          <Link href="/compare">比較表をつくる</Link>
+        </h2>
       </section>
 
       <section id="disclosure">

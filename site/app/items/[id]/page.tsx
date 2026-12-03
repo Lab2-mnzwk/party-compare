@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { PartyComparison } from "@/components/PartyComparison";
@@ -36,6 +37,9 @@ export default async function ItemPage({ params }: Props) {
         <p>
           <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
         </p>
+        <p>
+          <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
+        </p>
         <h1>{item.name}</h1>
         <p>何を比べるか: {item.description}</p>
         <p className="preparing">準備中</p>
@@ -52,6 +56,9 @@ export default async function ItemPage({ params }: Props) {
     <>
       <p>
         <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
+      </p>
+      <p>
+        <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
       </p>
       <h1>{item.name}</h1>
       <p>何を比べるか: {item.description}</p>

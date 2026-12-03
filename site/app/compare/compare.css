@@ -1,0 +1,115 @@
+body:has(.compare-page) .wrap {
+  max-width: 72rem;
+}
+
+.compare-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "controls"
+    "table"
+    "detail"
+    "note";
+  gap: 1rem;
+}
+
+.compare-controls { grid-area: controls; }
+
+.compare-table-column { grid-area: table; min-width: 0; }
+
+.compare-detail { grid-area: detail; }
+
+.compare-note { grid-area: note; margin: 0; }
+
+.compare-narrow-hint { margin: 0 0 0.6rem; }
+
+.compare-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.compare-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.compare-table th,
+.compare-table td {
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table .party-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 6.5rem;
+  white-space: nowrap;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.compare-table button.compare-cell {
+  display: block;
+  width: 100%;
+  min-width: 8.5rem;
+  max-width: 14rem;
+  text-align: left;
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--text);
+}
+
+.compare-table button.compare-cell.is-selected {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.compare-table button.compare-cell.is-match {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.compare-table button.compare-cell .tag-unstated {
+  color: var(--unstated);
+}
+
+.compare-table button.compare-cell.is-selected .tag-unstated {
+  color: inherit;
+}
+
+.compare-detail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+}
+
+.compare-detail h2 { margin-top: 0; }
+
+@media (min-width: 768px) {
+  .compare-narrow-hint { display: none; }
+
+  .compare-layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-areas:
+      "controls controls"
+      "table detail"
+      "note note";
+    align-items: start;
+  }
+
+  .compare-detail {
+    position: sticky;
+    top: 0.75rem;
+    max-height: calc(100vh - 1.5rem);
+    overflow-y: auto;
+  }
+}

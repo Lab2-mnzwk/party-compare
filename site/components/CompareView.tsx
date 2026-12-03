@@ -1,0 +1,422 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { OrderControls } from "@/components/partyOrder";
+import type { ModelLabelRule, Party } from "@/lib/data";
+import {
+  defaultCompareQuery,
+  parseCompareSearch,
+  writeCompareSearch,
+  type CompareQueryState,
+} from "@/lib/compareQuery";
+import { describeModel, formatDate, verificationLabel } from "@/lib/labels";
+import { orderParties, type OrderMode } from "@/lib/order";
+
+const MAIN_CATEGORY = "国政政党";
+
+type CompareItem = {
+  id: string;
+  name: string;
+  short_name: string;
+};
+
+type CompareGroup = {
+  category: string;
+  items: CompareItem[];
+};
+
+type CompareSource = {
+  url: string;
+  title: string;
+  publisher: string;
+  source_type: string;
+  published_at: string | null;
+};
+
+type CompareCell = {
+  party: string;
+  item: string;
+  summary: string;
+  position_tag: string;
+  sources: CompareSource[];
+  status: string;
+  checked_at: string | null;
+  researcher: string | null;
+  verifier: string | null;
+};
+
+type Pick = { partyId: string; itemId: string };
+
+function newSeed(): number {
+  const buffer = new Uint32Array(1);
+  crypto.getRandomValues(buffer);
+  return buffer[0] % 1000000000;
+}
+
+function mainIdsOf(parties: Party[]): string[] {
+  return parties.filter((party) => party.category === MAIN_CATEGORY).map((party) => party.id);
+}
+
+export function CompareView({
+  groups,
+  parties,
+  readings,
+  cells,
+  modelLabels,
+  formUrl,
+  shugiinAsOf,
+  sangiinAsOf,
+}: {
+  groups: CompareGroup[];
+  parties: Party[];
+  readings: Record<string, string>;
+  cells: CompareCell[];
+  modelLabels: ModelLabelRule[];
+  formUrl: string;
+  shugiinAsOf: string;
+  sangiinAsOf: string;
+}) {
+  const [query, setQuery] = useState<CompareQueryState>(() => defaultCompareQuery(groups));
+  const [picked, setPicked] = useState<Pick | null>(null);
+
+  useEffect(() => {
+    const parsed = parseCompareSearch(window.location.search, groups, mainIdsOf(parties));
+    if (parsed.order === "random" && parsed.seed == null) {
+      const next = { ...parsed, seed: newSeed() };
+      setQuery(next);
+      writeCompareSearch(next, groups);
+      return;
+    }
+    setQuery(parsed);
+  }, [groups, parties]);
+
+  function commit(next: CompareQueryState) {
+    setQuery(next);
+    writeCompareSearch(next, groups);
+  }
+
+  function chooseCategory(category: string) {
+    const items = groups.find((group) => group.category === category)?.items ?? [];
+    commit({ ...query, category, itemIds: items.map((item) => item.id) });
+  }
+
+  function toggleItem(itemId: string) {
+    const categoryItems = groups.find((group) => group.category === query.category)?.items ?? [];
+    const pickedIds = new Set(query.itemIds);
+    if (pickedIds.has(itemId)) pickedIds.delete(itemId);
+    else pickedIds.add(itemId);
+    commit({
+      ...query,
+      itemIds: categoryItems.map((item) => item.id).filter((id) => pickedIds.has(id)),
+    });
+  }
+
+  function toggleParty(partyId: string) {
+    const hidden = new Set(query.hiddenIds);
+    if (hidden.has(partyId)) hidden.delete(partyId);
+    else hidden.add(partyId);
+    commit({
+      ...query,
+      hiddenIds: mainIdsOf(parties).filter((id) => hidden.has(id)),
+    });
+  }
+
+  function chooseOrder(next: OrderMode) {
+    if (next === "random") {
+      commit({ ...query, order: "random", seed: newSeed() });
+      return;
+    }
+    commit({ ...query, order: next, seed: null });
+  }
+
+  const orderMode: OrderMode = query.order === "random" && query.seed == null ? "yomi" : query.order;
+  const sorted = orderParties(parties, readings, orderMode, query.seed ?? 0);
+  const hidden = new Set(query.hiddenIds);
+  const visibleMain = sorted.main.filter((party) => !hidden.has(party.id));
+  const visibleReference = query.includeReference ? sorted.reference : [];
+  const visible = [...visibleMain, ...visibleReference];
+  const categoryItems = groups.find((group) => group.category === query.category)?.items ?? [];
+  const shownItems = categoryItems.filter((item) => query.itemIds.includes(item.id));
+  const cellMap = new Map(cells.map((cell) => [`${cell.party}:${cell.item}`, cell]));
+
+  const activePick =
+    picked && visible.some((party) => party.id === picked.partyId) && shownItems.some((item) => item.id === picked.itemId)
+      ? picked
+      : null;
+  const activeParty = visible.find((party) => party.id === activePick?.partyId) ?? null;
+  const activeItem = shownItems.find((item) => item.id === activePick?.itemId) ?? null;
+  const activeCell = activeParty && activeItem ? cellMap.get(`${activeParty.id}:${activeItem.id}`) : undefined;
+  const sameTagParties =
+    activeItem && activeCell
+      ? visible.filter((party) => cellMap.get(`${party.id}:${activeItem.id}`)?.position_tag === activeCell.position_tag)
+      : [];
+
+  return (
+    <div className="compare-page">
+      <h1>比較表</h1>
+      <div className="compare-layout">
+        <div className="compare-controls">
+          <fieldset className="order-switch">
+            <legend>区分</legend>
+            <div className="order-buttons">
+              {groups.map((group) => (
+                <button
+                  key={group.category}
+                  type="button"
+                  aria-pressed={query.category === group.category}
+                  onClick={() => chooseCategory(group.category)}
+                >
+                  {group.category}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="order-switch">
+            <legend>項目</legend>
+            <div className="order-buttons">
+              {categoryItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={query.itemIds.includes(item.id)}
+                  onClick={() => toggleItem(item.id)}
+                >
+                  <abbr title={item.name}>{item.short_name}</abbr>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="order-switch">
+            <legend>党</legend>
+            <div className="order-buttons">
+              {sorted.main.map((party) => (
+                <button
+                  key={party.id}
+                  type="button"
+                  aria-pressed={!hidden.has(party.id)}
+                  onClick={() => toggleParty(party.id)}
+                >
+                  <abbr title={party.name}>{party.short_name}</abbr>
+                </button>
+              ))}
+            </div>
+            <div className="order-buttons">
+              <button
+                type="button"
+                aria-pressed={query.includeReference}
+                onClick={() => commit({ ...query, includeReference: !query.includeReference })}
+              >
+                参考欄を含める
+              </button>
+            </div>
+          </fieldset>
+
+          <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+        </div>
+
+        <div className="compare-table-column">
+          {visible.length >= 4 ? (
+            <p className="compare-narrow-hint">表示する党を3つまでにすると読みやすくなります</p>
+          ) : null}
+          {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
+          {visible.length === 0 ? <p>表示する党がありません。</p> : null}
+          {shownItems.length > 0 && visible.length > 0 ? (
+            <div className="compare-scroll">
+              <table className="compare-table">
+                <caption>行は党、列は項目。マスは区分。</caption>
+                <thead>
+                  <tr>
+                    <th className="party-col" scope="col">
+                      党
+                    </th>
+                    {shownItems.map((item) => (
+                      <th key={item.id} scope="col">
+                        <abbr title={item.name}>{item.short_name}</abbr>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleMain.map((party) => (
+                    <PartyRow
+                      key={party.id}
+                      party={party}
+                      items={shownItems}
+                      cellMap={cellMap}
+                      active={activePick}
+                      activeTag={activeCell?.position_tag ?? null}
+                      onPick={setPicked}
+                    />
+                  ))}
+                  {visibleReference.length > 0 ? (
+                    <tr>
+                      <th className="party-col" scope="row">
+                        参考欄
+                      </th>
+                      <td colSpan={shownItems.length}>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</td>
+                    </tr>
+                  ) : null}
+                  {visibleReference.map((party) => (
+                    <PartyRow
+                      key={party.id}
+                      party={party}
+                      items={shownItems}
+                      cellMap={cellMap}
+                      active={activePick}
+                      activeTag={activeCell?.position_tag ?? null}
+                      onPick={setPicked}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+
+        <aside className="compare-detail" aria-live="polite">
+          <h2>詳細</h2>
+          {activeParty && activeItem ? (
+            <DetailBody
+              party={activeParty}
+              item={activeItem}
+              cell={activeCell}
+              sameTagParties={sameTagParties}
+              modelLabels={modelLabels}
+              formUrl={formUrl}
+            />
+          ) : (
+            <p>マスを選ぶと、要約と根拠を表示します。</p>
+          )}
+        </aside>
+
+        <p className="compare-note">
+          区分は党の公約・政策集などに基づく分類です。区分だけで判断せず、要約と根拠もあわせてご覧ください。「明記なし」は、確認した資料に該当する記述が見当たらなかったという意味です。
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function PartyRow({
+  party,
+  items,
+  cellMap,
+  active,
+  activeTag,
+  onPick,
+}: {
+  party: Party;
+  items: CompareItem[];
+  cellMap: Map<string, CompareCell>;
+  active: Pick | null;
+  activeTag: string | null;
+  onPick: (pick: Pick) => void;
+}) {
+  return (
+    <tr>
+      <th className="party-col" scope="row">
+        <abbr title={party.name}>{party.short_name}</abbr>
+      </th>
+      {items.map((item) => {
+        const cell = cellMap.get(`${party.id}:${item.id}`);
+        const tag = cell?.position_tag ?? "記録がない";
+        const selected = active?.partyId === party.id && active.itemId === item.id;
+        const matched = !selected && activeTag != null && cell?.position_tag === activeTag && active?.itemId === item.id;
+        const className = selected ? "compare-cell is-selected" : matched ? "compare-cell is-match" : "compare-cell";
+        return (
+          <td key={item.id}>
+            <button type="button" className={className} aria-pressed={selected} onClick={() => onPick({ partyId: party.id, itemId: item.id })}>
+              {tag === "明記なし" ? <span className="tag-unstated">明記なし</span> : tag}
+            </button>
+          </td>
+        );
+      })}
+    </tr>
+  );
+}
+
+function DetailBody({
+  party,
+  item,
+  cell,
+  sameTagParties,
+  modelLabels,
+  formUrl,
+}: {
+  party: Party;
+  item: CompareItem;
+  cell: CompareCell | undefined;
+  sameTagParties: Party[];
+  modelLabels: ModelLabelRule[];
+  formUrl: string;
+}) {
+  const tag = cell?.position_tag ?? "記録がない";
+  const sources = cell?.sources ?? [];
+  return (
+    <>
+      <p className="party-heading">{party.name}</p>
+      <p>{item.name}</p>
+      <p>
+        区分: {tag === "明記なし" ? <span className="tag-unstated">明記なし</span> : tag}
+      </p>
+      <p>{cell ? cell.summary : "この項目の記録がありません。"}</p>
+      <h3>根拠</h3>
+      {sources.length === 0 ? (
+        <p>根拠のリンクはありません。</p>
+      ) : (
+        <ul className="sources">
+          {sources.map((source, index) => (
+            <li key={`${source.url}-${index}`}>
+              <a href={source.url}>{source.title || source.url}</a>
+              <p className="source-meta">
+                発行者: {source.publisher}　{source.source_type}　日付: {formatDate(source.published_at)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3>同じ区分の党</h3>
+      {sameTagParties.length === 0 ? (
+        <p>該当なし</p>
+      ) : (
+        <p>
+          {sameTagParties.map((entry, index) => (
+            <span key={entry.id}>
+              {index > 0 ? "、" : null}
+              <abbr title={entry.name}>{entry.short_name}</abbr>
+            </span>
+          ))}
+        </p>
+      )}
+      <h3>確認段階</h3>
+      {cell ? (
+        <>
+          <p>{verificationLabel(cell.status, cell.verifier)}</p>
+          <p className="models">
+            調査: {cell.researcher?.trim() ? describeModel(cell.researcher, modelLabels) : "記録なし"}
+            <br />
+            照合: {describeModel(cell.verifier, modelLabels)}
+            <br />
+            確認日: {formatDate(cell.checked_at)}
+          </p>
+        </>
+      ) : (
+        <p>記録がない</p>
+      )}
+      <p>
+        <Link href={`/items/${item.id}`}>この項目のページ</Link>
+      </p>
+      <p>
+        <Link href={`/parties/${party.id}`}>この党のページ</Link>
+      </p>
+      {formUrl ? (
+        <p>
+          <a href={formUrl}>誤りの報告・項目の追加の提案</a>
+        </p>
+      ) : null}
+    </>
+  );
+}
