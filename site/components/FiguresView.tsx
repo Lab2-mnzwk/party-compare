@@ -1,7 +1,9 @@
 import { formatAmount, formatShare } from "@/lib/labels";
-import type { Donor, Figures } from "@/lib/data";
+import type { Donor, Figures, Source } from "@/lib/data";
+import { originalPages, organizationValueKey } from "@/lib/figures";
+import { OriginalPageLinks } from "@/components/OriginalPageLinks";
 
-type Row = { label: string; amount: number; note?: string };
+type Row = { label: string; amount: number; refKey: string; note?: string };
 
 function MoneyTable({
   caption,
@@ -9,12 +11,16 @@ function MoneyTable({
   unit,
   labelHeading,
   shareTotal,
+  figures,
+  sources,
 }: {
   caption: string;
   rows: Row[];
   unit: string;
   labelHeading: string;
   shareTotal?: number;
+  figures: Figures;
+  sources: Source[];
 }) {
   if (rows.length === 0) {
     return (
@@ -43,7 +49,10 @@ function MoneyTable({
           {rows.map((row, index) => (
             <tr key={`${row.label}-${index}`}>
               <th scope="row">{row.label}</th>
-              <td className="num">{formatAmount(row.amount, unit)}</td>
+              <td className="num">
+                {formatAmount(row.amount, unit)}
+                <OriginalPageLinks pages={originalPages(figures, sources, row.refKey)} />
+              </td>
               {typeof shareTotal === "number" ? (
                 <td className="num">{formatShare(row.amount, shareTotal)}</td>
               ) : null}
@@ -57,26 +66,32 @@ function MoneyTable({
   );
 }
 
-function valueRows(values: Record<string, number> | undefined): Row[] {
+function valueRows(
+  values: Record<string, number> | undefined,
+  refKey: (label: string) => string = (label) => label,
+): Row[] {
   if (!values) return [];
-  return Object.entries(values).map(([label, amount]) => ({ label, amount }));
+  return Object.entries(values).map(([label, amount]) => ({ label, amount, refKey: refKey(label) }));
 }
 
-function donorRows(donors: Donor[] | undefined): Row[] {
+function donorRows(donors: Donor[] | undefined, refPrefix: string): Row[] {
   if (!donors) return [];
   return donors.map((donor) => ({
     label: donor.name,
     amount: donor.amount,
+    refKey: `${refPrefix}.${donor.name}`,
     note: donor.notes,
   }));
 }
 
 export function FiguresView({
   figures,
+  sources,
   positionTag,
   itemId,
 }: {
   figures: Figures;
+  sources: Source[];
   positionTag: string;
   itemId: string;
 }) {
@@ -102,7 +117,10 @@ export function FiguresView({
           <p>支出: 不受給</p>
         </>
       ) : typeof figures.grant_amount === "number" ? (
-        <p>交付額: {formatAmount(figures.grant_amount, unit)}</p>
+        <p>
+          交付額: {formatAmount(figures.grant_amount, unit)}
+          <OriginalPageLinks pages={originalPages(figures, sources, "grant_amount")} />
+        </p>
       ) : null}
 
       {!showAsNotReceived && valueEntries.length > 0 ? (
@@ -112,6 +130,8 @@ export function FiguresView({
           rows={valueRows(values)}
           unit={unit}
           shareTotal={shareTotal}
+          figures={figures}
+          sources={sources}
         />
       ) : null}
 
@@ -121,8 +141,10 @@ export function FiguresView({
               key={group}
               caption={`主な寄附元（${group}）`}
               labelHeading="寄附元"
-              rows={donorRows(donors)}
+              rows={donorRows(donors, `main_donors.${group}`)}
               unit={unit}
+              figures={figures}
+              sources={sources}
             />
           ))
         : null}
@@ -137,16 +159,20 @@ export function FiguresView({
                 <MoneyTable
                   caption="政治資金団体の寄附"
                   labelHeading="項目"
-                  rows={valueRows(org.values)}
+                  rows={valueRows(org.values, organizationValueKey)}
                   unit={unit}
+                  figures={figures}
+                  sources={sources}
                 />
               ) : null}
               {org.main_corporate_donors ? (
                 <MoneyTable
                   caption="政治資金団体への法人その他の団体からの寄附の上位"
                   labelHeading="寄附元"
-                  rows={donorRows(org.main_corporate_donors)}
+                  rows={donorRows(org.main_corporate_donors, "political_funding_organization.main_corporate_donors")}
                   unit={unit}
+                  figures={figures}
+                  sources={sources}
                 />
               ) : null}
             </>

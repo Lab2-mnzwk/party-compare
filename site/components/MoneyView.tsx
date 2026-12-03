@@ -1,8 +1,10 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import { OriginalPageLinks } from "@/components/OriginalPageLinks";
 import { OrderControls, usePartyOrder } from "@/components/partyOrder";
 import type { Party } from "@/lib/data";
+import type { OriginalPage } from "@/lib/figures";
 import {
   INCOME_CATEGORIES,
   categoryShareText,
@@ -17,15 +19,18 @@ import { orderParties } from "@/lib/order";
 
 export type IncomeRecord = {
   values: IncomeValues | null;
+  pages: Record<string, OriginalPage[]>;
   reason: string;
 };
 
 export type DonationRecord = {
   positionTag: string;
   hqAmount: number | null;
+  hqPages: OriginalPage[];
   hqInKind: boolean;
   orgName: string | null;
   orgAmount: number | null;
+  orgPages: OriginalPage[];
   missing: boolean;
 };
 
@@ -161,7 +166,10 @@ export function MoneyView({
                       </th>
                       {INCOME_CATEGORIES.map((category) => (
                         <Fragment key={category.key}>
-                          <td className="num">{yenText(values[category.key])}</td>
+                          <td className="num">
+                            {yenText(values[category.key])}
+                            <OriginalPageLinks pages={income[party.id].pages[category.key]} />
+                          </td>
                           <td className="num">{categoryShareText(party.id, category.key, values)}</td>
                         </Fragment>
                       ))}
@@ -171,6 +179,7 @@ export function MoneyView({
                 })}
               </tbody>
             </table>
+            <p>四捨五入のため、割合の合計が100％にならない場合があります</p>
           </div>
         ) : null}
       </section>
@@ -224,6 +233,7 @@ export function MoneyView({
                               注3
                             </a>
                           ) : null}
+                          <OriginalPageLinks pages={row.hqPages} />
                         </>
                       ) : (
                         "記録なし"
@@ -234,7 +244,10 @@ export function MoneyView({
                         "記録なし"
                       ) : row?.orgName ? (
                         <>
-                          <span className="num">{row.orgAmount != null ? yenText(row.orgAmount) : "記録なし"}</span>
+                          <span className="num">
+                            {row.orgAmount != null ? yenText(row.orgAmount) : "記録なし"}
+                            <OriginalPageLinks pages={row.orgPages} />
+                          </span>
                           <br />
                           {row.orgName}
                         </>

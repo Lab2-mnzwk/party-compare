@@ -201,6 +201,14 @@ h4 { font-size: 1rem; margin: 1rem 0 0.2rem; }
 
 .sources, .check { padding-left: 1.2rem; }
 
+.original-pages {
+  display: inline-flex;
+  gap: 0.4em;
+  margin-inline-start: 0.5em;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
 .source-meta { margin: 0.15rem 0 0.6rem; color: var(--muted); }
 
 .table-scroll { overflow-x: auto; margin: 0.6rem 0 1rem; }

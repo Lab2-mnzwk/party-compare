@@ -11,7 +11,7 @@ export function CellDetail({ cell, modelLabels }: { cell: Cell; modelLabels: Mod
     <>
       <p>{cell.summary}</p>
       {showFigures && cell.figures ? (
-        <FiguresView figures={cell.figures} positionTag={cell.position_tag} itemId={cell.item} />
+        <FiguresView figures={cell.figures} sources={sources} positionTag={cell.position_tag} itemId={cell.item} />
       ) : null}
       <h4>根拠</h4>
       {sources.length === 0 ? (

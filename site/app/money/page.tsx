@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { MoneyView, type DonationRecord, type IncomeRecord } from "@/components/MoneyView";
 import { loadCells, loadPartiesFile, loadPartyReadings, type Cell } from "@/lib/data";
-import { readIncomeValues } from "@/lib/money";
+import { originalPages, organizationValueKey } from "@/lib/figures";
+import { INCOME_CATEGORIES, readIncomeValues } from "@/lib/money";
 import "./money.css";
 
 const description = "令和7年分の収入の割合と、企業・団体献金の主張と実態を並べる。";
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
 function incomeRecord(cell: Cell | undefined): IncomeRecord {
   return {
     values: readIncomeValues(cell?.figures?.values),
+    pages: Object.fromEntries(INCOME_CATEGORIES.map(({ key }) => [
+      key, originalPages(cell?.figures, cell?.sources ?? [], key),
+    ])),
     reason: cell?.summary?.trim() || "この項目の記録がありません。",
   };
 }
@@ -37,9 +41,11 @@ function donationRecord(cell: Cell | undefined, positionTag: string): DonationRe
   return {
     positionTag,
     hqAmount: hasHq ? hq : null,
+    hqPages: originalPages(figures, cell?.sources ?? [], CORPORATE_KEY),
     hqInKind: hasHq && donors.some((donor) => (donor.notes ?? "").includes("無償提供")),
     orgName: !hasHq || !namedOrg ? null : orgName,
     orgAmount: !hasHq || !namedOrg || typeof orgAmount !== "number" ? null : orgAmount,
+    orgPages: originalPages(figures, cell?.sources ?? [], organizationValueKey(CORPORATE_KEY)),
     missing: !hasHq,
   };
 }

@@ -61,6 +61,12 @@ export type Donor = {
   notes?: string;
 };
 
+export type PageRef = {
+  source: number;
+  page: number;
+  pages?: number[];
+};
+
 export type Figures = {
   year?: number;
   basis?: string;
@@ -68,6 +74,7 @@ export type Figures = {
   values?: Record<string, number>;
   grant_amount?: number | null;
   main_donors?: Record<string, Donor[]>;
+  page_refs?: Record<string, PageRef>;
   political_funding_organization?: {
     name?: string;
     values?: Record<string, number>;
