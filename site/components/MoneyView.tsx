@@ -53,7 +53,7 @@ export function MoneyView({
 }) {
   const { order, seed, choose } = usePartyOrder();
   const query = orderQuery(order, seed);
-  const [tableOpen, setTableOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"chart" | "table">("chart");
   const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
   const ordered = [...sorted.main, ...sorted.reference];
   const withIncome = ordered.filter((party) => income[party.id]?.values);
@@ -69,68 +69,60 @@ export function MoneyView({
 
       <section id="income">
         <h2>1. 本部の収入の内訳</h2>
-        <ul className="money-legend">
-          {INCOME_CATEGORIES.map((category) => (
-            <li key={category.key}>
-              <span className="money-swatch" style={{ background: category.color }} aria-hidden="true" />
-              {category.key}
-            </li>
-          ))}
-        </ul>
-        <p>右の数値は、政党交付金の割合と収入の合計です。</p>
-        {withIncome.map((party) => {
-          const values = income[party.id].values;
-          if (!values) return null;
-          const total = incomeTotal(values);
-          return (
-            <div className="money-row" key={party.id}>
-              <div>
-                <ShortLabel name={party.name} shortName={party.short_name} />
-              </div>
-              <div className="money-bar" role="img" aria-label={incomeAriaLabel(party.name, party.id, values)}>
-                {INCOME_CATEGORIES.map((category) => {
-                  const amount = values[category.key];
-                  if (amount <= 0) return null;
-                  return (
-                    <span
-                      key={category.key}
-                      style={{ width: `${(amount / total) * 100}%`, background: category.color }}
-                      title={`${category.key} ${categoryShareText(party.id, category.key, values)}`}
-                    />
-                  );
-                })}
-              </div>
-              <div className="money-aside">
-                <span>{`交付金 ${grantAside(party.id, values)}（計 ${okuText(total)}）`}</span>
-              </div>
-            </div>
-          );
-        })}
-
-        {withoutIncome.length > 0 ? (
-          <>
-            <h3>記録なし</h3>
-            <ul>
-              {withoutIncome.map((party) => (
-                <li key={party.id}>
-                  <ShortLabel name={party.name} shortName={party.short_name} />：{income[party.id]?.reason || "記録なし"}
+        <div className="money-income-head">
+          <div className="order-buttons" role="group" aria-label="本部の収入の表示形式">
+            <button type="button" aria-pressed={viewMode === "chart"} onClick={() => setViewMode("chart")}>
+              グラフ
+            </button>
+            <button type="button" aria-pressed={viewMode === "table"} onClick={() => setViewMode("table")}>
+              数値表
+            </button>
+          </div>
+          {viewMode === "chart" ? (
+            <ul className="money-legend">
+              {INCOME_CATEGORIES.map((category) => (
+                <li key={category.key}>
+                  <span className="money-swatch" style={{ background: category.color }} aria-hidden="true" />
+                  {category.key}
                 </li>
               ))}
             </ul>
+          ) : null}
+        </div>
+
+        {viewMode === "chart" ? (
+          <>
+            <p>数値は、政党交付金の割合と収入の合計です。</p>
+            {withIncome.map((party) => {
+              const values = income[party.id].values;
+              if (!values) return null;
+              const total = incomeTotal(values);
+              return (
+                <div className="money-row" key={party.id}>
+                  <div className="money-party">
+                    <ShortLabel name={party.name} shortName={party.short_name} />
+                  </div>
+                  <div className="money-bar" role="img" aria-label={incomeAriaLabel(party.name, party.id, values)}>
+                    {INCOME_CATEGORIES.map((category) => {
+                      const amount = values[category.key];
+                      if (amount <= 0) return null;
+                      return (
+                        <span
+                          key={category.key}
+                          style={{ width: `${(amount / total) * 100}%`, background: category.color }}
+                          title={`${category.key} ${categoryShareText(party.id, category.key, values)}`}
+                        />
+                      );
+                    })}
+                  </div>
+                  <div className="money-aside">
+                    <span>{`交付金 ${grantAside(party.id, values)}（計 ${okuText(total)}）`}</span>
+                  </div>
+                </div>
+              );
+            })}
           </>
-        ) : null}
-
-        <p>
-          「その他」は、本年の収入額から政党交付金、企業団体献金、党費、機関紙等事業収入、個人寄付を差し引いた額です。政治団体からの寄附（自由民主党では、党の政治資金団体からの寄附）などを含みます。
-        </p>
-        <p>割合は、6区分の合計を100％として、小数点以下1桁に四捨五入しています。</p>
-
-        <p>
-          <button type="button" aria-expanded={tableOpen} onClick={() => setTableOpen((open) => !open)}>
-            数値を表で見る
-          </button>
-        </p>
-        {tableOpen ? (
+        ) : (
           <>
             <p className="money-caption">本部の収入の内訳。金額の単位は円。</p>
             <div className="money-scroll">
@@ -176,12 +168,30 @@ export function MoneyView({
             </div>
             <p>四捨五入のため、割合の合計が100％にならない場合があります。</p>
           </>
+        )}
+
+        {withoutIncome.length > 0 ? (
+          <>
+            <h3>記録なし</h3>
+            <ul>
+              {withoutIncome.map((party) => (
+                <li key={party.id}>
+                  <ShortLabel name={party.name} shortName={party.short_name} />：{income[party.id]?.reason || "記録なし"}
+                </li>
+              ))}
+            </ul>
+          </>
         ) : null}
+
+        <p>
+          「その他」は、本年の収入額から政党交付金、企業団体献金、党費、機関紙等事業収入、個人寄付を差し引いた額です。政治団体からの寄附（自由民主党では、党の政治資金団体からの寄附）などを含みます。
+        </p>
+        <p>割合は、6区分の合計を100％として、小数点以下1桁に四捨五入しています。</p>
       </section>
 
       <section id="donations">
         <h2>2. 企業・団体献金：主張と実態</h2>
-        <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額。</p>
+        <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額（政党支部が受けた分は除く）。</p>
         <div className="money-scroll">
           <table className="money-table">
             <thead>

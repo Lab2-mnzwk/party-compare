@@ -1,12 +1,12 @@
 import { formatAmount, formatShare } from "@/lib/labels";
 
 export const INCOME_CATEGORIES = [
-  { key: "政党交付金", color: "#2F5D8A" },
-  { key: "企業団体献金", color: "#B35A12" },
-  { key: "党費", color: "#8DB4DA" },
-  { key: "機関紙等事業収入", color: "#4F565E" },
-  { key: "個人寄付", color: "#E8A04C" },
-  { key: "その他", color: "#C3C7CC" },
+  { key: "政党交付金", color: "var(--money-grant)" },
+  { key: "企業団体献金", color: "var(--money-corporate)" },
+  { key: "党費", color: "var(--money-dues)" },
+  { key: "機関紙等事業収入", color: "var(--money-business)" },
+  { key: "個人寄付", color: "var(--money-individual)" },
+  { key: "その他", color: "var(--money-other)" },
 ] as const;
 
 export type IncomeKey = (typeof INCOME_CATEGORIES)[number]["key"];

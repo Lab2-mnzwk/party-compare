@@ -1,3 +1,23 @@
+:root {
+  --money-grant: #1F4970;
+  --money-corporate: #E6B35A;
+  --money-dues: #6A89A7;
+  --money-business: #38414A;
+  --money-individual: #C4833B;
+  --money-other: #CCD1D7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --money-grant: #32608C;
+    --money-corporate: #EDBE6A;
+    --money-dues: #7B9AB8;
+    --money-business: #46505B;
+    --money-individual: #CF8E46;
+    --money-other: #CFD4DA;
+  }
+}
+
 body:has(.money-page) .wrap {
   max-width: 72rem;
 }
@@ -7,11 +27,19 @@ body:has(.money-page) .wrap {
   scroll-margin-top: 0.75rem;
 }
 
+.money-income-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0.4rem 0 0.85rem;
+}
+
 .money-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
-  margin: 0.4rem 0 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -31,10 +59,14 @@ body:has(.money-page) .wrap {
 
 .money-row {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) auto;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 14rem;
   gap: 0.35rem 0.75rem;
   align-items: center;
   margin: 0.45rem 0;
+}
+
+.money-party {
+  white-space: nowrap;
 }
 
 .money-bar {
@@ -49,6 +81,10 @@ body:has(.money-page) .wrap {
 .money-bar span {
   display: block;
   height: 100%;
+}
+
+.money-bar span + span {
+  box-shadow: inset 1px 0 0 var(--surface);
 }
 
 .money-aside {
