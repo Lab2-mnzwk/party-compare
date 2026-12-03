@@ -41,6 +41,7 @@ export type Item = {
   id: string;
   category: string;
   name: string;
+  short_name: string;
   description: string;
   source_type: string;
   priority: number;

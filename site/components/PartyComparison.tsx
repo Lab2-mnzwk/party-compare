@@ -157,7 +157,7 @@ export function PartyComparison({
                           href={`#party-${party.id}`}
                           onClick={() => openParty(party.id)}
                         >
-                          {party.short_name}
+                          <abbr title={party.name}>{party.short_name}</abbr>
                         </a>
                       </span>
                     ))}

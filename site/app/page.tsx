@@ -21,7 +21,9 @@ export default function HomePage() {
             <ul>
               {group.items.map((item) => (
                 <li key={item.id}>
-                  <OrderAwareLink href={`/items/${item.id}`}>{item.name}</OrderAwareLink>
+                  <OrderAwareLink href={`/items/${item.id}`}>
+                    <abbr title={item.name}>{item.short_name}</abbr>
+                  </OrderAwareLink>
                   {item.id === "D03" ? "（準備中）" : null}
                 </li>
               ))}

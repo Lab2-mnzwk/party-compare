@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { loadPartiesFile, reportFormUrl } from "@/lib/data";
+import { loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
+import { orderParties } from "@/lib/order";
 
 export const metadata: Metadata = {
   title: "このサイトについて",
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const formUrl = reportFormUrl();
   const partiesFile = loadPartiesFile();
+  const items = loadItemsFile().items;
+  const ordered = orderParties(partiesFile.parties, loadPartyReadings(), "yomi", 0);
+  const parties = [...ordered.main, ...ordered.reference];
   const shugiin = partiesFile.diet_sources.shugiin;
   const sangiin = partiesFile.diet_sources.sangiin;
 
@@ -47,6 +51,55 @@ export default function AboutPage() {
           </li>
           <li>ランダム：選んだときに並べ替える。並びの種を URL に残すので、同じリンクでは同じ順になる。</li>
         </ul>
+      </section>
+
+      <section>
+        <h2>略称と正式名称</h2>
+        <p>
+          見出しは正式名称を使う。一覧など狭い場所は略称を使い、PCでマウスを重ねると正式名称が出る。
+        </p>
+        <div className="table-scroll">
+          <table>
+            <caption>党</caption>
+            <thead>
+              <tr>
+                <th>略称</th>
+                <th>正式名称</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parties.map((party) => (
+                <tr key={party.id}>
+                  <td>
+                    <abbr title={party.name}>{party.short_name}</abbr>
+                  </td>
+                  <td>{party.name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="table-scroll">
+          <table>
+            <caption>項目</caption>
+            <thead>
+              <tr>
+                <th>略称</th>
+                <th>正式名称</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={item.id}>
+                  <td>
+                    <abbr title={item.name}>{item.short_name}</abbr>
+                  </td>
+                  <td>{item.name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
