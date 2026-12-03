@@ -34,7 +34,7 @@ function writeEntryParam(next: EntryId) {
 
 const MONEY_LINKS = [
   { id: "D01", label: "収入の内訳（グラフ）", href: (query: string) => `/money${query}#income` },
-  { id: "D02b", label: "企業・団体献金の主張と実態", href: (query: string) => `/money${query}#donations` },
+  { id: "D02b", label: "企業・団体献金の主張と記録", href: (query: string) => `/money${query}#donations` },
   { id: "D04", label: null, href: (query: string) => `/items/D04${query}` },
 ];
 

@@ -5,7 +5,7 @@ import { originalPages, organizationValueKey } from "@/lib/figures";
 import { INCOME_CATEGORIES, readIncomeValues } from "@/lib/money";
 import "./money.css";
 
-const description = "令和7年分の収入の割合と、企業・団体献金の主張と実態を並べる。";
+const description = "令和7年分の収入の割合と、企業・団体献金の主張と記録を並べています。";
 const CORPORATE_KEY = "法人その他の団体からの寄附";
 const CORPORATE_DONORS = "法人その他の団体";
 

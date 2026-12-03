@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function SourceTypeText({ text }: { text: string }) {
-  const parts = text.split(/(主張|実態)/);
+  const parts = text.split(/(主張|記録)/);
   return (
     <>
       {parts.map((part, index) =>
-        part === "主張" || part === "実態" ? (
+        part === "主張" || part === "記録" ? (
           <Link key={`${part}-${index}`} href="/about#source-types">
             {part}
           </Link>

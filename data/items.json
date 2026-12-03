@@ -18,7 +18,7 @@
         "社会民主主義",
         "社会主義・共産主義",
         "改革・成長重視",
-        "独自表現",
+        "その他",
         "明記なし"
       ]
     },
@@ -162,7 +162,7 @@
       "name": "政党助成金",
       "short_name": "政党助成金",
       "description": "制度への賛否、自党が受け取っているか",
-      "source_type": "主張＋実態",
+      "source_type": "主張＋記録",
       "priority": 1,
       "has_figures": false,
       "position_tags": [
@@ -291,11 +291,11 @@
     },
     {
       "id": "D01",
-      "category": "金と利権（実態）",
+      "category": "金と利権（記録）",
       "name": "収入の内訳",
       "short_name": "収入の内訳",
       "description": "政党本部の収入に占める政党助成金・企業団体献金・党費・機関紙等事業収入・個人寄付の割合",
-      "source_type": "実態",
+      "source_type": "記録",
       "priority": 1,
       "has_figures": true,
       "position_tags": [
@@ -308,7 +308,7 @@
     },
     {
       "id": "D02a",
-      "category": "金と利権（実態）",
+      "category": "金と利権（記録）",
       "name": "党が公表する支持・推薦団体",
       "short_name": "党が公表する支持・推薦団体",
       "description": "党が公表する支持・推薦団体と、組織に依存しない旨の表明",
@@ -323,11 +323,11 @@
     },
     {
       "id": "D02b",
-      "category": "金と利権（実態）",
+      "category": "金と利権（記録）",
       "name": "本部への主な寄附元",
       "short_name": "本部への主な寄附元",
       "description": "令和7年分の政党本部収支報告書に基づく法人・政治団体からの寄附の上位と金額",
-      "source_type": "実態",
+      "source_type": "記録",
       "priority": 2,
       "has_figures": true,
       "position_tags": [
@@ -338,11 +338,11 @@
     },
     {
       "id": "D03",
-      "category": "金と利権（実態）",
+      "category": "金と利権（記録）",
       "name": "業界別の献金",
       "short_name": "業界別の献金",
       "description": "業界ごとの献金額",
-      "source_type": "実態",
+      "source_type": "記録",
       "priority": 3,
       "has_figures": true,
       "position_tags": [
@@ -354,11 +354,11 @@
     },
     {
       "id": "D04",
-      "category": "金と利権（実態）",
+      "category": "金と利権（記録）",
       "name": "政党交付金の使い道",
       "short_name": "政党交付金の使い道",
       "description": "令和7年分の政党交付金の交付額と、同年分の使途等報告書に基づく支出の内訳",
-      "source_type": "実態",
+      "source_type": "記録",
       "priority": 2,
       "has_figures": true,
       "position_tags": [

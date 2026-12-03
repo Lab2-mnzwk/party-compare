@@ -19,7 +19,8 @@
   "modelLabels": {
     "cursor:grok-4.7-high-fast": "Grok 4.7（xAI）",
     "codex:gpt-6": "GPT-6 Sol（OpenAI）",
-    "antigravity:gemini": "Gemini Neon（Google）",
-    "claude-sonnet": "Claude Sonnet 5.5（Anthropic）"
+    "antigravity:gemini": "Gemini 4 Neon（Google）",
+    "claude-sonnet": "Claude Sonnet 5.5（Anthropic）",
+    "claude-opus": "Claude Opus 5.5（Anthropic）"
   }
 }

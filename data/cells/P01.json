@@ -95,7 +95,7 @@
     "party": "komei",
     "item": "P01",
     "summary": "生命・生活・生存を最大に尊重する人間主義を綱領の柱とし、生活者を優先する成熟した文化・福祉国家を国内の社会像にしている。",
-    "position_tag": "独自表現",
+    "position_tag": "その他",
     "sources": [
       {
         "url": "https://www.komei.or.jp/about/platform/",
@@ -145,7 +145,7 @@
     "party": "sanseito",
     "item": "P01",
     "summary": "国益を守り世界に大調和を生むことを理念とし、天皇を中心にまとまる平和な国と、伝統に基づく調和社会を綱領に掲げている。",
-    "position_tag": "独自表現",
+    "position_tag": "その他",
     "sources": [
       {
         "url": "https://sanseito.jp/about/",
@@ -168,7 +168,7 @@
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
-    "notes": "理念・綱領の制定日はページ上で確認できなかった。党規約の附則は令和8年3月8日。綱領に「保守」という語はなく、国益・天皇・伝統・調和社会という表現のため独自表現とした。"
+    "notes": "理念・綱領の制定日はページ上で確認できなかった。党規約の附則は令和8年3月8日。綱領に「保守」という語はなく、国益・天皇・伝統・調和社会という表現のためその他とした。"
   },
   {
     "party": "jcp",
@@ -203,7 +203,7 @@
     "party": "inochi",
     "item": "P01",
     "summary": "生活の不安と人間の尊厳を守る政治を使命とし、生きているだけで価値があり、何度でもやり直せる社会の構築を掲げている。",
-    "position_tag": "独自表現",
+    "position_tag": "その他",
     "sources": [
       {
         "url": "https://inochinoto.jp/determination/",
@@ -253,7 +253,7 @@
     "party": "mirai",
     "item": "P01",
     "summary": "テクノロジーで政治を変え、未来は明るいと信じられる国と、変化に対応できるしなやかな社会づくりを綱領（ビジョン・ミッション）に掲げている。",
-    "position_tag": "独自表現",
+    "position_tag": "その他",
     "sources": [
       {
         "url": "https://team-mir.ai/about",
@@ -276,7 +276,7 @@
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
-    "notes": "https://team-mir.ai/about 内に「チームみらい綱領」（Where we stand / Vision / Mission）が掲載されている。保守・中道・リベラル等の自己規定語は確認できなかったため独自表現とした。"
+    "notes": "https://team-mir.ai/about 内に「チームみらい綱領」（Where we stand / Vision / Mission）が掲載されている。保守・中道・リベラル等の自己規定語は確認できなかったためその他とした。"
   },
   {
     "party": "hoshu",
@@ -340,7 +340,7 @@
     "party": "genzei",
     "item": "P01",
     "summary": "日本独立・日本再興・日本救出を根幹の理念とし、国民一人ひとりの真の幸福を実現する政治を目指すと公式サイトに記している。",
-    "position_tag": "独自表現",
+    "position_tag": "その他",
     "sources": [
       {
         "url": "http://genzeiyukoku.jp/",
@@ -355,6 +355,6 @@
     "checked_at": "2026-12-01",
     "researcher": "cursor:grok-4.7-high-fast",
     "verifier": "antigravity:gemini",
-    "notes": "綱領という名称の別ページはなく、公式サイトの単一ページにある理念表明。左右の区分語はないため独自表現とした。制定日は確認できなかった。"
+    "notes": "綱領という名称の別ページはなく、公式サイトの単一ページにある理念表明。左右の区分語はないためその他とした。制定日は確認できなかった。"
   }
 ]

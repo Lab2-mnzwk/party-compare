@@ -190,7 +190,7 @@ export function MoneyView({
       </section>
 
       <section id="donations">
-        <h2>2. 企業・団体献金：主張と実態</h2>
+        <h2>2. 企業・団体献金：主張と記録</h2>
         <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額です（政党支部が受けた分は除きます）。</p>
         <div className="money-scroll">
           <table className="money-table">
