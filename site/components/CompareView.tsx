@@ -443,8 +443,10 @@ function DetailBody({
           </p>
         </>
       ) : (
-        <p>区分: {missingCellLabel(item.id)}</p>
-        <p>確認: {missingVerificationLabel(item.id)}</p>
+        <>
+          <p>区分: {missingCellLabel(item.id)}</p>
+          <p>確認: {missingVerificationLabel(item.id)}</p>
+        </>
       )}
       <p>
         <Link href={`/items/${item.id}`}>この項目のページ</Link>
