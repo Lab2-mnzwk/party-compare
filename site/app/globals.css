@@ -146,16 +146,26 @@ button {
   padding: 0.35rem 0.7rem;
 }
 
-.theme-switch button[aria-pressed="true"],
-.order-buttons button[aria-pressed="true"],
 .entry-tabs button[aria-selected="true"] {
   font-weight: 700;
   text-decoration: underline;
 }
 
-.theme-switch button[aria-pressed="true"] {
+.theme-switch button[aria-pressed="true"],
+.order-buttons button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--on-accent);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.theme-switch button[aria-pressed="true"]::before,
+.order-buttons button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+button abbr {
+  text-decoration: none;
 }
 
 .wrap {
