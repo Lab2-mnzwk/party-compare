@@ -1,8 +1,9 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { OriginalPageLinks } from "@/components/OriginalPageLinks";
-import { OrderControls, usePartyOrder } from "@/components/partyOrder";
+import { OrderControls, orderQuery, usePartyOrder } from "@/components/partyOrder";
 import { ShortLabel } from "@/components/ShortLabel";
 import type { Party } from "@/lib/data";
 import type { OriginalPage } from "@/lib/figures";
@@ -51,6 +52,7 @@ export function MoneyView({
   sangiinAsOf: string;
 }) {
   const { order, seed, choose } = usePartyOrder();
+  const query = orderQuery(order, seed);
   const [tableOpen, setTableOpen] = useState(false);
   const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
   const ordered = [...sorted.main, ...sorted.reference];
@@ -75,6 +77,7 @@ export function MoneyView({
             </li>
           ))}
         </ul>
+        <p>右の数値は、政党交付金の割合と収入の合計です。</p>
         {withIncome.map((party) => {
           const values = income[party.id].values;
           if (!values) return null;
@@ -98,8 +101,7 @@ export function MoneyView({
                 })}
               </div>
               <div className="money-aside">
-                <span>{grantAside(party.id, values)}</span>
-                <span>{okuText(total)}</span>
+                <span>{`交付金 ${grantAside(party.id, values)}（計 ${okuText(total)}）`}</span>
               </div>
             </div>
           );
@@ -129,74 +131,66 @@ export function MoneyView({
           </button>
         </p>
         {tableOpen ? (
-          <div className="money-scroll">
-            <table className="money-table">
-              <caption>本部の収入の内訳。金額の単位は円。</caption>
-              <thead>
-                <tr>
-                  <th className="party-col" scope="col" rowSpan={2}>
-                    党
-                  </th>
-                  {INCOME_CATEGORIES.map((category) => (
-                    <th key={category.key} scope="col" colSpan={2}>
-                      {category.key}
+          <>
+            <p className="money-caption">本部の収入の内訳。金額の単位は円。</p>
+            <div className="money-scroll">
+              <table className="money-table">
+                <thead>
+                  <tr>
+                    <th className="party-col" scope="col">
+                      党
                     </th>
-                  ))}
-                  <th scope="col" rowSpan={2}>
-                    合計
-                  </th>
-                </tr>
-                <tr>
-                  {INCOME_CATEGORIES.map((category) => (
-                    <Fragment key={category.key}>
-                      <th scope="col">金額</th>
-                      <th scope="col">割合</th>
-                    </Fragment>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {withIncome.map((party) => {
-                  const values = income[party.id].values;
-                  if (!values) return null;
-                  const total = incomeTotal(values);
-                  return (
-                    <tr key={party.id}>
-                      <th className="party-col" scope="row">
-                        <ShortLabel name={party.name} shortName={party.short_name} />
+                    {INCOME_CATEGORIES.map((category) => (
+                      <th key={category.key} scope="col">
+                        {category.key}
                       </th>
-                      {INCOME_CATEGORIES.map((category) => (
-                        <Fragment key={category.key}>
-                          <td className="num">
-                            {yenText(values[category.key])}
-                            <OriginalPageLinks pages={income[party.id].pages[category.key]} />
+                    ))}
+                    <th scope="col">合計</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {withIncome.map((party) => {
+                    const values = income[party.id].values;
+                    if (!values) return null;
+                    const total = incomeTotal(values);
+                    return (
+                      <tr key={party.id}>
+                        <th className="party-col" scope="row">
+                          <ShortLabel name={party.name} shortName={party.short_name} />
+                        </th>
+                        {INCOME_CATEGORIES.map((category) => (
+                          <td key={category.key} className="money-pair">
+                            <span>
+                              {yenText(values[category.key])}
+                              <OriginalPageLinks pages={income[party.id].pages[category.key]} />
+                            </span>
+                            <span className="money-share">{categoryShareText(party.id, category.key, values)}</span>
                           </td>
-                          <td className="num">{categoryShareText(party.id, category.key, values)}</td>
-                        </Fragment>
-                      ))}
-                      <td className="num">{yenText(total)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                        ))}
+                        <td className="num">{yenText(total)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
             <p>四捨五入のため、割合の合計が100％にならない場合があります。</p>
-          </div>
+          </>
         ) : null}
       </section>
 
       <section id="donations">
         <h2>2. 企業・団体献金：主張と実態</h2>
+        <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額。</p>
         <div className="money-scroll">
           <table className="money-table">
-            <caption>企業・団体献金の主張と、本部および党の政治資金団体が受けた額。</caption>
             <thead>
               <tr>
                 <th className="party-col" scope="col">
                   党
                 </th>
                 <th scope="col">
-                  主張
+                  <Link href={`/items/M01${query}`}>主張</Link>
                   <a className="note-mark" href="#money-note-1">
                     注1
                   </a>
@@ -222,7 +216,9 @@ export function MoneyView({
                 return (
                   <tr key={party.id}>
                     <th className="party-col" scope="row">
-                      <ShortLabel name={party.name} shortName={party.short_name} />
+                      <Link href={`/parties/${party.id}${query}`}>
+                        <ShortLabel name={party.name} shortName={party.short_name} />
+                      </Link>
                     </th>
                     <td className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</td>
                     <td className="num">
