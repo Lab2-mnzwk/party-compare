@@ -40,6 +40,7 @@ export default function ComparePage() {
         publisher: source.publisher,
         source_type: source.source_type,
         published_at: source.published_at,
+        excerpt: source.excerpt,
       })),
       status: cell.status,
       checked_at: cell.checked_at,

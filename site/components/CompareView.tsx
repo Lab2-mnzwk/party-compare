@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { OrderControls } from "@/components/partyOrder";
+import { ShortLabel } from "@/components/ShortLabel";
+import { VerificationMark } from "@/components/VerificationMark";
 import type { ModelLabelRule, Party } from "@/lib/data";
 import {
   defaultCompareQuery,
@@ -10,7 +12,6 @@ import {
   writeCompareSearch,
   type CompareQueryState,
 } from "@/lib/compareQuery";
-import { ShortLabel } from "@/components/ShortLabel";
 import { describeModel, formatDate, missingCellLabel, missingVerificationLabel, verificationLabel } from "@/lib/labels";
 import { orderParties, type OrderMode } from "@/lib/order";
 
@@ -33,6 +34,7 @@ type CompareSource = {
   publisher: string;
   source_type: string;
   published_at: string | null;
+  excerpt?: string;
 };
 
 type CompareCell = {
@@ -152,12 +154,29 @@ export function CompareView({
     activeItem && activeCell
       ? visible.filter((party) => cellMap.get(`${party.id}:${activeItem.id}`)?.position_tag === activeCell.position_tag)
       : [];
+  const detailOpen = activeParty != null && activeItem != null;
+
+  useEffect(() => {
+    if (!detailOpen) return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("compare-detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [detailOpen, activePick]);
 
   return (
     <div className="compare-page">
       <h1>比較表</h1>
-      <div className="compare-layout">
-        <div className="compare-controls">
+      <div className={detailOpen ? "compare-layout has-detail" : "compare-layout"}>
+        <details className="compare-filters">
+          <summary className="compare-filter-summary">
+            表示する項目・党を選ぶ
+            <span className="compare-filter-count">
+              {query.category}、項目 {shownItems.length}件、党 {visible.length}件
+            </span>
+          </summary>
+          <div className="compare-controls">
           <fieldset className="order-switch">
             <legend>分野</legend>
             <div className="order-buttons">
@@ -216,11 +235,12 @@ export function CompareView({
           </fieldset>
 
           <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
-        </div>
+          </div>
+        </details>
 
-        <div className="compare-table-column">
+        <div className="compare-table-column" id="compare-table">
           {shownItems.length >= 4 && visible.length > 0 ? (
-            <p className="compare-narrow-hint">表示する項目を2〜3つに絞ると横スクロールが減り、読みやすくなります。</p>
+            <p className="compare-narrow-hint">表示する項目を2〜3つに絞ると、横のスクロールが減って読みやすくなります。</p>
           ) : null}
           {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
           {visible.length === 0 ? <p>表示する党がありません。</p> : null}
@@ -277,9 +297,9 @@ export function CompareView({
           ) : null}
         </div>
 
-        <aside className="compare-detail" aria-live="polite">
-          <h2>詳細</h2>
-          {activeParty && activeItem ? (
+        {detailOpen && activeParty && activeItem ? (
+          <aside id="compare-detail" className="compare-detail" aria-live="polite">
+            <h2>詳細</h2>
             <DetailBody
               party={activeParty}
               item={activeItem}
@@ -288,10 +308,17 @@ export function CompareView({
               modelLabels={modelLabels}
               formUrl={formUrl}
             />
-          ) : (
-            <p>マスを選ぶと、要約と根拠を表示します。</p>
-          )}
-        </aside>
+            <p>
+              <button
+                type="button"
+                className="compare-back"
+                onClick={() => document.getElementById("compare-table")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              >
+                表に戻る
+              </button>
+            </p>
+          </aside>
+        ) : null}
 
         <p className="compare-note">
           区分は党の公約・政策集などに基づく分類です。区分だけで判断せず、要約と根拠もあわせてご覧ください。「明記なし」は、確認した資料に該当する記述が見当たらなかったという意味です。
@@ -356,6 +383,12 @@ function DetailBody({
 }) {
   const tag = cell?.position_tag;
   const sources = cell?.sources ?? [];
+  const repeated = new Set<string>();
+  const counts = new Map<string, number>();
+  for (const source of sources) counts.set(source.url, (counts.get(source.url) ?? 0) + 1);
+  for (const [url, count] of counts) {
+    if (count > 1) repeated.add(url);
+  }
   return (
     <>
       <p className="party-heading">{party.name}</p>
@@ -377,6 +410,9 @@ function DetailBody({
                   <p className="source-meta">
                     発行者: {source.publisher}　{source.source_type}　日付: {formatDate(source.published_at)}
                   </p>
+                  {repeated.has(source.url) ? (
+                    <p className="source-excerpt">抜粋: {source.excerpt?.trim() ? source.excerpt : "抜粋の記載なし"}</p>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -395,7 +431,9 @@ function DetailBody({
             </p>
           )}
           <h3>確認段階</h3>
-          <p>{verificationLabel(cell.status, cell.verifier)}</p>
+          <p>
+            <VerificationMark label={verificationLabel(cell.status, cell.verifier)} />
+          </p>
           <p className="models">
             調査: {cell.researcher?.trim() ? describeModel(cell.researcher, modelLabels) : "記録なし"}
             <br />
