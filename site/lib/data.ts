@@ -99,6 +99,7 @@ export type Cell = {
 
 export type SiteConfig = {
   reportFormUrl?: string;
+  partyReadings?: Record<string, string>;
 };
 
 function readJson<T>(file: string): T {
@@ -125,6 +126,10 @@ export function reportFormUrl(): string {
   return (loadConfig().reportFormUrl ?? "").trim();
 }
 
+export function loadPartyReadings(): Record<string, string> {
+  return loadConfig().partyReadings ?? {};
+}
+
 export function loadCells(itemId: string): Cell[] | null {
   if (!/^[A-Za-z0-9]+$/.test(itemId)) return null;
   const file = path.join(dataDir, "cells", `${itemId}.json`);
@@ -146,21 +151,6 @@ export function groupItems(items: Item[]): { category: string; items: Item[] }[]
 }
 
 const MAIN_CATEGORY = "国政政党";
-
-export function hasDisplayableFigures(figures: Figures | null | undefined): boolean {
-  if (!figures) return false;
-  if (figures.values && Object.keys(figures.values).length > 0) return true;
-  if (typeof figures.grant_amount === "number") return true;
-  if (figures.main_donors) {
-    for (const donors of Object.values(figures.main_donors)) {
-      if (donors.length > 0) return true;
-    }
-  }
-  const org = figures.political_funding_organization;
-  if (org?.values && Object.keys(org.values).length > 0) return true;
-  if (org?.main_corporate_donors && org.main_corporate_donors.length > 0) return true;
-  return false;
-}
 
 export function splitParties(parties: Party[]): { main: Party[]; reference: Party[] } {
   return {

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PartyBlock } from "@/components/PartyBlock";
-import { loadCells, loadItemNotes, loadItemsFile, loadPartiesFile, reportFormUrl, splitParties, type Cell } from "@/lib/data";
+import { OrderAwareLink } from "@/components/OrderAwareLink";
+import { PartyComparison } from "@/components/PartyComparison";
+import { loadCells, loadItemNotes, loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -34,7 +34,7 @@ export default async function ItemPage({ params }: Props) {
     return (
       <>
         <p>
-          <Link href="/">項目の一覧へ</Link>
+          <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
         </p>
         <h1>{item.name}</h1>
         <p>何を比べるか: {item.description}</p>
@@ -44,19 +44,14 @@ export default async function ItemPage({ params }: Props) {
   }
 
   const partiesFile = loadPartiesFile();
-  const { main, reference } = splitParties(partiesFile.parties);
-  const cells = loadCells(item.id);
-  const byParty = new Map<string, Cell>();
-  for (const cell of cells ?? []) {
-    if (!byParty.has(cell.party)) byParty.set(cell.party, cell);
-  }
+  const cells = loadCells(item.id) ?? [];
   const note = (loadItemNotes()[item.id] ?? "").trim();
   const formUrl = reportFormUrl();
 
   return (
     <>
       <p>
-        <Link href="/">項目の一覧へ</Link>
+        <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
       </p>
       <h1>{item.name}</h1>
       <p>何を比べるか: {item.description}</p>
@@ -78,20 +73,13 @@ export default async function ItemPage({ params }: Props) {
         </aside>
       ) : null}
 
-      <section>
-        <h2>本表</h2>
-        {main.map((party) => (
-          <PartyBlock key={party.id} party={party} cell={byParty.get(party.id)} showCategory={false} />
-        ))}
-      </section>
-
-      <section>
-        <h2>参考欄</h2>
-        <p>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</p>
-        {reference.map((party) => (
-          <PartyBlock key={party.id} party={party} cell={byParty.get(party.id)} showCategory />
-        ))}
-      </section>
+      <PartyComparison
+        parties={partiesFile.parties}
+        readings={loadPartyReadings()}
+        cells={cells}
+        shugiinAsOf={partiesFile.diet_sources.shugiin.as_of}
+        sangiinAsOf={partiesFile.diet_sources.sangiin.as_of}
+      />
 
       {formUrl ? (
         <>

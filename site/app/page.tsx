@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { groupItems, loadItemsFile, loadPartiesFile } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
 
@@ -20,7 +21,7 @@ export default function HomePage() {
             <ul>
               {group.items.map((item) => (
                 <li key={item.id}>
-                  <Link href={`/items/${item.id}`}>{item.name}</Link>
+                  <OrderAwareLink href={`/items/${item.id}`}>{item.name}</OrderAwareLink>
                   {item.id === "D03" ? "（準備中）" : null}
                 </li>
               ))}

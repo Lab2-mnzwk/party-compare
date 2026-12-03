@@ -69,6 +69,30 @@ h4 { font-size: 1rem; margin: 1rem 0 0.2rem; }
 
 .lead { margin-top: 0; }
 
+.order-switch {
+  border: 0;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+
+.order-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.order-buttons button {
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.7rem;
+}
+
+.order-buttons button[aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .party {
   border-top: 1px solid var(--line);
   padding: 1rem 0 1.25rem;

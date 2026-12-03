@@ -1,5 +1,6 @@
 import { FiguresView } from "@/components/FiguresView";
-import { hasDisplayableFigures, type Cell, type Party } from "@/lib/data";
+import type { Cell, Party } from "@/lib/data";
+import { hasDisplayableFigures } from "@/lib/figures";
 import { formatDate, verificationLabel, verifierName } from "@/lib/labels";
 
 export function PartyBlock({

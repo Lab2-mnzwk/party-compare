@@ -1,3 +1,19 @@
 {
-  "reportFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSedYnV7atIlKAn1tW2_HYoAFRojmS2l_pBvrv9Z4LKk1lM1BQ/viewform"
+  "reportFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSedYnV7atIlKAn1tW2_HYoAFRojmS2l_pBvrv9Z4LKk1lM1BQ/viewform",
+  "partyReadings": {
+    "ldp": "じゆうみんしゅとう",
+    "ishin": "にほんいしんのかい",
+    "minkai": "みんしゅかいかくのかい",
+    "cdp": "りっけんみんしゅとう",
+    "komei": "こうめいとう",
+    "dpfp": "こくみんみんしゅとう",
+    "sanseito": "さんせいとう",
+    "jcp": "にほんきょうさんとう",
+    "inochi": "いのちのとう",
+    "sdp": "しゃかいみんしゅとう",
+    "mirai": "ちーむみらい",
+    "hoshu": "にほんほしゅとう",
+    "chudo": "ちゅうどうかいかくれんごう",
+    "genzei": "げんぜいにほんゆうこくれんごう"
+  }
 }
