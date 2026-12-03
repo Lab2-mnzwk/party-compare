@@ -117,6 +117,64 @@
             "amount": 70000000
           }
         ]
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 11
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 111
+        },
+        "main_donors.法人その他の団体.GMOグローバルサイン（株）": {
+          "source": 0,
+          "page": 11
+        },
+        "main_donors.政治団体.清和政策研究会": {
+          "source": 0,
+          "page": 109
+        },
+        "main_donors.政治団体.志帥会": {
+          "source": 0,
+          "page": 109
+        },
+        "main_donors.政治団体.九州国会議員の会": {
+          "source": 0,
+          "page": 111
+        },
+        "main_donors.党自身の政治資金団体.一般財団法人 国民政治協会": {
+          "source": 0,
+          "page": 12
+        },
+        "political_funding_organization.values.法人その他の団体からの寄附": {
+          "source": 2,
+          "page": 2
+        },
+        "political_funding_organization.values.政治団体からの寄附": {
+          "source": 2,
+          "page": 2
+        },
+        "political_funding_organization.values.個人からの寄附": {
+          "source": 2,
+          "page": 2
+        },
+        "political_funding_organization.values.党本部への寄附": {
+          "source": 5,
+          "page": 103
+        },
+        "political_funding_organization.main_corporate_donors.一般社団法人日本自動車工業会": {
+          "source": 3,
+          "page": 70
+        },
+        "political_funding_organization.main_corporate_donors.一般社団法人日本電機工業会": {
+          "source": 3,
+          "page": 71
+        },
+        "political_funding_organization.main_corporate_donors.一般社団法人日本鉄鋼連盟": {
+          "source": 3,
+          "page": 70
+        }
       }
     },
     "status": "researched",
@@ -163,6 +221,16 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        }
       }
     },
     "status": "researched",
@@ -253,6 +321,20 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "main_donors.法人その他の団体.GMOグローバルサイン（株）": {
+          "source": 0,
+          "page": 27
+        }
       }
     },
     "status": "researched",
@@ -299,6 +381,16 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        }
       }
     },
     "status": "researched",
@@ -384,6 +476,44 @@
           "党本部への寄附": 0
         },
         "main_corporate_donors": []
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "main_donors.法人その他の団体.株式会社アスリー": {
+          "source": 1,
+          "page": 62
+        },
+        "main_donors.法人その他の団体.株式会社NOSAN": {
+          "source": 1,
+          "page": 62
+        },
+        "main_donors.法人その他の団体.GMOグローバルサイン株式会社": {
+          "source": 1,
+          "page": 62
+        },
+        "political_funding_organization.values.法人その他の団体からの寄附": {
+          "source": 3,
+          "page": 2
+        },
+        "political_funding_organization.values.政治団体からの寄附": {
+          "source": 3,
+          "page": 2
+        },
+        "political_funding_organization.values.個人からの寄附": {
+          "source": 3,
+          "page": 2
+        },
+        "political_funding_organization.values.党本部への寄附": {
+          "source": 3,
+          "page": 2
+        }
       }
     },
     "status": "researched",
@@ -430,6 +560,16 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        }
       }
     },
     "status": "researched",
@@ -476,6 +616,16 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        }
       }
     },
     "status": "researched",
@@ -544,6 +694,32 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 52
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 53
+        },
+        "main_donors.法人その他の団体.株式会社 ソリューション開発": {
+          "source": 0,
+          "page": 51
+        },
+        "main_donors.法人その他の団体.株式会社 ネオネクリエーション": {
+          "source": 0,
+          "page": 51
+        },
+        "main_donors.法人その他の団体.オフィス・まかべ 株式会社": {
+          "source": 0,
+          "page": 51
+        },
+        "main_donors.政治団体.れいわ新選組参議院宮城県総支部": {
+          "source": 0,
+          "page": 53
+        }
       }
     },
     "status": "researched",
@@ -590,6 +766,16 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        }
       }
     },
     "status": "researched",
@@ -652,6 +838,28 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 25
+        },
+        "main_donors.政治団体.デジタル民主主義を考える会": {
+          "source": 0,
+          "page": 25
+        },
+        "main_donors.政治団体.須田英太郎後援会": {
+          "source": 0,
+          "page": 25
+        },
+        "main_donors.政治団体.高山聡史後援会": {
+          "source": 0,
+          "page": 25
+        }
       }
     },
     "status": "researched",
@@ -698,6 +906,16 @@
       },
       "political_funding_organization": {
         "name": "なし"
+      },
+      "page_refs": {
+        "法人その他の団体からの寄附": {
+          "source": 0,
+          "page": 2
+        },
+        "政治団体からの寄附": {
+          "source": 0,
+          "page": 2
+        }
       }
     },
     "status": "researched",

@@ -42,7 +42,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 8138431000
       },
-      "grant_amount": 13162429000
+      "grant_amount": 13162429000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -93,7 +155,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 1300830000
       },
-      "grant_amount": 3160218000
+      "grant_amount": 3160218000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -172,7 +296,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 4075321000
       },
-      "grant_amount": 8017093000
+      "grant_amount": 8017093000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -223,7 +409,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 0
       },
-      "grant_amount": 2503849000
+      "grant_amount": 2503849000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -274,7 +522,69 @@
         "その他の経費": 17000,
         "支部政党交付金支給額": 1314854000
       },
-      "grant_amount": 2234703000
+      "grant_amount": 2234703000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -325,7 +635,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 0
       },
-      "grant_amount": 914684000
+      "grant_amount": 914684000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -419,7 +791,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 101454000
       },
-      "grant_amount": 965405000
+      "grant_amount": 965405000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -470,7 +904,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 149274000
       },
-      "grant_amount": 282890000
+      "grant_amount": 282890000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -521,7 +1017,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 0
       },
-      "grant_amount": 48191000
+      "grant_amount": 48191000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "researched",
     "checked_at": "2026-12-02",
@@ -572,7 +1130,69 @@
         "その他の経費": 0,
         "支部政党交付金支給額": 0
       },
-      "grant_amount": 247060000
+      "grant_amount": 247060000,
+      "page_refs": {
+        "grant_amount": {
+          "source": 1,
+          "page": 7
+        },
+        "人件費": {
+          "source": 0,
+          "page": 2
+        },
+        "光熱水費": {
+          "source": 0,
+          "page": 2
+        },
+        "備品消耗品費": {
+          "source": 0,
+          "page": 2
+        },
+        "事務所費": {
+          "source": 0,
+          "page": 2
+        },
+        "組織活動費": {
+          "source": 0,
+          "page": 2
+        },
+        "選挙関係費": {
+          "source": 0,
+          "page": 2
+        },
+        "機関紙誌の発行事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "宣伝事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "政治資金パーティー開催事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の事業費": {
+          "source": 0,
+          "page": 2
+        },
+        "調査研究費": {
+          "source": 0,
+          "page": 2
+        },
+        "寄附金": {
+          "source": 0,
+          "page": 2
+        },
+        "その他の経費": {
+          "source": 0,
+          "page": 2
+        },
+        "支部政党交付金支給額": {
+          "source": 1,
+          "page": 8
+        }
+      }
     },
     "status": "verified",
     "checked_at": "2026-12-02",
