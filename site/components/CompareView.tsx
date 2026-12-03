@@ -649,7 +649,7 @@ function DetailBody({
           )}
           <h3>表示中で同じ区分の党</h3>
           <p className="compare-all-tags-link">
-            <Link href={`/items/${item.id}`}>全党の区分を見る</Link>
+            <Link href={`/items/${item.id}#tag-index`}>全党の区分を見る</Link>
           </p>
           {sameTagParties.length === 0 ? (
             <p>該当なし</p>

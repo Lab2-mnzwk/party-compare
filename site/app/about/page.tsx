@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { loadCells, loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
+import { loadCells, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 import { formatDate, verificationLabel } from "@/lib/labels";
 import { orderParties } from "@/lib/order";
 import "./about.css";
@@ -33,6 +33,7 @@ export default function AboutPage() {
   const items = loadItemsFile().items;
   const stages = stageCounts(items);
   const totalCells = stages.reduce((sum, entry) => sum + entry.count, 0);
+  const usedModels = Object.values(loadModelLabels());
   const ordered = orderParties(partiesFile.parties, loadPartyReadings(), "yomi", 0);
   const parties = [...ordered.main, ...ordered.reference];
   const shugiin = partiesFile.diet_sources.shugiin;
@@ -114,6 +115,16 @@ export default function AboutPage() {
         <p>
           判断を伴うマス（区分を付け替えたものなど）は作成者が根拠を確かめます。全項目を党ごとに横に並べて、書き方に党による偏りがないかを読みます。
         </p>
+        <h3>モデルの使い分け</h3>
+        <p>
+          作業の性質に応じて、モデルを使い分けています。一次資料を探して記入する調査には、処理の速いモデルを主に使いました。根拠との照合と数値の拾い直しには、調査とは別の会社のモデルを使いました。区分の決め方など判断の難しい検討は、より性能の高いモデルと作成者が行いました。
+        </p>
+        <p>使ったモデル：</p>
+        <ul>
+          {usedModels.map((model) => (
+            <li key={model}>{model}</li>
+          ))}
+        </ul>
         <h3 id="verification">確認段階の印</h3>
         <ul>
           <li>「AIが調査」は、調査の記録があり、別の会社のモデルによる照合がまだない段階です。</li>
