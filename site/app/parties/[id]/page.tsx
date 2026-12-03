@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PartyItems } from "@/components/PartyItems";
-import { ShortLabel } from "@/components/ShortLabel";
 import {
   groupItems,
   loadCells,
@@ -13,6 +12,7 @@ import {
   type Cell,
 } from "@/lib/data";
 import { formatDate, missingCellLabel, missingVerificationLabel } from "@/lib/labels";
+import "./party.css";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -75,17 +75,17 @@ export default async function PartyPage({ params }: Props) {
   return (
     <div className="wide-page">
       <p>
-        <Link href="/">政党の一覧へ</Link>
+        <Link href="/?entry=parties">政党の一覧へ</Link>
       </p>
       <p>
-        <Link href={party.category === MAIN_CATEGORY ? "/compare" : "/compare?ref=1"}>この党を比較表で見る</Link>
+        <Link href={`/compare?focus=${party.id}`}>この党を比較表で見る</Link>
       </p>
       <h1>
         {party.short_name === party.name ? (
           party.name
         ) : (
           <>
-            {party.name}（<ShortLabel name={party.name} shortName={party.short_name} />）
+            {party.name}（<span className="keep-term">{party.short_name}</span>）
           </>
         )}
       </h1>
@@ -100,6 +100,14 @@ export default async function PartyPage({ params }: Props) {
         {formatDate(sangiin.as_of)}の公表資料）。
       </p>
 
+      <nav className="party-toc" aria-label="分野への目次">
+        {groups.map((group, index) => (
+          <a key={group.category} href={`#cat-${index}`}>
+            {group.category}
+          </a>
+        ))}
+      </nav>
+
       <PartyItems groups={groups} modelLabels={modelLabels} />
 
       {formUrl ? (
@@ -107,6 +115,9 @@ export default async function PartyPage({ params }: Props) {
           <a href={formUrl}>この党の記述の誤りを報告</a>
         </p>
       ) : null}
+      <p className="unstated-note">
+        「明記なし」は、確認した資料に該当する記述が見当たらなかったという意味です。
+      </p>
     </div>
   );
 }

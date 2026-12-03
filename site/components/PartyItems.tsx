@@ -27,8 +27,8 @@ export function PartyItems({ groups, modelLabels }: { groups: Group[]; modelLabe
           すべて閉じる
         </button>
       </p>
-      {groups.map((group) => (
-        <section key={group.category}>
+      {groups.map((group, index) => (
+        <section key={group.category} id={`cat-${index}`} className="party-category">
           <h2>{group.category}</h2>
           <SummarySheet
             column="項目"
@@ -36,8 +36,6 @@ export function PartyItems({ groups, modelLabels }: { groups: Group[]; modelLabe
             open={open}
             onToggle={toggle}
             modelLabels={modelLabels}
-            desktopLabel="根拠を見る"
-            phoneLabel="根拠を見る"
           />
         </section>
       ))}

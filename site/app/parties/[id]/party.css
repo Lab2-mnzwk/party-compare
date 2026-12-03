@@ -1,0 +1,20 @@
+.party-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.party-toc a {
+  white-space: nowrap;
+}
+
+.party-category {
+  scroll-margin-top: 0.75rem;
+}
+
+.unstated-note {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

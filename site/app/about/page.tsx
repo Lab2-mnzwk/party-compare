@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShortLabel } from "@/components/ShortLabel";
 import { loadCells, loadItemsFile, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 import { formatDate, verificationLabel } from "@/lib/labels";
 import { orderParties } from "@/lib/order";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "このサイトについて",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-const STAGE_ORDER = ["AIが調査", "AIが照合", "作成者が確認"] as const;
+const STAGE_ORDER = ["AIが調査", "AIが照合", "作成者が確認", "確認中"] as const;
 
 function stageCounts(items: { id: string }[]) {
   const counts = new Map<string, number>(STAGE_ORDER.map((stage) => [stage, 0]));
@@ -32,6 +32,7 @@ export default function AboutPage() {
   const partiesFile = loadPartiesFile();
   const items = loadItemsFile().items;
   const stages = stageCounts(items);
+  const totalCells = stages.reduce((sum, entry) => sum + entry.count, 0);
   const ordered = orderParties(partiesFile.parties, loadPartyReadings(), "yomi", 0);
   const parties = [...ordered.main, ...ordered.reference];
   const shugiin = partiesFile.diet_sources.shugiin;
@@ -49,6 +50,26 @@ export default function AboutPage() {
         <p>左右などの評価的な軸で政党を位置づけたり、立場を色分けしたりしません。</p>
       </section>
 
+      <nav className="about-toc" aria-label="目次">
+        <ul>
+          <li>
+            <a href="#coverage">掲載の範囲</a>
+          </li>
+          <li>
+            <a href="#sources">集め方と検証</a>
+          </li>
+          <li>
+            <a href="#limits">確認の限界</a>
+          </li>
+          <li>
+            <a href="#disclosure">作成者の立場</a>
+          </li>
+          <li>
+            <a href="#abbreviations">略称と正式名称</a>
+          </li>
+        </ul>
+      </nav>
+
       <section id="coverage">
         <h2>掲載の範囲</h2>
         <p>
@@ -65,67 +86,18 @@ export default function AboutPage() {
 
       <section>
         <h2>党の並び順</h2>
-        <p>項目ページでは、次の三つの並びから選べます。参考欄の党は、どの並びでも最後にまとめます。</p>
+        <p>トップ、項目ページ、比較表、お金のページでは、次の三つの並びから選べます。参考欄の党は、どの並びでも最後にまとめます。</p>
         <ul>
           <li>五十音順では、略称の読みの五十音順に並べます。最初はこの順で表示します。</li>
           <li>
             議席数順では、衆参の議席数の合計が多い順に並べます。同数のときは衆院の議席数が多い順、それも同じときは略称の読みの五十音順に並べます。衆院は
             {formatDate(shugiin.as_of)}、参院は{formatDate(sangiin.as_of)}の公表資料に基づきます。
           </li>
-          <li>ランダムを選ぶと並べ替えます。並びの種をURLに残すので、同じリンクでは同じ順になります。</li>
+          <li>ランダムを選ぶと並べ替えます。ランダムを選んだときも、同じリンクを開けば同じ順に並びます。</li>
         </ul>
       </section>
 
-      <section>
-        <h2>略称と正式名称</h2>
-        <p>
-          見出しには正式名称を使います。一覧など狭い場所には略称を使い、PCでマウスを重ねると正式名称が表示されます。
-        </p>
-        <div className="table-scroll">
-          <table>
-            <caption>党</caption>
-            <thead>
-              <tr>
-                <th>略称</th>
-                <th>正式名称</th>
-              </tr>
-            </thead>
-            <tbody>
-              {parties.map((party) => (
-                <tr key={party.id}>
-                  <td>
-                    <ShortLabel name={party.name} shortName={party.short_name} />
-                  </td>
-                  <td>{party.name}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="table-scroll">
-          <table>
-            <caption>項目</caption>
-            <thead>
-              <tr>
-                <th>略称</th>
-                <th>正式名称</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    <ShortLabel name={item.name} shortName={item.short_name} />
-                  </td>
-                  <td>{item.name}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
+      <section id="sources">
         <h2>データの集め方と検証の手順</h2>
         <p>
           各党の公式サイト、公式note、機関紙の公式掲載、官公庁の公表資料、国会会議録を根拠にします。報道記事、Wikipedia、まとめサイト、選挙情報サイトは根拠にしません。新しい一次資料を優先し、根拠が見つからない場合は推測で埋めません。AIの出力をそのまま載せず、すべての記述に根拠を付けています。
@@ -163,15 +135,21 @@ export default function AboutPage() {
               {stages.map((stage) => (
                 <tr key={stage.stage}>
                   <td>{stage.stage}</td>
-                  <td>{stage.count}</td>
+                  <td className="num">{stage.count}</td>
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">合計</th>
+                <td className="num">{totalCells}</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </section>
 
-      <section>
+      <section id="limits">
         <h2>確認の限界</h2>
         <p>AIの読み違いが残ることがあります。根拠のページと照合し、作成者が確認したマスもあります。すべてのマスを人が読み終えたわけではありません。</p>
         <p>
@@ -198,12 +176,61 @@ export default function AboutPage() {
         <p>訂正した場合は、訂正日と内容をその党の注記と、このページの更新履歴に記録します。</p>
       </section>
 
-      <section>
+      <section id="disclosure">
         <h2>作成者の立場の開示</h2>
         <p>作成者は個人で、自費で運営しています。広告や寄付は受けていません。</p>
         <p>
           <Link href="/#disclosure">トップページの「作成者の立場」</Link>
         </p>
+      </section>
+
+      <section id="abbreviations">
+        <h2>略称と正式名称</h2>
+        <p>
+          見出しには正式名称を使います。一覧など狭い場所には略称を使い、PCでマウスを重ねると正式名称が表示されます。
+        </p>
+        <div className="table-scroll">
+          <table>
+            <caption>党</caption>
+            <thead>
+              <tr>
+                <th>略称</th>
+                <th>正式名称</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parties.map((party) => (
+                <tr key={party.id}>
+                  <td>
+                    <span className="keep-term">{party.short_name}</span>
+                  </td>
+                  <td>{party.name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="table-scroll">
+          <table>
+            <caption>項目</caption>
+            <thead>
+              <tr>
+                <th>略称</th>
+                <th>正式名称</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={item.id}>
+                  <td>
+                    <span className="keep-term">{item.short_name}</span>
+                  </td>
+                  <td>{item.name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
