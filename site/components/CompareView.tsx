@@ -8,8 +8,10 @@ import { VerificationLine } from "@/components/VerificationLine";
 import type { ModelLabelRule, Party } from "@/lib/data";
 import {
   defaultCompareQuery,
+  isCompareFiltered,
   parseCompareSearch,
   writeCompareSearch,
+  type ComparePick,
   type CompareQueryState,
 } from "@/lib/compareQuery";
 import { formatDate, missingCellLabel, missingVerificationLabel } from "@/lib/labels";
@@ -49,8 +51,6 @@ type CompareCell = {
   verifier: string | null;
 };
 
-type Pick = { partyId: string; itemId: string };
-
 function newSeed(): number {
   const buffer = new Uint32Array(1);
   crypto.getRandomValues(buffer);
@@ -59,6 +59,14 @@ function newSeed(): number {
 
 function mainIdsOf(parties: Party[]): string[] {
   return parties.filter((party) => party.category === MAIN_CATEGORY).map((party) => party.id);
+}
+
+function referenceIdsOf(parties: Party[]): string[] {
+  return parties.filter((party) => party.category !== MAIN_CATEGORY).map((party) => party.id);
+}
+
+function cellKey(partyId: string, itemId: string): string {
+  return `${partyId}:${itemId}`;
 }
 
 export function CompareView({
@@ -81,10 +89,15 @@ export function CompareView({
   sangiinAsOf: string;
 }) {
   const [query, setQuery] = useState<CompareQueryState>(() => defaultCompareQuery(groups));
-  const [picked, setPicked] = useState<Pick | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [hasMoreRight, setHasMoreRight] = useState(false);
+  const [focusedPartyId, setFocusedPartyId] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const panelButtonRef = useRef<HTMLButtonElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const detailHeadingRef = useRef<HTMLDivElement>(null);
+  const cellRefs = useRef(new Map<string, HTMLButtonElement>());
+  const rowHeaderRefs = useRef(new Map<string, HTMLTableCellElement>());
 
   useEffect(() => {
     if (!panelOpen) return;
@@ -99,7 +112,17 @@ export function CompareView({
   }, [panelOpen]);
 
   useEffect(() => {
-    const parsed = parseCompareSearch(window.location.search, groups, mainIdsOf(parties));
+    const parsed = parseCompareSearch(
+      window.location.search,
+      groups,
+      mainIdsOf(parties),
+      referenceIdsOf(parties),
+    );
+    const focusRaw = new URLSearchParams(window.location.search).get("focus")?.trim() ?? "";
+    const focusMatch = parties.find((party) => party.id === focusRaw)?.id ?? null;
+    if (focusMatch) {
+      setFocusedPartyId(focusMatch);
+    }
     if (parsed.order === "random" && parsed.seed == null) {
       const next = { ...parsed, seed: newSeed() };
       setQuery(next);
@@ -116,7 +139,7 @@ export function CompareView({
 
   function chooseCategory(category: string) {
     const items = groups.find((group) => group.category === category)?.items ?? [];
-    commit({ ...query, category, itemIds: items.map((item) => item.id) });
+    commit({ ...query, category, itemIds: items.map((item) => item.id), pick: null });
   }
 
   function toggleItem(itemId: string) {
@@ -124,9 +147,28 @@ export function CompareView({
     const pickedIds = new Set(query.itemIds);
     if (pickedIds.has(itemId)) pickedIds.delete(itemId);
     else pickedIds.add(itemId);
+    const nextItemIds = categoryItems.map((item) => item.id).filter((id) => pickedIds.has(id));
+    const nextPick = query.pick && nextItemIds.includes(query.pick.itemId) ? query.pick : null;
     commit({
       ...query,
-      itemIds: categoryItems.map((item) => item.id).filter((id) => pickedIds.has(id)),
+      itemIds: nextItemIds,
+      pick: nextPick,
+    });
+  }
+
+  function selectAllItems() {
+    const categoryItems = groups.find((group) => group.category === query.category)?.items ?? [];
+    commit({
+      ...query,
+      itemIds: categoryItems.map((item) => item.id),
+    });
+  }
+
+  function clearAllItems() {
+    commit({
+      ...query,
+      itemIds: [],
+      pick: null,
     });
   }
 
@@ -134,10 +176,33 @@ export function CompareView({
     const hidden = new Set(query.hiddenIds);
     if (hidden.has(partyId)) hidden.delete(partyId);
     else hidden.add(partyId);
+    const nextHidden = mainIdsOf(parties).filter((id) => hidden.has(id));
+    const nextPick = query.pick && nextHidden.includes(query.pick.partyId) ? null : query.pick;
     commit({
       ...query,
-      hiddenIds: mainIdsOf(parties).filter((id) => hidden.has(id)),
+      hiddenIds: nextHidden,
+      pick: nextPick,
     });
+  }
+
+  function selectAllParties() {
+    commit({
+      ...query,
+      hiddenIds: [],
+    });
+  }
+
+  function clearAllParties() {
+    commit({
+      ...query,
+      hiddenIds: mainIdsOf(parties),
+      includeReference: false,
+      pick: null,
+    });
+  }
+
+  function resetFilters() {
+    commit(defaultCompareQuery(groups));
   }
 
   function chooseOrder(next: OrderMode) {
@@ -158,9 +223,11 @@ export function CompareView({
   const shownItems = categoryItems.filter((item) => query.itemIds.includes(item.id));
   const cellMap = new Map(cells.map((cell) => [`${cell.party}:${cell.item}`, cell]));
 
-  const activePick =
-    picked && visible.some((party) => party.id === picked.partyId) && shownItems.some((item) => item.id === picked.itemId)
-      ? picked
+  const activePick: ComparePick | null =
+    query.pick &&
+    visible.some((party) => party.id === query.pick?.partyId) &&
+    shownItems.some((item) => item.id === query.pick?.itemId)
+      ? query.pick
       : null;
   const activeParty = visible.find((party) => party.id === activePick?.partyId) ?? null;
   const activeItem = shownItems.find((item) => item.id === activePick?.itemId) ?? null;
@@ -171,6 +238,41 @@ export function CompareView({
       : [];
   const detailOpen = activeParty != null && activeItem != null;
   const orderLabel = ORDER_OPTIONS.find((option) => option.id === query.order)?.label ?? "五十音順";
+  const filtered = isCompareFiltered(query, groups);
+
+  function closeDetail(restoreFocus = true) {
+    const prev = activePick;
+    commit({ ...query, pick: null });
+    if (restoreFocus && prev) {
+      requestAnimationFrame(() => {
+        cellRefs.current.get(cellKey(prev.partyId, prev.itemId))?.focus();
+      });
+    }
+  }
+
+  function handlePick(next: ComparePick) {
+    setFocusedPartyId(null);
+    if (activePick && activePick.partyId === next.partyId && activePick.itemId === next.itemId) {
+      closeDetail(true);
+      return;
+    }
+    commit({ ...query, pick: next });
+  }
+
+  function backToTable() {
+    const prev = activePick;
+    if (!prev) {
+      document.getElementById("compare-table")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const cellEl = cellRefs.current.get(cellKey(prev.partyId, prev.itemId));
+    if (cellEl) {
+      cellEl.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      cellEl.focus({ preventScroll: true });
+    } else {
+      document.getElementById("compare-table")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   function closePanel() {
     setPanelOpen(false);
@@ -182,9 +284,48 @@ export function CompareView({
     if (!window.matchMedia("(max-width: 767px)").matches) return;
     const frame = requestAnimationFrame(() => {
       document.getElementById("compare-detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      detailHeadingRef.current?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [detailOpen, activePick]);
+  }, [detailOpen, activePick?.partyId, activePick?.itemId]);
+
+  useEffect(() => {
+    if (!focusedPartyId) return;
+    const headerEl = rowHeaderRefs.current.get(focusedPartyId);
+    if (!headerEl) return;
+    const frame = requestAnimationFrame(() => {
+      headerEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      headerEl.focus({ preventScroll: true });
+    });
+    const timer = window.setTimeout(() => {
+      setFocusedPartyId(null);
+    }, 3500);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [focusedPartyId, visible.length]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) {
+      setHasMoreRight(false);
+      return;
+    }
+    const update = () => {
+      setHasMoreRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 1);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      observer?.disconnect();
+    };
+  }, [shownItems.length, visible.length, detailOpen]);
 
   return (
     <div className="compare-page">
@@ -210,6 +351,11 @@ export function CompareView({
             <button ref={panelButtonRef} type="button" onClick={() => setPanelOpen(true)}>
               表示を変更
             </button>
+            {filtered ? (
+              <button type="button" onClick={resetFilters}>
+                絞り込みを解除
+              </button>
+            ) : null}
           </p>
           {panelOpen ? (
             <div className="compare-panel" ref={panelRef} role="region" aria-label="表示を変更">
@@ -220,6 +366,14 @@ export function CompareView({
               </p>
               <fieldset className="order-switch">
                 <legend>項目</legend>
+                <div className="order-buttons compare-bulk-actions">
+                  <button type="button" onClick={selectAllItems}>
+                    すべて選ぶ
+                  </button>
+                  <button type="button" onClick={clearAllItems}>
+                    すべて外す
+                  </button>
+                </div>
                 <div className="order-buttons">
                   {categoryItems.map((item) => (
                     <button
@@ -235,6 +389,14 @@ export function CompareView({
               </fieldset>
               <fieldset className="order-switch">
                 <legend>党</legend>
+                <div className="order-buttons compare-bulk-actions">
+                  <button type="button" onClick={selectAllParties}>
+                    すべて選ぶ
+                  </button>
+                  <button type="button" onClick={clearAllParties}>
+                    すべて外す
+                  </button>
+                </div>
                 <div className="order-buttons">
                   {sorted.main.map((party) => (
                     <button
@@ -266,60 +428,92 @@ export function CompareView({
           {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
           {visible.length === 0 ? <p>表示する党がありません。</p> : null}
           {shownItems.length > 0 && visible.length > 0 ? (
-            <div className="compare-scroll">
+            <div className={hasMoreRight ? "compare-scroll-wrap has-more-right" : "compare-scroll-wrap"}>
+              <div className="compare-scroll" ref={scrollRef}>
                 <table className="compare-table">
                   <thead>
-                  <tr>
-                    <th className="party-col" scope="col">
-                      党
-                    </th>
-                    {shownItems.map((item) => (
-                      <th key={item.id} scope="col">
-                        <ShortLabel name={item.name} shortName={item.short_name} />
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {visibleMain.map((party) => (
-                    <PartyRow
-                      key={party.id}
-                      party={party}
-                      items={shownItems}
-                      cellMap={cellMap}
-                      active={activePick}
-                      activeTag={activeCell?.position_tag ?? null}
-                      onPick={setPicked}
-                    />
-                  ))}
-                  {visibleReference.length > 0 ? (
                     <tr>
-                      <th className="party-col" scope="row">
-                        参考欄
+                      <th className="party-col" scope="col">
+                        党
                       </th>
-                      <td colSpan={shownItems.length} />
+                      {shownItems.map((item) => (
+                        <th key={item.id} scope="col">
+                          <ShortLabel name={item.name} shortName={item.short_name} />
+                        </th>
+                      ))}
                     </tr>
-                  ) : null}
-                  {visibleReference.map((party) => (
-                    <PartyRow
-                      key={party.id}
-                      party={party}
-                      items={shownItems}
-                      cellMap={cellMap}
-                      active={activePick}
-                      activeTag={activeCell?.position_tag ?? null}
-                      onPick={setPicked}
-                    />
-                  ))}
-                </tbody>
+                  </thead>
+                  <tbody>
+                    {visibleMain.map((party) => (
+                      <PartyRow
+                        key={party.id}
+                        party={party}
+                        items={shownItems}
+                        cellMap={cellMap}
+                        active={activePick}
+                        activeTag={activeCell?.position_tag ?? null}
+                        focused={focusedPartyId === party.id}
+                        onPick={handlePick}
+                        registerCell={(itemId, el) => {
+                          const key = cellKey(party.id, itemId);
+                          if (el) cellRefs.current.set(key, el);
+                          else cellRefs.current.delete(key);
+                        }}
+                        registerRowHeader={(el) => {
+                          if (el) rowHeaderRefs.current.set(party.id, el);
+                          else rowHeaderRefs.current.delete(party.id);
+                        }}
+                      />
+                    ))}
+                    {visibleReference.length > 0 ? (
+                      <tr>
+                        <th className="party-col" scope="row">
+                          参考欄
+                        </th>
+                        <td colSpan={shownItems.length} />
+                      </tr>
+                    ) : null}
+                    {visibleReference.map((party) => (
+                      <PartyRow
+                        key={party.id}
+                        party={party}
+                        items={shownItems}
+                        cellMap={cellMap}
+                        active={activePick}
+                        activeTag={activeCell?.position_tag ?? null}
+                        focused={focusedPartyId === party.id}
+                        onPick={handlePick}
+                        registerCell={(itemId, el) => {
+                          const key = cellKey(party.id, itemId);
+                          if (el) cellRefs.current.set(key, el);
+                          else cellRefs.current.delete(key);
+                        }}
+                        registerRowHeader={(el) => {
+                          if (el) rowHeaderRefs.current.set(party.id, el);
+                          else rowHeaderRefs.current.delete(party.id);
+                        }}
+                      />
+                    ))}
+                  </tbody>
                 </table>
               </div>
+            </div>
           ) : null}
         </div>
 
         {detailOpen && activeParty && activeItem ? (
           <aside id="compare-detail" className="compare-detail" aria-live="polite">
-            <h2>詳細</h2>
+            <div className="compare-detail-head">
+              <h2>詳細</h2>
+              <button
+                type="button"
+                className="compare-close"
+                aria-label="詳細を閉じる"
+                onClick={() => closeDetail(true)}
+              >
+                閉じる
+              </button>
+            </div>
             <DetailBody
               party={activeParty}
               item={activeItem}
@@ -327,13 +521,10 @@ export function CompareView({
               sameTagParties={sameTagParties}
               modelLabels={modelLabels}
               formUrl={formUrl}
+              headingRef={detailHeadingRef}
             />
             <p>
-              <button
-                type="button"
-                className="compare-back"
-                onClick={() => document.getElementById("compare-table")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              >
+              <button type="button" className="compare-back" onClick={backToTable}>
                 表に戻る
               </button>
             </p>
@@ -350,18 +541,29 @@ function PartyRow({
   cellMap,
   active,
   activeTag,
+  focused,
   onPick,
+  registerCell,
+  registerRowHeader,
 }: {
   party: Party;
   items: CompareItem[];
   cellMap: Map<string, CompareCell>;
-  active: Pick | null;
+  active: ComparePick | null;
   activeTag: string | null;
-  onPick: (pick: Pick) => void;
+  focused: boolean;
+  onPick: (pick: ComparePick) => void;
+  registerCell: (itemId: string, el: HTMLButtonElement | null) => void;
+  registerRowHeader: (el: HTMLTableCellElement | null) => void;
 }) {
   return (
-    <tr>
-      <th className="party-col" scope="row">
+    <tr className={focused ? "is-focused-row" : undefined}>
+      <th
+        className="party-col"
+        scope="row"
+        tabIndex={-1}
+        ref={registerRowHeader}
+      >
         <ShortLabel name={party.name} shortName={party.short_name} />
       </th>
       {items.map((item) => {
@@ -372,7 +574,13 @@ function PartyRow({
         const className = selected ? "compare-cell is-selected" : matched ? "compare-cell is-match" : "compare-cell";
         return (
           <td key={item.id}>
-            <button type="button" className={className} aria-pressed={selected} onClick={() => onPick({ partyId: party.id, itemId: item.id })}>
+            <button
+              ref={(el) => registerCell(item.id, el)}
+              type="button"
+              className={className}
+              aria-pressed={selected}
+              onClick={() => onPick({ partyId: party.id, itemId: item.id })}
+            >
               {tag === "明記なし" ? <span className="tag-unstated">明記なし</span> : tag}
             </button>
           </td>
@@ -389,6 +597,7 @@ function DetailBody({
   sameTagParties,
   modelLabels,
   formUrl,
+  headingRef,
 }: {
   party: Party;
   item: CompareItem;
@@ -396,6 +605,7 @@ function DetailBody({
   sameTagParties: Party[];
   modelLabels: ModelLabelRule[];
   formUrl: string;
+  headingRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const tag = cell?.position_tag;
   const sources = cell?.sources ?? [];
@@ -407,8 +617,10 @@ function DetailBody({
   }
   return (
     <>
-      <p className="party-heading">{party.name}</p>
-      <p>{item.name}</p>
+      <div className="compare-detail-target" ref={headingRef} tabIndex={-1}>
+        <p className="party-heading">{party.name}</p>
+        <p>{item.name}</p>
+      </div>
       {cell ? (
         <>
           <p>
@@ -424,7 +636,9 @@ function DetailBody({
                 <li key={`${source.url}-${index}`}>
                   <a href={source.url}>{source.title || source.url}</a>
                   <p className="source-meta">
-                    発行者: {source.publisher}　{source.source_type}　日付: {formatDate(source.published_at)}
+                    <span className="keep-term">発行者: {source.publisher}</span>{" "}
+                    <span className="keep-term">{source.source_type}</span>{" "}
+                    <span className="keep-term">日付: {formatDate(source.published_at)}</span>
                   </p>
                   {repeated.has(source.url) ? (
                     <p className="source-excerpt">抜粋: {source.excerpt?.trim() ? source.excerpt : "抜粋の記載なし"}</p>
@@ -433,7 +647,10 @@ function DetailBody({
               ))}
             </ul>
           )}
-          <h3>同じ区分の党</h3>
+          <h3>表示中で同じ区分の党</h3>
+          <p className="compare-all-tags-link">
+            <Link href={`/items/${item.id}`}>全党の区分を見る</Link>
+          </p>
           {sameTagParties.length === 0 ? (
             <p>該当なし</p>
           ) : (

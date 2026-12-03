@@ -5,6 +5,11 @@ export type CompareQueryGroup = {
   items: { id: string }[];
 };
 
+export type ComparePick = {
+  partyId: string;
+  itemId: string;
+};
+
 export type CompareQueryState = {
   category: string;
   itemIds: string[];
@@ -12,6 +17,7 @@ export type CompareQueryState = {
   includeReference: boolean;
   order: OrderMode;
   seed: number | null;
+  pick: ComparePick | null;
 };
 
 function idsOf(groups: CompareQueryGroup[], category: string): string[] {
@@ -31,13 +37,26 @@ export function defaultCompareQuery(groups: CompareQueryGroup[]): CompareQuerySt
     includeReference: false,
     order: "yomi",
     seed: null,
+    pick: null,
   };
+}
+
+export function isCompareFiltered(state: CompareQueryState, groups: CompareQueryGroup[]): boolean {
+  const fallback = defaultCompareQuery(groups);
+  return (
+    state.category !== fallback.category ||
+    !sameIds(state.itemIds, fallback.itemIds) ||
+    state.hiddenIds.length > 0 ||
+    state.includeReference !== fallback.includeReference ||
+    state.order !== fallback.order
+  );
 }
 
 export function parseCompareSearch(
   search: string,
   groups: CompareQueryGroup[],
   mainIds: readonly string[],
+  referenceIds: readonly string[] = [],
 ): CompareQueryState {
   const params = new URLSearchParams(search);
   const fallback = defaultCompareQuery(groups);
@@ -45,10 +64,13 @@ export function parseCompareSearch(
   for (const group of groups) {
     for (const item of group.items) itemCategory.set(item.id, group.category);
   }
+  const mainSet = new Set(mainIds);
+  const refSet = new Set(referenceIds);
 
   let category = fallback.category;
   let itemIds = fallback.itemIds;
-  if (params.has("items")) {
+  const hasItemsParam = params.has("items");
+  if (hasItemsParam) {
     const requested = (params.get("items") ?? "")
       .split(",")
       .map((id) => id.trim())
@@ -68,6 +90,33 @@ export function parseCompareSearch(
       .map((id) => id.trim())
       .filter((id) => id !== ""),
   );
+  let includeReference = params.get("ref") === "1";
+
+  let pick: ComparePick | null = null;
+  const pickRaw = params.get("pick")?.trim() ?? "";
+  const colonIndex = pickRaw.indexOf(":");
+  if (colonIndex > 0) {
+    const partyId = pickRaw.slice(0, colonIndex).trim();
+    const itemId = pickRaw.slice(colonIndex + 1).trim();
+    const isKnownParty = mainSet.has(partyId) || refSet.has(partyId);
+    const pickCategory = itemCategory.get(itemId);
+    if (isKnownParty && pickCategory) {
+      pick = { partyId, itemId };
+      if (!hasItemsParam && pickCategory !== category) {
+        category = pickCategory;
+        itemIds = idsOf(groups, category);
+      }
+      if (refSet.has(partyId)) {
+        includeReference = true;
+      }
+    }
+  }
+
+  const focusRaw = params.get("focus")?.trim() ?? "";
+  if (focusRaw && refSet.has(focusRaw)) {
+    includeReference = true;
+  }
+
   const orderRaw = params.get("order");
   let order: OrderMode = "yomi";
   let seed: number | null = null;
@@ -82,9 +131,10 @@ export function parseCompareSearch(
     category,
     itemIds,
     hiddenIds: mainIds.filter((id) => hidden.has(id)),
-    includeReference: params.get("ref") === "1",
+    includeReference,
     order,
     seed,
+    pick,
   };
 }
 
@@ -100,6 +150,7 @@ export function serializeCompareSearch(state: CompareQueryState, groups: Compare
     parts.push("order=random");
     if (state.seed != null) parts.push(`seed=${state.seed}`);
   }
+  if (state.pick) parts.push(`pick=${state.pick.partyId}:${state.pick.itemId}`);
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }
 
