@@ -95,20 +95,41 @@ export function CompareView({
   const panelRef = useRef<HTMLDivElement>(null);
   const panelButtonRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const detailRef = useRef<HTMLElement>(null);
   const detailHeadingRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef(new Map<string, HTMLButtonElement>());
   const rowHeaderRefs = useRef(new Map<string, HTMLTableCellElement>());
+  const pendingCellFocusRef = useRef<string | null>(null);
+  const pendingPanelFocusRef = useRef(false);
 
   useEffect(() => {
-    if (!panelOpen) return;
+    if (!panelOpen) {
+      if (pendingPanelFocusRef.current) {
+        pendingPanelFocusRef.current = false;
+        requestAnimationFrame(() => panelButtonRef.current?.focus());
+      }
+      return;
+    }
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      pendingPanelFocusRef.current = true;
       setPanelOpen(false);
-      panelButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (panelRef.current?.contains(target) || panelButtonRef.current?.contains(target)) return;
+      pendingPanelFocusRef.current = true;
+      setPanelOpen(false);
     };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointerDown);
     panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
   }, [panelOpen]);
 
   useEffect(() => {
@@ -242,12 +263,10 @@ export function CompareView({
 
   function closeDetail(restoreFocus = true) {
     const prev = activePick;
-    commit({ ...query, pick: null });
     if (restoreFocus && prev) {
-      requestAnimationFrame(() => {
-        cellRefs.current.get(cellKey(prev.partyId, prev.itemId))?.focus();
-      });
+      pendingCellFocusRef.current = cellKey(prev.partyId, prev.itemId);
     }
+    commit({ ...query, pick: null });
   }
 
   function handlePick(next: ComparePick) {
@@ -259,35 +278,62 @@ export function CompareView({
     commit({ ...query, pick: next });
   }
 
-  function backToTable() {
-    const prev = activePick;
-    if (!prev) {
-      document.getElementById("compare-table")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-    const cellEl = cellRefs.current.get(cellKey(prev.partyId, prev.itemId));
-    if (cellEl) {
-      cellEl.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
-      cellEl.focus({ preventScroll: true });
-    } else {
-      document.getElementById("compare-table")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
   function closePanel() {
+    pendingPanelFocusRef.current = true;
     setPanelOpen(false);
-    panelButtonRef.current?.focus();
   }
 
   useEffect(() => {
-    if (!detailOpen) return;
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    if (detailOpen) return;
+    const key = pendingCellFocusRef.current;
+    if (!key) return;
+    pendingCellFocusRef.current = null;
+    requestAnimationFrame(() => {
+      cellRefs.current.get(key)?.focus({ preventScroll: true });
+    });
+  }, [detailOpen]);
+
+  useEffect(() => {
+    if (!detailOpen || !activePick) return;
     const frame = requestAnimationFrame(() => {
-      document.getElementById("compare-detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
       detailHeadingRef.current?.focus({ preventScroll: true });
+      if (window.matchMedia("(min-width: 768px)").matches) {
+        const scrollEl = scrollRef.current;
+        const detailEl = detailRef.current;
+        const cellEl = cellRefs.current.get(cellKey(activePick.partyId, activePick.itemId));
+        if (scrollEl && detailEl && cellEl) {
+          const detailRect = detailEl.getBoundingClientRect();
+          const cellRect = cellEl.getBoundingClientRect();
+          const gap = 16;
+          if (cellRect.right > detailRect.left - gap) {
+            scrollEl.scrollBy({ left: cellRect.right - (detailRect.left - gap), behavior: "smooth" });
+          }
+        }
+      }
     });
     return () => cancelAnimationFrame(frame);
   }, [detailOpen, activePick?.partyId, activePick?.itemId]);
+
+  useEffect(() => {
+    if (!detailOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || panelOpen) return;
+      closeDetail(true);
+    };
+    const onMouseDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (detailRef.current?.contains(target)) return;
+      if (tableRef.current?.contains(target)) return;
+      closeDetail(true);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onMouseDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onMouseDown);
+    };
+  });
 
   useEffect(() => {
     if (!focusedPartyId) return;
@@ -330,7 +376,7 @@ export function CompareView({
   return (
     <div className="compare-page">
       <h1>比較表</h1>
-      <div className={detailOpen ? "compare-layout has-detail" : "compare-layout"}>
+      <div className="compare-layout">
         <div className="compare-toolbar">
           <div className="order-buttons" role="group" aria-label="分野">
             {groups.map((group) => (
@@ -344,84 +390,97 @@ export function CompareView({
               </button>
             ))}
           </div>
-          <p className="compare-status">
-            <span>
-              表示中：項目 {shownItems.length}件・党 {visible.length}件・{orderLabel}
-            </span>
-            <button ref={panelButtonRef} type="button" onClick={() => setPanelOpen(true)}>
-              表示を変更
-            </button>
-            {filtered ? (
-              <button type="button" onClick={resetFilters}>
-                絞り込みを解除
+          <div className="compare-status-wrap">
+            <p className="compare-status">
+              <span>
+                表示中：項目 {shownItems.length}件・党 {visible.length}件・{orderLabel}
+              </span>
+              <button
+                ref={panelButtonRef}
+                type="button"
+                aria-expanded={panelOpen}
+                onClick={() => setPanelOpen((open) => !open)}
+              >
+                表示を変更
               </button>
-            ) : null}
-          </p>
-          {panelOpen ? (
-            <div className="compare-panel" ref={panelRef} role="region" aria-label="表示を変更">
-              <p className="compare-panel-close">
-                <button type="button" onClick={closePanel}>
-                  閉じる
+              {filtered ? (
+                <button type="button" onClick={resetFilters}>
+                  絞り込みを解除
                 </button>
-              </p>
-              <fieldset className="order-switch">
-                <legend>項目</legend>
-                <div className="order-buttons compare-bulk-actions">
-                  <button type="button" onClick={selectAllItems}>
-                    すべて選ぶ
-                  </button>
-                  <button type="button" onClick={clearAllItems}>
-                    すべて外す
-                  </button>
-                </div>
-                <div className="order-buttons">
-                  {categoryItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={query.itemIds.includes(item.id)}
-                      onClick={() => toggleItem(item.id)}
-                    >
-                      <ShortLabel name={item.name} shortName={item.short_name} />
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="order-switch">
-                <legend>党</legend>
-                <div className="order-buttons compare-bulk-actions">
-                  <button type="button" onClick={selectAllParties}>
-                    すべて選ぶ
-                  </button>
-                  <button type="button" onClick={clearAllParties}>
-                    すべて外す
-                  </button>
-                </div>
-                <div className="order-buttons">
-                  {sorted.main.map((party) => (
-                    <button
-                      key={party.id}
-                      type="button"
-                      aria-pressed={!hidden.has(party.id)}
-                      onClick={() => toggleParty(party.id)}
-                    >
-                      <ShortLabel name={party.name} shortName={party.short_name} />
-                    </button>
-                  ))}
-                </div>
-                <div className="order-buttons">
+              ) : null}
+            </p>
+            {panelOpen ? (
+              <div className="compare-panel" ref={panelRef} role="region" aria-label="表示を変更">
+                <div className="compare-panel-head">
+                  <span className="compare-panel-title">表示を変更</span>
                   <button
                     type="button"
-                    aria-pressed={query.includeReference}
-                    onClick={() => commit({ ...query, includeReference: !query.includeReference })}
+                    className="compare-close"
+                    aria-label="表示の変更を閉じる"
+                    onClick={closePanel}
                   >
-                    参考欄を含める
+                    ×
                   </button>
                 </div>
-              </fieldset>
-              <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
-            </div>
-          ) : null}
+                <fieldset className="order-switch">
+                  <legend>項目</legend>
+                  <div className="order-buttons compare-bulk-actions">
+                    <button type="button" onClick={selectAllItems}>
+                      すべて選ぶ
+                    </button>
+                    <button type="button" onClick={clearAllItems}>
+                      すべて外す
+                    </button>
+                  </div>
+                  <div className="order-buttons">
+                    {categoryItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={query.itemIds.includes(item.id)}
+                        onClick={() => toggleItem(item.id)}
+                      >
+                        <ShortLabel name={item.name} shortName={item.short_name} />
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="order-switch">
+                  <legend>党</legend>
+                  <div className="order-buttons compare-bulk-actions">
+                    <button type="button" onClick={selectAllParties}>
+                      すべて選ぶ
+                    </button>
+                    <button type="button" onClick={clearAllParties}>
+                      すべて外す
+                    </button>
+                  </div>
+                  <div className="order-buttons">
+                    {sorted.main.map((party) => (
+                      <button
+                        key={party.id}
+                        type="button"
+                        aria-pressed={!hidden.has(party.id)}
+                        onClick={() => toggleParty(party.id)}
+                      >
+                        <ShortLabel name={party.name} shortName={party.short_name} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="order-buttons">
+                    <button
+                      type="button"
+                      aria-pressed={query.includeReference}
+                      onClick={() => commit({ ...query, includeReference: !query.includeReference })}
+                    >
+                      参考欄を含める
+                    </button>
+                  </div>
+                </fieldset>
+                <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+              </div>
+            ) : null}
+          </div>
         </div>
 
         <div className="compare-table-column" id="compare-table">
@@ -430,7 +489,8 @@ export function CompareView({
           {shownItems.length > 0 && visible.length > 0 ? (
             <div className={hasMoreRight ? "compare-scroll-wrap has-more-right" : "compare-scroll-wrap"}>
               <div className="compare-scroll" ref={scrollRef}>
-                <table className="compare-table">
+                <div className="compare-scroll-inner">
+                  <table className="compare-table" ref={tableRef}>
                   <thead>
                     <tr>
                       <th className="party-col" scope="col">
@@ -495,40 +555,44 @@ export function CompareView({
                       />
                     ))}
                   </tbody>
-                </table>
+                  </table>
+                  {detailOpen ? <div className="compare-scroll-pad" aria-hidden="true" /> : null}
+                </div>
               </div>
             </div>
           ) : null}
         </div>
 
         {detailOpen && activeParty && activeItem ? (
-          <aside id="compare-detail" className="compare-detail" aria-live="polite">
-            <div className="compare-detail-head">
-              <h2>詳細</h2>
-              <button
-                type="button"
-                className="compare-close"
-                aria-label="詳細を閉じる"
-                onClick={() => closeDetail(true)}
-              >
-                閉じる
-              </button>
-            </div>
-            <DetailBody
-              party={activeParty}
-              item={activeItem}
-              cell={activeCell}
-              sameTagParties={sameTagParties}
-              modelLabels={modelLabels}
-              formUrl={formUrl}
-              headingRef={detailHeadingRef}
+          <>
+            <div
+              className="compare-detail-backdrop"
+              aria-hidden="true"
+              onClick={() => closeDetail(true)}
             />
-            <p>
-              <button type="button" className="compare-back" onClick={backToTable}>
-                表に戻る
-              </button>
-            </p>
-          </aside>
+            <aside id="compare-detail" ref={detailRef} className="compare-detail" aria-live="polite">
+              <div className="compare-detail-head">
+                <h2>詳細</h2>
+                <button
+                  type="button"
+                  className="compare-close"
+                  aria-label="詳細を閉じる"
+                  onClick={() => closeDetail(true)}
+                >
+                  ×
+                </button>
+              </div>
+              <DetailBody
+                party={activeParty}
+                item={activeItem}
+                cell={activeCell}
+                sameTagParties={sameTagParties}
+                modelLabels={modelLabels}
+                formUrl={formUrl}
+                headingRef={detailHeadingRef}
+              />
+            </aside>
+          </>
         ) : null}
       </div>
     </div>

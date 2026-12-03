@@ -7,12 +7,15 @@ body:has(.compare-page) .wrap {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "toolbar"
-    "table"
-    "detail";
+    "table";
   gap: 1rem;
 }
 
 .compare-toolbar { grid-area: toolbar; }
+
+.compare-status-wrap {
+  position: relative;
+}
 
 .compare-status {
   display: flex;
@@ -23,13 +26,39 @@ body:has(.compare-page) .wrap {
 }
 
 .compare-panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  max-width: 44rem;
+  max-height: min(75vh, 36rem);
+  overflow-y: auto;
+  z-index: 30;
   border: 1px solid var(--line);
   background: var(--surface);
   padding: 0.75rem 1rem;
-  margin-bottom: 0.75rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
 }
 
-.compare-panel-close { margin: 0 0 0.5rem; }
+.compare-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.compare-panel-title {
+  font-weight: 700;
+}
+
+.compare-close {
+  padding: 0.15rem 0.55rem;
+  min-width: 2rem;
+  line-height: 1.2;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
 
 .compare-bulk-actions {
   margin-bottom: 0.4rem;
@@ -39,8 +68,6 @@ body:has(.compare-page) .wrap {
 
 #compare-table,
 #compare-detail { scroll-margin-top: 0.75rem; }
-
-.compare-detail { grid-area: detail; }
 
 .compare-scroll-wrap {
   position: relative;
@@ -70,7 +97,18 @@ body:has(.compare-page) .wrap {
   background: var(--surface);
 }
 
+.compare-scroll-inner {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.compare-scroll-pad {
+  display: none;
+}
+
 .compare-table {
+  flex: 0 0 auto;
   width: max-content;
   min-width: 100%;
   border-collapse: separate;
@@ -138,10 +176,25 @@ body:has(.compare-page) .wrap {
   color: var(--unstated);
 }
 
+.compare-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 39;
+}
+
 .compare-detail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  z-index: 40;
   background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 1rem 1.25rem;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.22);
 }
 
 .compare-detail-head {
@@ -172,20 +225,37 @@ body:has(.compare-page) .wrap {
 }
 
 @media (min-width: 768px) {
-  .compare-back { display: none; }
-
-  .compare-layout.has-detail {
-    grid-template-columns: minmax(0, 1fr) 20rem;
-    grid-template-areas:
-      "toolbar toolbar"
-      "table detail";
-    align-items: start;
+  .compare-scroll-pad {
+    display: block;
+    flex: 0 0 23rem;
   }
 
-  .compare-layout.has-detail .compare-detail {
-    position: sticky;
-    top: 0.75rem;
-    max-height: calc(100vh - 1.5rem);
-    overflow-y: auto;
+  .compare-detail-backdrop {
+    display: none;
+  }
+
+  .compare-detail {
+    top: 0;
+    left: auto;
+    right: 0;
+    bottom: 0;
+    width: 22rem;
+    max-width: calc(100vw - 2rem);
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    box-shadow: -4px 0 18px rgba(0, 0, 0, 0.14);
+  }
+}
+
+:root[data-theme="dark"] .compare-panel,
+:root[data-theme="dark"] .compare-detail {
+  box-shadow: -4px 0 22px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .compare-panel,
+  :root:not([data-theme="light"]) .compare-detail {
+    box-shadow: -4px 0 22px rgba(0, 0, 0, 0.5);
   }
 }
