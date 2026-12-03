@@ -7,6 +7,7 @@ import { PartyComparison } from "@/components/PartyComparison";
 import { ShortLabel } from "@/components/ShortLabel";
 import { loadCells, loadItemNotes, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl, type Item } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
+import "./item.css";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -31,10 +32,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function SiteNotice({ asOf }: { asOf: string }) {
   return (
-    <p>
+    <p className="item-notice">
       個人が運営し、政党の公式資料や公的データにもとづいて作成しています。データは{formatDate(asOf)}時点です。
       <Link href="/about">このサイトについて</Link>
     </p>
+  );
+}
+
+function SourceTypeText({ text }: { text: string }) {
+  const parts = text.split(/(主張|実態)/);
+  return (
+    <>
+      {parts.map((part, index) =>
+        part === "主張" || part === "実態" ? (
+          <Link key={`${part}-${index}`} href="/about#sources">
+            {part}
+          </Link>
+        ) : (
+          <span key={`${part}-${index}`}>{part}</span>
+        ),
+      )}
+    </>
   );
 }
 
@@ -79,15 +97,13 @@ export default async function ItemPage({ params }: Props) {
   if (item.id === "D03") {
     return (
       <div className="wide-page">
-        <p>
+        <nav className="item-top-nav" aria-label="ページ上部リンク">
           <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
-        </p>
-        <p>
           <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
-        </p>
+        </nav>
         <h1>{item.name}</h1>
         <SiteNotice asOf={itemsFile.as_of} />
-        <p>何を比べるか: {item.description}</p>
+        <p className="item-meta">何を比べるか: {item.description}</p>
         <p className="preparing">準備中</p>
         <ItemPager item={item} />
         {report}
@@ -101,21 +117,19 @@ export default async function ItemPage({ params }: Props) {
 
   return (
     <div className="wide-page">
-      <p>
+      <nav className="item-top-nav" aria-label="ページ上部リンク">
         <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
-      </p>
-      <p>
         <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
-      </p>
-      {item.id === "D01" || item.id === "D02b" ? (
-        <p>
+        {item.id === "D01" || item.id === "D02b" ? (
           <Link href={item.id === "D01" ? "/money#income" : "/money#donations"}>この項目を「お金の流れ」で見る</Link>
-        </p>
-      ) : null}
+        ) : null}
+      </nav>
       <h1>{item.name}</h1>
       <SiteNotice asOf={itemsFile.as_of} />
-      <p>何を比べるか: {item.description}</p>
-      <p>根拠の種類: {item.source_type}</p>
+      <p className="item-meta">何を比べるか: {item.description}</p>
+      <p className="item-meta">
+        根拠の種類: <SourceTypeText text={item.source_type} />
+      </p>
 
       {note ? (
         <aside>

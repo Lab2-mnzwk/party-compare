@@ -61,13 +61,17 @@ export function PartyComparison({
 
   const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
   const ordered = [...sorted.main, ...sorted.reference];
+  const referenceIds = new Set(sorted.reference.map((party) => party.id));
 
   return (
     <>
-      <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
-
-      <section>
-        <h2>区分ごとの党</h2>
+      <section id="tag-index">
+        <div className="tag-index-head">
+          <h2>区分ごとの党</h2>
+        </div>
+        <div className="tag-index-order">
+          <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+        </div>
         <ul className="tag-index">
           {positionTags.map((tag) => {
             const matches = ordered.filter((party) => byParty.get(party.id)?.position_tag === tag);
@@ -85,6 +89,7 @@ export function PartyComparison({
                         >
                           <ShortLabel name={party.name} shortName={party.short_name} />
                         </a>
+                        {referenceIds.has(party.id) ? <span className="ref-note">（参考欄）</span> : null}
                       </span>
                     ))}
               </li>

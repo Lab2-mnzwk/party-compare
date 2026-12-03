@@ -27,6 +27,11 @@ body:has(.home-entries) .wrap {
 
 .entry-panel.is-selected { display: block; }
 
+.home-compare-link {
+  margin: 0.4rem 0 0.85rem;
+  font-weight: 700;
+}
+
 .party-links {
   display: flex;
   flex-wrap: wrap;
@@ -56,10 +61,17 @@ body:has(.home-entries) .wrap {
 
   .entry-panel {
     display: block;
+    order: 1;
     border: 1px solid var(--line-soft);
     background: var(--surface);
     padding: 0.25rem 0.9rem 1rem;
   }
 
   .entry-panel h2 { margin-top: 0.8rem; }
+
+  .home-compare-link {
+    grid-column: 1 / -1;
+    order: 2;
+    margin: 0.25rem 0 0;
+  }
 }
