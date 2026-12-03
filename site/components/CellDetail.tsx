@@ -15,14 +15,22 @@ function repeatedUrls(sources: Source[]): Set<string> {
   return repeated;
 }
 
-export function CellDetail({ cell, modelLabels }: { cell: Cell; modelLabels: ModelLabelRule[] }) {
+export function CellDetail({
+  cell,
+  modelLabels,
+  omitSummary = false,
+}: {
+  cell: Cell;
+  modelLabels: ModelLabelRule[];
+  omitSummary?: boolean;
+}) {
   const sources = cell.sources ?? [];
   const notes = (cell.notes ?? "").trim();
   const showFigures = hasDisplayableFigures(cell.figures);
   const repeated = repeatedUrls(sources);
   return (
     <>
-      <p>{cell.summary}</p>
+      {omitSummary ? null : <p>{cell.summary}</p>}
       {showFigures && cell.figures ? (
         <FiguresView figures={cell.figures} sources={sources} positionTag={cell.position_tag} itemId={cell.item} />
       ) : null}

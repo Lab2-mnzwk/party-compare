@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { OrderControls, usePartyOrder } from "@/components/partyOrder";
-import { PartyBlock } from "@/components/PartyBlock";
 import { ShortLabel } from "@/components/ShortLabel";
+import { SummarySheet, type SummaryRow } from "@/components/SummarySheet";
 import type { Cell, ModelLabelRule, Party } from "@/lib/data";
 import { orderParties } from "@/lib/order";
 
@@ -17,15 +17,20 @@ type Props = {
   sangiinAsOf: string;
 };
 
-function openParty(id: string) {
-  const element = document.getElementById(`party-${id}`) as HTMLDetailsElement | null;
-  if (element) element.open = true;
-}
-
-function setAllParties(open: boolean) {
-  document.querySelectorAll<HTMLDetailsElement>("details.party-detail").forEach((element) => {
-    element.open = open;
-  });
+function partyRow(party: Party, cell: Cell | undefined, showCategory: boolean): SummaryRow {
+  return {
+    id: party.id,
+    anchor: `party-${party.id}`,
+    name: party.name,
+    shortName: party.short_name,
+    preferFullName: true,
+    tag: cell?.position_tag ?? "記録なし",
+    summary: cell?.summary ?? "",
+    cell,
+    linkHref: `/parties/${party.id}`,
+    formerName: party.former_name ?? undefined,
+    categoryNote: showCategory ? party.category : undefined,
+  };
 }
 
 export function PartyComparison({
@@ -39,13 +44,19 @@ export function PartyComparison({
 }: Props) {
   const { order, seed, choose } = usePartyOrder();
   const byParty = new Map(cells.map((cell) => [cell.party, cell]));
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+
+  function toggle(id: string) {
+    setOpen((current) => ({ ...current, [id]: !current[id] }));
+  }
+
+  function openParty(id: string) {
+    setOpen((current) => ({ ...current, [id]: true }));
+  }
 
   useEffect(() => {
-    const openFromHash = () => {
-      const id = window.location.hash.replace(/^#/, "");
-      if (id.startsWith("party-")) openParty(id.slice("party-".length));
-    };
-    openFromHash();
+    const id = window.location.hash.replace(/^#/, "");
+    if (id.startsWith("party-")) openParty(id.slice("party-".length));
   }, []);
 
   const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
@@ -83,39 +94,42 @@ export function PartyComparison({
       </section>
 
       <p className="open-all">
-        <button type="button" onClick={() => setAllParties(true)}>
+        <button
+          type="button"
+          onClick={() => setOpen(Object.fromEntries(ordered.map((party) => [party.id, true])))}
+        >
           すべて開く
         </button>
-        <button type="button" onClick={() => setAllParties(false)}>
+        <button type="button" onClick={() => setOpen({})}>
           すべて閉じる
         </button>
       </p>
 
       <section>
         <h2>本表</h2>
-        {sorted.main.map((party) => (
-          <PartyBlock
-            key={party.id}
-            party={party}
-            cell={byParty.get(party.id)}
-            showCategory={false}
-            modelLabels={modelLabels}
-          />
-        ))}
+        <SummarySheet
+          column="党"
+          rows={sorted.main.map((party) => partyRow(party, byParty.get(party.id), false))}
+          open={open}
+          onToggle={toggle}
+          modelLabels={modelLabels}
+          desktopLabel="根拠を開く"
+          phoneLabel="根拠を見る"
+        />
       </section>
 
       <section>
         <h2>参考欄</h2>
         <p>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</p>
-        {sorted.reference.map((party) => (
-          <PartyBlock
-            key={party.id}
-            party={party}
-            cell={byParty.get(party.id)}
-            showCategory
-            modelLabels={modelLabels}
-          />
-        ))}
+        <SummarySheet
+          column="党"
+          rows={sorted.reference.map((party) => partyRow(party, byParty.get(party.id), true))}
+          open={open}
+          onToggle={toggle}
+          modelLabels={modelLabels}
+          desktopLabel="根拠を開く"
+          phoneLabel="根拠を見る"
+        />
       </section>
     </>
   );

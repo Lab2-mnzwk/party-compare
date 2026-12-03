@@ -78,7 +78,7 @@ export default async function ItemPage({ params }: Props) {
 
   if (item.id === "D03") {
     return (
-      <>
+      <div className="wide-page">
         <p>
           <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
         </p>
@@ -91,7 +91,7 @@ export default async function ItemPage({ params }: Props) {
         <p className="preparing">準備中</p>
         <ItemPager item={item} />
         {report}
-      </>
+      </div>
     );
   }
 
@@ -100,7 +100,7 @@ export default async function ItemPage({ params }: Props) {
   const note = (loadItemNotes()[item.id] ?? "").trim();
 
   return (
-    <>
+    <div className="wide-page">
       <p>
         <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
       </p>
@@ -138,6 +138,6 @@ export default async function ItemPage({ params }: Props) {
 
       <ItemPager item={item} />
       {report}
-    </>
+    </div>
   );
 }

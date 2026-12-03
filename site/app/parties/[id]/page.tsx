@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CellDetail } from "@/components/CellDetail";
-import { OpenAll } from "@/components/OpenAll";
-import { OrderAwareLink } from "@/components/OrderAwareLink";
+import { PartyItems } from "@/components/PartyItems";
 import { ShortLabel } from "@/components/ShortLabel";
 import {
   groupItems,
@@ -14,7 +12,7 @@ import {
   reportFormUrl,
   type Cell,
 } from "@/lib/data";
-import { formatDate, missingCellLabel } from "@/lib/labels";
+import { formatDate, missingCellLabel, missingVerificationLabel } from "@/lib/labels";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -50,14 +48,32 @@ export default async function PartyPage({ params }: Props) {
   const party = partiesFile.parties.find((entry) => entry.id === id);
   if (!party) notFound();
 
-  const groups = groupItems(loadItemsFile().items);
   const modelLabels = loadModelLabels();
   const formUrl = reportFormUrl();
   const shugiin = partiesFile.diet_sources.shugiin;
   const sangiin = partiesFile.diet_sources.sangiin;
 
+  const groups = groupItems(loadItemsFile().items).map((group) => ({
+    category: group.category,
+    rows: group.items.map((item) => {
+      const cell = cellFor(item.id, party.id);
+      return {
+        id: item.id,
+        anchor: `item-${item.id}`,
+        name: item.name,
+        shortName: item.short_name,
+        tag: cell?.position_tag ?? missingCellLabel(item.id),
+        summary: cell?.summary ?? "",
+        cell,
+        linkHref: `/items/${item.id}`,
+        linkText: "この項目の比較を見る",
+        verifyFallback: cell ? undefined : missingVerificationLabel(item.id),
+      };
+    }),
+  }));
+
   return (
-    <>
+    <div className="wide-page">
       <p>
         <Link href="/">政党の一覧へ</Link>
       </p>
@@ -84,45 +100,13 @@ export default async function PartyPage({ params }: Props) {
         {formatDate(sangiin.as_of)}の公表資料）。
       </p>
 
-      <OpenAll selector="details.item-row" />
-
-      {groups.map((group) => (
-        <section key={group.category}>
-          <h2>{group.category}</h2>
-          {group.items.map((item) => {
-            const cell = cellFor(item.id, party.id);
-            const tag = cell?.position_tag ?? missingCellLabel(item.id);
-            return (
-              <details key={item.id} className="item-row">
-                <summary>
-                  <span className="item-title">
-                    <ShortLabel name={item.name} shortName={item.short_name} />
-                  </span>
-                  <span className="keep-term">
-                    区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
-                  </span>
-                </summary>
-                <div>
-                  <p>
-                    <OrderAwareLink href={`/items/${item.id}`}>この項目の比較を見る</OrderAwareLink>
-                  </p>
-                  {cell ? (
-                    <CellDetail cell={cell} modelLabels={modelLabels} />
-                  ) : (
-                    <p>{tag}</p>
-                  )}
-                </div>
-              </details>
-            );
-          })}
-        </section>
-      ))}
+      <PartyItems groups={groups} modelLabels={modelLabels} />
 
       {formUrl ? (
         <p>
           <a href={formUrl}>この党の記述の誤りを報告</a>
         </p>
       ) : null}
-    </>
+    </div>
   );
 }
