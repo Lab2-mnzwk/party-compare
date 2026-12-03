@@ -45,7 +45,7 @@ export function describeModel(value: string | null | undefined, rules: ModelLabe
   const lower = raw.toLowerCase();
   for (const rule of rules) {
     if (rule.match.some((word) => lower.includes(word.toLowerCase()))) {
-      return `${rule.label}（${raw}）`;
+      return rule.label;
     }
   }
   return raw;

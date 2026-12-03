@@ -12,7 +12,7 @@
   --link: #24507a;
   --accent-soft: #eef3f8;
   --accent-line: #c9d7e5;
-  --unstated: #6f747b;
+  --unstated: #5f646b;
 }
 
 :root[data-theme="dark"] {
@@ -75,10 +75,14 @@ a:hover { text-decoration-thickness: 2px; }
   position: absolute;
   left: 0.5rem;
   top: 0.5rem;
-  transform: translateY(-150%);
-  background: var(--surface);
-  color: var(--text);
-  padding: 0.25rem 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--text);
+  padding: 0.4rem 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .skip:focus { transform: none; }
@@ -101,6 +105,14 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .site-nav a { white-space: nowrap; }
+
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
 
 .site-name { margin: 0; font-weight: 700; }
 
@@ -164,7 +176,9 @@ button {
   content: "✓ ";
 }
 
-button abbr {
+a abbr,
+button abbr,
+abbr[title] {
   text-decoration: none;
 }
 
@@ -345,18 +359,27 @@ summary { cursor: pointer; }
 
 .sheet-title { grid-area: title; font-weight: 700; }
 .sheet-arrow { grid-area: arrow; line-height: 1.4; }
+.sheet-toggle {
+  padding: 0.15rem 0.45rem;
+  min-width: 2rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
 .sheet-tag { grid-area: tag; font-size: 1.15rem; font-weight: 700; }
 .sheet-summary { grid-area: summary; }
-.sheet-arrow-desktop { display: none; }
 
 .sheet-detail {
   margin-top: 0.6rem;
 }
 
+.sheet-detail-close {
+  margin: 0.9rem 0 0;
+}
+
 @media (min-width: 768px) {
   .sheet-head,
   .sheet-row {
-    grid-template-columns: 14rem 16rem minmax(0, 1fr) 1.5rem;
+    grid-template-columns: 14rem 16rem minmax(0, 1fr) 2.25rem;
     grid-template-areas: none;
   }
 
@@ -386,7 +409,4 @@ summary { cursor: pointer; }
   .sheet-row:hover {
     background: var(--line-soft);
   }
-
-  .sheet-arrow-desktop { display: inline; }
-  .sheet-arrow-phone { display: none; }
 }

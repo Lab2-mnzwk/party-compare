@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { CellDetail } from "@/components/CellDetail";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { ShortLabel } from "@/components/ShortLabel";
@@ -28,8 +29,8 @@ type Props = {
   open: Record<string, boolean>;
   onToggle: (id: string) => void;
   modelLabels: ModelLabelRule[];
-  desktopLabel: string;
-  phoneLabel: string;
+  desktopLabel?: string;
+  phoneLabel?: string;
 };
 
 function RowTitle({ row }: { row: SummaryRow }) {
@@ -37,7 +38,16 @@ function RowTitle({ row }: { row: SummaryRow }) {
   return <ShortLabel name={row.name} shortName={row.shortName} />;
 }
 
-export function SummarySheet({ column, rows, open, onToggle, modelLabels, desktopLabel, phoneLabel }: Props) {
+export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Props) {
+  const toggleRefs = useRef(new Map<string, HTMLButtonElement>());
+
+  function closeAndFocus(id: string) {
+    onToggle(id);
+    requestAnimationFrame(() => {
+      toggleRefs.current.get(id)?.focus();
+    });
+  }
+
   return (
     <div className="sheet" role="table">
       <div className="sheet-head" role="row">
@@ -49,20 +59,13 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels, deskto
       {rows.map((row) => {
         const isOpen = Boolean(open[row.id]);
         const glyph = isOpen ? "▾" : "▸";
+        const detailId = `${row.anchor}-detail`;
         return (
           <div key={row.id} id={row.anchor} className="sheet-entry">
             <div
               className="sheet-row"
               role="row"
-              tabIndex={0}
-              aria-expanded={isOpen}
               onClick={() => onToggle(row.id)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onToggle(row.id);
-                }
-              }}
             >
               <span className="sheet-title" role="cell">
                 <RowTitle row={row} />
@@ -74,16 +77,27 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels, deskto
                 {row.summary}
               </span>
               <span className="sheet-arrow" role="cell">
-                <span className="sheet-arrow-desktop" role="img" aria-label={desktopLabel}>
-                  {glyph}
-                </span>
-                <span className="sheet-arrow-phone" role="img" aria-label={phoneLabel}>
-                  {glyph}
-                </span>
+                <button
+                  ref={(el) => {
+                    if (el) toggleRefs.current.set(row.id, el);
+                    else toggleRefs.current.delete(row.id);
+                  }}
+                  type="button"
+                  className="sheet-toggle"
+                  aria-expanded={isOpen}
+                  aria-controls={detailId}
+                  aria-label={`${row.name}の根拠を${isOpen ? "閉じる" : "開く"}`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onToggle(row.id);
+                  }}
+                >
+                  <span aria-hidden="true">{glyph}</span>
+                </button>
               </span>
             </div>
             {isOpen ? (
-              <div className="sheet-detail">
+              <div id={detailId} className="sheet-detail">
                 <p>
                   {row.linkText ? (
                     <OrderAwareLink href={row.linkHref}>{row.linkText}</OrderAwareLink>
@@ -104,6 +118,11 @@ export function SummarySheet({ column, rows, open, onToggle, modelLabels, deskto
                     {row.verifyFallback ? <p className="verify-line">確認：{row.verifyFallback}</p> : null}
                   </>
                 )}
+                <p className="sheet-detail-close">
+                  <button type="button" onClick={() => closeAndFocus(row.id)}>
+                    閉じる
+                  </button>
+                </p>
               </div>
             ) : null}
           </div>
