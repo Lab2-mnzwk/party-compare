@@ -199,8 +199,8 @@ foreach ($file in $targetFiles) {
         if ($allowedTags -notcontains $pt) {
           $errors.Add("[$partyId] Invalid position_tag '$pt' (allowed: $($allowedTags -join ' / '))")
         }
-        if ($st -eq 'not_stated' -and $pt -notin @('明記なし', '該当データなし')) {
-          $warnings.Add("[$partyId] status='not_stated' but position_tag='$pt' (usually '明記なし' or '該当データなし')")
+        if ($st -eq 'not_stated' -and $pt -notin @('明記なし', '該当データなし', '記録なし')) {
+          $warnings.Add("[$partyId] status='not_stated' but position_tag='$pt' (usually '明記なし', '記録なし' or '該当データなし')")
         }
       }
 
