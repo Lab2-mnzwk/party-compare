@@ -12,7 +12,7 @@ import {
   reportFormUrl,
   type Cell,
 } from "@/lib/data";
-import { formatDate, verificationLabel } from "@/lib/labels";
+import { formatDate, missingCellLabel, verificationLabel } from "@/lib/labels";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -72,8 +72,7 @@ export default async function PartyPage({ params }: Props) {
           <h2>{group.category}</h2>
           {group.items.map((item) => {
             const cell = cellFor(item.id, party.id);
-            const tag = cell?.position_tag ?? "記録がない";
-            const mark = cell ? verificationLabel(cell.status, cell.verifier) : "記録がない";
+            const tag = cell?.position_tag ?? missingCellLabel(item.id);
             return (
               <details key={item.id} className="item-row">
                 <summary>
@@ -83,16 +82,16 @@ export default async function PartyPage({ params }: Props) {
                   <span>
                     区分: <span className={tag === "明記なし" ? "tag-unstated" : undefined}>{tag}</span>
                   </span>
-                  <span>確認: {mark}</span>
+                  {cell ? <span>確認: {verificationLabel(cell.status, cell.verifier)}</span> : null}
                 </summary>
                 <div>
                   <p>
-                    <OrderAwareLink href={`/items/${item.id}`}>この項目の14党の比較</OrderAwareLink>
+                    <OrderAwareLink href={`/items/${item.id}`}>この項目の比較を見る</OrderAwareLink>
                   </p>
                   {cell ? (
                     <CellDetail cell={cell} modelLabels={modelLabels} />
                   ) : (
-                    <p>この項目の記録がありません。</p>
+                    <p>{tag}</p>
                   )}
                 </div>
               </details>

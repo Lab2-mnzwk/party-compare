@@ -110,7 +110,7 @@ export function MoneyView({
             <ul>
               {withoutIncome.map((party) => (
                 <li key={party.id}>
-                  <abbr title={party.name}>{party.short_name}</abbr>：{income[party.id]?.reason || "この項目の記録がありません。"}
+                  <abbr title={party.name}>{party.short_name}</abbr>：{income[party.id]?.reason || "記録なし"}
                 </li>
               ))}
             </ul>
@@ -179,7 +179,7 @@ export function MoneyView({
                 })}
               </tbody>
             </table>
-            <p>四捨五入のため、割合の合計が100％にならない場合があります</p>
+            <p>四捨五入のため、割合の合計が100％にならない場合があります。</p>
           </div>
         ) : null}
       </section>
@@ -217,7 +217,7 @@ export function MoneyView({
             <tbody>
               {ordered.map((party) => {
                 const row = donations[party.id];
-                const tag = row?.positionTag || "記録がない";
+                const tag = row?.positionTag || "記録なし";
                 return (
                   <tr key={party.id}>
                     <th className="party-col" scope="row">

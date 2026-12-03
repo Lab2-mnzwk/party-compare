@@ -25,7 +25,7 @@ function incomeRecord(cell: Cell | undefined): IncomeRecord {
     pages: Object.fromEntries(INCOME_CATEGORIES.map(({ key }) => [
       key, originalPages(cell?.figures, cell?.sources ?? [], key),
     ])),
-    reason: cell?.summary?.trim() || "この項目の記録がありません。",
+    reason: cell?.summary?.trim() || "記録なし",
   };
 }
 
@@ -59,7 +59,7 @@ export default function MoneyPage() {
   const donations: Record<string, DonationRecord> = {};
   for (const party of partiesFile.parties) {
     income[party.id] = incomeRecord(incomeCells.get(party.id));
-    donations[party.id] = donationRecord(donationCells.get(party.id), claims.get(party.id) || "記録がない");
+    donations[party.id] = donationRecord(donationCells.get(party.id), claims.get(party.id) || "記録なし");
   }
 
   return (

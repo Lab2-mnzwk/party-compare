@@ -62,7 +62,7 @@ export default async function ItemPage({ params }: Props) {
       </p>
       {item.id === "D01" || item.id === "D02b" ? (
         <p>
-          <Link href={item.id === "D01" ? "/money#income" : "/money#donations"}>この項目をお金のページで見る</Link>
+          <Link href={item.id === "D01" ? "/money#income" : "/money#donations"}>この項目を「お金の流れ」で見る</Link>
         </p>
       ) : null}
       <h1>{item.name}</h1>

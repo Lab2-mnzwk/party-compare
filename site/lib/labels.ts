@@ -16,6 +16,10 @@ export function formatShare(amount: number, total: number): string {
   return `${pct.toFixed(1)}％`;
 }
 
+export function missingCellLabel(itemId: string): string {
+  return itemId === "D03" ? "準備中" : "記録なし";
+}
+
 export function verificationLabel(status: string, verifier: string | null | undefined): string {
   const hasVerifier = typeof verifier === "string" && verifier.trim() !== "";
   if (status === "verified") return "作成者が確認";

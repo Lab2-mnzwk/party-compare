@@ -14,8 +14,8 @@ export function PartyBlock({
   showCategory: boolean;
   modelLabels: ModelLabelRule[];
 }) {
-  const tag = cell?.position_tag ?? "記録がない";
-  const mark = cell ? verificationLabel(cell.status, cell.verifier) : "記録がない";
+  const tag = cell?.position_tag ?? "記録なし";
+  const mark = cell ? verificationLabel(cell.status, cell.verifier) : "記録なし";
   return (
     <details id={`party-${party.id}`} className="party party-detail">
       <summary>
@@ -33,7 +33,7 @@ export function PartyBlock({
         </p>
         {party.former_name ? <p>旧称: {party.former_name}</p> : null}
         {showCategory ? <p>掲載: {party.category}</p> : null}
-        {cell ? <CellDetail cell={cell} modelLabels={modelLabels} /> : <p>この項目の記録がありません。</p>}
+        {cell ? <CellDetail cell={cell} modelLabels={modelLabels} /> : <p>記録なし</p>}
       </div>
     </details>
   );

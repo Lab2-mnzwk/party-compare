@@ -10,7 +10,7 @@ import {
   writeCompareSearch,
   type CompareQueryState,
 } from "@/lib/compareQuery";
-import { describeModel, formatDate, verificationLabel } from "@/lib/labels";
+import { describeModel, formatDate, missingCellLabel, verificationLabel } from "@/lib/labels";
 import { orderParties, type OrderMode } from "@/lib/order";
 
 const MAIN_CATEGORY = "国政政党";
@@ -158,7 +158,7 @@ export function CompareView({
       <div className="compare-layout">
         <div className="compare-controls">
           <fieldset className="order-switch">
-            <legend>区分</legend>
+            <legend>分野</legend>
             <div className="order-buttons">
               {groups.map((group) => (
                 <button
@@ -218,8 +218,8 @@ export function CompareView({
         </div>
 
         <div className="compare-table-column">
-          {visible.length >= 4 ? (
-            <p className="compare-narrow-hint">表示する党を3つまでにすると読みやすくなります</p>
+          {shownItems.length >= 4 && visible.length > 0 ? (
+            <p className="compare-narrow-hint">表示する項目を2〜3つに絞ると横スクロールが減り、読みやすくなります。</p>
           ) : null}
           {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
           {visible.length === 0 ? <p>表示する党がありません。</p> : null}
@@ -322,7 +322,7 @@ function PartyRow({
       </th>
       {items.map((item) => {
         const cell = cellMap.get(`${party.id}:${item.id}`);
-        const tag = cell?.position_tag ?? "記録がない";
+        const tag = cell?.position_tag ?? missingCellLabel(item.id);
         const selected = active?.partyId === party.id && active.itemId === item.id;
         const matched = !selected && activeTag != null && cell?.position_tag === activeTag && active?.itemId === item.id;
         const className = selected ? "compare-cell is-selected" : matched ? "compare-cell is-match" : "compare-cell";
@@ -353,47 +353,47 @@ function DetailBody({
   modelLabels: ModelLabelRule[];
   formUrl: string;
 }) {
-  const tag = cell?.position_tag ?? "記録がない";
+  const tag = cell?.position_tag;
   const sources = cell?.sources ?? [];
   return (
     <>
       <p className="party-heading">{party.name}</p>
       <p>{item.name}</p>
-      <p>
-        区分: {tag === "明記なし" ? <span className="tag-unstated">明記なし</span> : tag}
-      </p>
-      <p>{cell ? cell.summary : "この項目の記録がありません。"}</p>
-      <h3>根拠</h3>
-      {sources.length === 0 ? (
-        <p>根拠のリンクはありません。</p>
-      ) : (
-        <ul className="sources">
-          {sources.map((source, index) => (
-            <li key={`${source.url}-${index}`}>
-              <a href={source.url}>{source.title || source.url}</a>
-              <p className="source-meta">
-                発行者: {source.publisher}　{source.source_type}　日付: {formatDate(source.published_at)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
-      <h3>同じ区分の党</h3>
-      {sameTagParties.length === 0 ? (
-        <p>該当なし</p>
-      ) : (
-        <p>
-          {sameTagParties.map((entry, index) => (
-            <span key={entry.id}>
-              {index > 0 ? "、" : null}
-              <abbr title={entry.name}>{entry.short_name}</abbr>
-            </span>
-          ))}
-        </p>
-      )}
-      <h3>確認段階</h3>
       {cell ? (
         <>
+          <p>
+            区分: {tag === "明記なし" ? <span className="tag-unstated">明記なし</span> : tag}
+          </p>
+          <p>{cell.summary}</p>
+          <h3>根拠</h3>
+          {sources.length === 0 ? (
+            <p>根拠のリンクはありません。</p>
+          ) : (
+            <ul className="sources">
+              {sources.map((source, index) => (
+                <li key={`${source.url}-${index}`}>
+                  <a href={source.url}>{source.title || source.url}</a>
+                  <p className="source-meta">
+                    発行者: {source.publisher}　{source.source_type}　日付: {formatDate(source.published_at)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <h3>同じ区分の党</h3>
+          {sameTagParties.length === 0 ? (
+            <p>該当なし</p>
+          ) : (
+            <p>
+              {sameTagParties.map((entry, index) => (
+                <span key={entry.id}>
+                  {index > 0 ? "、" : null}
+                  <abbr title={entry.name}>{entry.short_name}</abbr>
+                </span>
+              ))}
+            </p>
+          )}
+          <h3>確認段階</h3>
           <p>{verificationLabel(cell.status, cell.verifier)}</p>
           <p className="models">
             調査: {cell.researcher?.trim() ? describeModel(cell.researcher, modelLabels) : "記録なし"}
@@ -404,7 +404,7 @@ function DetailBody({
           </p>
         </>
       ) : (
-        <p>記録がない</p>
+        <p>{missingCellLabel(item.id)}</p>
       )}
       <p>
         <Link href={`/items/${item.id}`}>この項目のページ</Link>
