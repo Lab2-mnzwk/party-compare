@@ -6,22 +6,30 @@ body:has(.compare-page) .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "controls"
+    "toolbar"
     "table"
-    "detail"
-    "note";
+    "detail";
   gap: 1rem;
 }
 
-.compare-filters { grid-area: controls; margin-top: 0; border: 0; padding: 0; background: transparent; }
+.compare-toolbar { grid-area: toolbar; }
 
-.compare-filter-summary { display: none; }
-
-.compare-filter-count {
-  display: block;
-  font-weight: 400;
-  color: var(--muted);
+.compare-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 0.6rem 0 0.75rem;
 }
+
+.compare-panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.compare-panel-close { margin: 0 0 0.5rem; }
 
 .compare-table-column { grid-area: table; min-width: 0; }
 
@@ -29,15 +37,6 @@ body:has(.compare-page) .wrap {
 #compare-detail { scroll-margin-top: 0.75rem; }
 
 .compare-detail { grid-area: detail; }
-
-.compare-note { grid-area: note; margin: 0; }
-
-.compare-narrow-hint { margin: 0 0 0.6rem; }
-
-.compare-caption {
-  margin: 0 0 0.3rem;
-  font-weight: 700;
-}
 
 .compare-scroll {
   overflow-x: auto;
@@ -79,14 +78,17 @@ body:has(.compare-page) .wrap {
   background: transparent;
   border: 2px solid transparent;
   color: var(--text);
+  cursor: pointer;
+}
+
+.compare-table button.compare-cell:hover {
+  border-color: var(--text);
 }
 
 .compare-table button.compare-cell.is-selected {
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
-  font-weight: 700;
-  text-decoration: underline;
 }
 
 .compare-table button.compare-cell.is-match {
@@ -110,28 +112,14 @@ body:has(.compare-page) .wrap {
 
 .compare-detail h2 { margin-top: 0; }
 
-@media (max-width: 767px) {
-  .compare-filters {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    padding: 0.5rem 0.75rem;
-  }
-
-  .compare-filter-summary { display: list-item; }
-}
-
 @media (min-width: 768px) {
-  .compare-narrow-hint,
   .compare-back { display: none; }
-
-  .compare-filters > .compare-controls { display: block !important; }
 
   .compare-layout.has-detail {
     grid-template-columns: minmax(0, 1fr) 20rem;
     grid-template-areas:
-      "controls controls"
-      "table detail"
-      "note note";
+      "toolbar toolbar"
+      "table detail";
     align-items: start;
   }
 

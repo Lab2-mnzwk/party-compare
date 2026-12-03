@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { OrderControls } from "@/components/partyOrder";
+import { ORDER_OPTIONS, OrderControls } from "@/components/partyOrder";
 import { ShortLabel } from "@/components/ShortLabel";
 import { VerificationLine } from "@/components/VerificationLine";
 import type { ModelLabelRule, Party } from "@/lib/data";
@@ -82,19 +82,21 @@ export function CompareView({
 }) {
   const [query, setQuery] = useState<CompareQueryState>(() => defaultCompareQuery(groups));
   const [picked, setPicked] = useState<Pick | null>(null);
-  const filtersRef = useRef<HTMLDetailsElement>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const panelButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const details = filtersRef.current;
-    if (!details) return;
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const openOnDesktop = () => {
-      if (desktop.matches) details.open = true;
+    if (!panelOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setPanelOpen(false);
+      panelButtonRef.current?.focus();
     };
-    openOnDesktop();
-    desktop.addEventListener("change", openOnDesktop);
-    return () => desktop.removeEventListener("change", openOnDesktop);
-  }, []);
+    window.addEventListener("keydown", onKey);
+    panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panelOpen]);
 
   useEffect(() => {
     const parsed = parseCompareSearch(window.location.search, groups, mainIdsOf(parties));
@@ -168,6 +170,12 @@ export function CompareView({
       ? visible.filter((party) => cellMap.get(`${party.id}:${activeItem.id}`)?.position_tag === activeCell.position_tag)
       : [];
   const detailOpen = activeParty != null && activeItem != null;
+  const orderLabel = ORDER_OPTIONS.find((option) => option.id === query.order)?.label ?? "五十音順";
+
+  function closePanel() {
+    setPanelOpen(false);
+    panelButtonRef.current?.focus();
+  }
 
   useEffect(() => {
     if (!detailOpen) return;
@@ -182,85 +190,83 @@ export function CompareView({
     <div className="compare-page">
       <h1>比較表</h1>
       <div className={detailOpen ? "compare-layout has-detail" : "compare-layout"}>
-        <details className="compare-filters" ref={filtersRef}>
-          <summary className="compare-filter-summary">
-            表示する項目・党を選ぶ
-            <span className="compare-filter-count">
-              {query.category}、項目 {shownItems.length}件、党 {visible.length}件
-            </span>
-          </summary>
-          <div className="compare-controls">
-          <fieldset className="order-switch">
-            <legend>分野</legend>
-            <div className="order-buttons">
-              {groups.map((group) => (
-                <button
-                  key={group.category}
-                  type="button"
-                  aria-pressed={query.category === group.category}
-                  onClick={() => chooseCategory(group.category)}
-                >
-                  {group.category}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="order-switch">
-            <legend>項目</legend>
-            <div className="order-buttons">
-              {categoryItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={query.itemIds.includes(item.id)}
-                  onClick={() => toggleItem(item.id)}
-                >
-                  <ShortLabel name={item.name} shortName={item.short_name} />
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="order-switch">
-            <legend>党</legend>
-            <div className="order-buttons">
-              {sorted.main.map((party) => (
-                <button
-                  key={party.id}
-                  type="button"
-                  aria-pressed={!hidden.has(party.id)}
-                  onClick={() => toggleParty(party.id)}
-                >
-                  <ShortLabel name={party.name} shortName={party.short_name} />
-                </button>
-              ))}
-            </div>
-            <div className="order-buttons">
+        <div className="compare-toolbar">
+          <div className="order-buttons" role="group" aria-label="分野">
+            {groups.map((group) => (
               <button
+                key={group.category}
                 type="button"
-                aria-pressed={query.includeReference}
-                onClick={() => commit({ ...query, includeReference: !query.includeReference })}
+                aria-pressed={query.category === group.category}
+                onClick={() => chooseCategory(group.category)}
               >
-                参考欄を含める
+                {group.category}
               </button>
-            </div>
-          </fieldset>
-
-          <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+            ))}
           </div>
-        </details>
+          <p className="compare-status">
+            <span>
+              表示中：項目 {shownItems.length}件・党 {visible.length}件・{orderLabel}
+            </span>
+            <button ref={panelButtonRef} type="button" onClick={() => setPanelOpen(true)}>
+              表示を変更
+            </button>
+          </p>
+          {panelOpen ? (
+            <div className="compare-panel" ref={panelRef} role="region" aria-label="表示を変更">
+              <p className="compare-panel-close">
+                <button type="button" onClick={closePanel}>
+                  閉じる
+                </button>
+              </p>
+              <fieldset className="order-switch">
+                <legend>項目</legend>
+                <div className="order-buttons">
+                  {categoryItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={query.itemIds.includes(item.id)}
+                      onClick={() => toggleItem(item.id)}
+                    >
+                      <ShortLabel name={item.name} shortName={item.short_name} />
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="order-switch">
+                <legend>党</legend>
+                <div className="order-buttons">
+                  {sorted.main.map((party) => (
+                    <button
+                      key={party.id}
+                      type="button"
+                      aria-pressed={!hidden.has(party.id)}
+                      onClick={() => toggleParty(party.id)}
+                    >
+                      <ShortLabel name={party.name} shortName={party.short_name} />
+                    </button>
+                  ))}
+                </div>
+                <div className="order-buttons">
+                  <button
+                    type="button"
+                    aria-pressed={query.includeReference}
+                    onClick={() => commit({ ...query, includeReference: !query.includeReference })}
+                  >
+                    参考欄を含める
+                  </button>
+                </div>
+              </fieldset>
+              <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+            </div>
+          ) : null}
+        </div>
 
         <div className="compare-table-column" id="compare-table">
-          {shownItems.length >= 4 && visible.length > 0 ? (
-            <p className="compare-narrow-hint">表示する項目を2〜3つに絞ると、横のスクロールが減って読みやすくなります。</p>
-          ) : null}
           {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
           {visible.length === 0 ? <p>表示する党がありません。</p> : null}
           {shownItems.length > 0 && visible.length > 0 ? (
-            <>
-              <p className="compare-caption">行は党、列は項目。マスは区分。</p>
-              <div className="compare-scroll">
+            <div className="compare-scroll">
                 <table className="compare-table">
                   <thead>
                   <tr>
@@ -291,7 +297,7 @@ export function CompareView({
                       <th className="party-col" scope="row">
                         参考欄
                       </th>
-                      <td colSpan={shownItems.length}>議席はあるが政党要件を満たさない団体と、清算手続き中の団体。</td>
+                      <td colSpan={shownItems.length} />
                     </tr>
                   ) : null}
                   {visibleReference.map((party) => (
@@ -308,7 +314,6 @@ export function CompareView({
                 </tbody>
                 </table>
               </div>
-            </>
           ) : null}
         </div>
 
@@ -334,10 +339,6 @@ export function CompareView({
             </p>
           </aside>
         ) : null}
-
-        <p className="compare-note">
-          区分は党の公約・政策集などに基づく分類です。区分だけで判断せず、要約と根拠もあわせてご覧ください。「明記なし」は、確認した資料に該当する記述が見当たらなかったという意味です。
-        </p>
       </div>
     </div>
   );
