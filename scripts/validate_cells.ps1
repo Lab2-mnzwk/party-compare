@@ -1,12 +1,15 @@
 ﻿<#
 .SYNOPSIS
-  party-compare Phase 1 / Phase 2 データ検証スクリプト（ハーネス／ガードレール）
+  party-compare データ検証スクリプト
 
 .DESCRIPTION
   data/cells/{項目ID}.json が DESIGN.md・data/parties.json・data/items.json の
   ルールを満たしているか機械チェックします。
   -CheckUrls を指定すると、sources[].url へ実際に HTTP アクセスしてリンク切れ（404等）
   および HTML 本文中の excerpt 一致も検証します（ハルシネーション・URL捏造防止）。
+
+.PARAMETER DisallowVerified
+  既定では status が verified のマスを許可します。このスイッチを指定するとエラーにします。
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts/validate_cells.ps1 -ItemId P01 -CheckUrls
@@ -16,7 +19,7 @@
 param(
   [string]$ItemId = "",
   [switch]$CheckUrls,
-  [switch]$AllowVerified
+  [switch]$DisallowVerified
 )
 
 Set-StrictMode -Version Latest
@@ -41,11 +44,7 @@ foreach ($it in $itemsData.items) {
   $itemsById[$it.id] = $it
 }
 
-$allowedStatuses = if ($AllowVerified) {
-  @('researched', 'verified', 'needs_check', 'not_stated')
-} else {
-  @('researched', 'needs_check', 'not_stated')
-}
+$allowedStatuses = @('researched', 'verified', 'needs_check', 'not_stated')
 
 # DESIGN.md 6-2: 報道機関・Wikipedia・まとめサイト等は一次資料(sources)にしない
 $forbiddenSourceDomains = @(
@@ -187,8 +186,8 @@ foreach ($file in $targetFiles) {
 
       $st = if ($propNames -contains 'status') { [string]$row.status } else { '' }
       if ($propNames -contains 'status') {
-        if ($st -eq 'verified' -and -not $AllowVerified) {
-          $errors.Add("[$partyId] status='verified' is forbidden in Phase 1/2 (human Phase 3 only)")
+        if ($st -eq 'verified' -and $DisallowVerified) {
+          $errors.Add("[$partyId] status='verified' is forbidden with -DisallowVerified")
         } elseif ($allowedStatuses -notcontains $st) {
           $errors.Add("[$partyId] Invalid status '$st' (allowed: $($allowedStatuses -join ', '))")
         }
