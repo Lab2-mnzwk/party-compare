@@ -99,6 +99,7 @@ export default function AboutPage() {
             {formatDate(shugiin.as_of)}、参院は{formatDate(sangiin.as_of)}の公表資料に基づきます。
           </li>
           <li>ランダムを選ぶと、党の並びをランダムに表示します。同じURLを開けば、同じ順で表示されます。</li>
+          <li>項目ページでは「区分ごと」も選べます。本表の党を区分ごとにまとめて表示します（区分の中は五十音順）。</li>
         </ul>
       </section>
 

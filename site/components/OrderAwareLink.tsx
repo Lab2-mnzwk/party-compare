@@ -16,14 +16,17 @@ export function OrderAwareLink({
     const params = new URLSearchParams(window.location.search);
     const order = params.get("order");
     const next = new URLSearchParams();
-    if (order === "yomi" || order === "seats" || order === "random") next.set("order", order);
+    const allowTag = href.startsWith("/items/");
+    if (order === "yomi" || order === "seats" || order === "random" || (allowTag && order === "tag")) {
+      next.set("order", order);
+    }
     if (order === "random") {
       const seed = params.get("seed");
       if (seed && /^\d+$/.test(seed)) next.set("seed", seed);
     }
     const query = next.toString();
     setSuffix(query ? `?${query}` : "");
-  }, []);
+  }, [href]);
 
   return <Link href={`${href}${suffix}`}>{children}</Link>;
 }

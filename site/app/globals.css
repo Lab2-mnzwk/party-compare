@@ -437,19 +437,52 @@ summary { cursor: pointer; }
 
   .sheet-head,
   .sheet-row {
-    grid-template-columns: 14rem 16rem minmax(0, 1fr) 2.25rem;
+    grid-template-columns: 17.5rem 14.5rem minmax(0, 1fr) 2.25rem;
     grid-template-areas: none;
   }
 
   .sheet-head {
     display: grid;
+    align-items: center;
     font-weight: 700;
     font-size: 0.92rem;
     color: var(--text);
     background: var(--line-soft);
     border: 1px solid var(--line);
     border-radius: 4px;
-    padding: 0.45rem 0.9rem;
+    padding: 0.4rem 0.9rem;
+  }
+
+  .sheet-head-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .sheet-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  .sheet-head-btn {
+    padding: 0.14rem 0.48rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+
+  .sheet-head-btn.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 600;
   }
 
   .sheet-title,

@@ -23,14 +23,43 @@ body:has(.home-entries) .wrap {
   color: var(--on-accent);
 }
 
+.home-compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.home-compare-btn {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-compare-btn:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+.home-compare-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
 .entry-panel { display: none; }
 
 .entry-panel.is-selected { display: block; }
-
-.home-compare-link {
-  margin: 0.4rem 0 0.85rem;
-  font-weight: 700;
-}
 
 .party-links {
   display: flex;
@@ -70,11 +99,5 @@ body:has(.home-entries) .wrap {
   .entry-panel h2 {
     margin-top: 0.8rem;
     border-bottom-width: 1px;
-  }
-
-  .home-compare-link {
-    grid-column: 1 / -1;
-    order: 2;
-    margin: 0.25rem 0 0;
   }
 }

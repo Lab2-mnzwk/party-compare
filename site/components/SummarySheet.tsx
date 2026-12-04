@@ -28,6 +28,9 @@ type Props = {
   open: Record<string, boolean>;
   onToggle: (id: string) => void;
   modelLabels: ModelLabelMap;
+  hideHead?: boolean;
+  columnControls?: React.ReactNode;
+  summaryControls?: React.ReactNode;
   desktopLabel?: string;
   phoneLabel?: string;
 };
@@ -37,15 +40,32 @@ function RowTitle({ row }: { row: SummaryRow }) {
   return <ShortLabel name={row.name} shortName={row.shortName} />;
 }
 
-export function SummarySheet({ column, rows, open, onToggle, modelLabels }: Props) {
+export function SummarySheet({
+  column,
+  rows,
+  open,
+  onToggle,
+  modelLabels,
+  hideHead = false,
+  columnControls,
+  summaryControls,
+}: Props) {
   return (
     <div className="sheet" role="table">
-      <div className="sheet-head" role="row">
-        <span role="columnheader">{column}</span>
-        <span role="columnheader">区分</span>
-        <span role="columnheader">要約</span>
-        <span role="columnheader" />
-      </div>
+      {hideHead ? null : (
+        <div className="sheet-head" role="row">
+          <span className="sheet-head-cell" role="columnheader">
+            <span>{column}</span>
+            {columnControls ? <span className="sheet-head-actions">{columnControls}</span> : null}
+          </span>
+          <span role="columnheader">区分</span>
+          <span className="sheet-head-cell" role="columnheader">
+            <span>要約</span>
+            {summaryControls ? <span className="sheet-head-actions">{summaryControls}</span> : null}
+          </span>
+          <span role="columnheader" />
+        </div>
+      )}
       {rows.map((row) => {
         const isOpen = Boolean(open[row.id]);
         const glyph = isOpen ? "▾" : "▸";

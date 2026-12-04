@@ -110,10 +110,6 @@ export function HomeEntries({
         ))}
       </div>
 
-      <p className="home-compare-link">
-        <Link href="/compare">比較表をつくる</Link>
-      </p>
-
       <section
         id="entry-panel-theme"
         className={entry === "theme" ? "entry-panel is-selected" : "entry-panel"}
