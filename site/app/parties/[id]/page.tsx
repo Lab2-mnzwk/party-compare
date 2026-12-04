@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PartyItems } from "@/components/PartyItems";
@@ -26,14 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const party = loadPartiesFile().parties.find((entry) => entry.id === id);
   if (!party) return { title: "党" };
   const description = `${party.name}の各項目での立場と根拠。`;
-  return {
-    title: party.name,
-    description,
-    openGraph: {
-      title: `${party.name}｜政党比較`,
-      description,
-    },
-  };
+  return pageMetadata(`/parties/${party.id}`, party.name, description);
 }
 
 function cellFor(itemId: string, partyId: string): Cell | undefined {

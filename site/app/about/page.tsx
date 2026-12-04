@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { loadCells, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 import { formatDate, verificationLabel } from "@/lib/labels";
 import { orderParties } from "@/lib/order";
 import "./about.css";
 
-export const metadata: Metadata = {
-  title: "このサイトについて",
-  description: "データの集め方と検証の手順、確認の限界、項目の選び方、更新の時期、作成者の立場の開示。",
-  openGraph: {
-    title: "このサイトについて｜政党比較",
-    description: "データの集め方と検証の手順、確認の限界、項目の選び方、更新の時期、作成者の立場の開示。",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/about",
+  "このサイトについて",
+  "データの集め方と検証の手順、確認の限界、項目の選び方、作成者の立場、アクセス解析について説明します。",
+);
 
 const STAGE_ORDER = ["AIが調査", "AIが照合", "作成者が確認", "確認中"] as const;
 
@@ -266,6 +264,7 @@ export default function AboutPage() {
         <h2>更新履歴</h2>
         <ul>
           <li>2026年12月2日　初めて公開しました。項目ごとのページに、14党の立場と根拠を縦に並べました。</li>
+          <li>2026年12月4日　第2版を公開。検索エンジンへの掲載とアクセス解析を始める。</li>
         </ul>
       </section>
     </>

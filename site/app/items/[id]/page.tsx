@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LinkedText } from "@/components/LinkedText";
@@ -19,15 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const item = loadItemsFile().items.find((entry) => entry.id === id);
   if (!item) return { title: "項目" };
-  const description = item.id === "D03" ? `${item.description}（準備中）` : item.description;
-  return {
-    title: item.name,
-    description,
-    openGraph: {
-      title: `${item.name}｜政党比較`,
-      description,
-    },
-  };
+  return pageMetadata(`/items/${item.id}`, item.name, item.description);
 }
 
 function SourceTypeText({ text }: { text: string }) {

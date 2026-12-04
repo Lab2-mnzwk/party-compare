@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { CompareView } from "@/components/CompareView";
 import { groupItems, loadCells, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl } from "@/lib/data";
 import "./compare.css";
 
 const description = "選んだ党と項目の区分を、一つの表で見る。";
 
-export const metadata: Metadata = {
-  title: "比較表",
-  description,
-  openGraph: {
-    title: "比較表｜政党比較",
-    description,
-  },
-};
+export const metadata: Metadata = pageMetadata("/compare", "比較表", description);
 
 export default function ComparePage() {
   const itemsFile = loadItemsFile();

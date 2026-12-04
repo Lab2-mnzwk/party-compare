@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build"
+    "build": "next build",
+    "postbuild": "node finalize-export.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

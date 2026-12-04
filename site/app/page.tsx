@@ -1,8 +1,15 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { HomeEntries } from "@/components/HomeEntries";
 import { groupItems, loadItemsFile, loadPartiesFile, loadPartyReadings } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
 import "./home.css";
+
+const description =
+  "政治とお金、安全保障・原発・憲法などへの立場を、根拠とした資料へのリンクとともに一覧にしています。";
+
+export const metadata: Metadata = pageMetadata("/", "政党比較", description);
 
 export default function HomePage() {
   const itemsFile = loadItemsFile();
@@ -12,7 +19,7 @@ export default function HomePage() {
   return (
     <>
       <h1>政党比較</h1>
-      <p className="lead">政治とお金、安全保障・原発・憲法などへの立場を、根拠とした資料へのリンクとともに一覧にしています。</p>
+      <p className="lead">{description}</p>
 
       <div className="home-compare-bar">
         <Link className="home-compare-btn" href="/compare">

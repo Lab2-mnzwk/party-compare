@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { MoneyView, type DonationRecord, type IncomeRecord } from "@/components/MoneyView";
 import { loadCells, loadPartiesFile, loadPartyReadings, type Cell } from "@/lib/data";
 import { originalPages, organizationValueKey } from "@/lib/figures";
@@ -9,14 +10,7 @@ const description = "令和7年分の収入の割合と、企業・団体献金�
 const CORPORATE_KEY = "法人その他の団体からの寄附";
 const CORPORATE_DONORS = "法人その他の団体";
 
-export const metadata: Metadata = {
-  title: "政治資金",
-  description,
-  openGraph: {
-    title: "政治資金｜政党比較",
-    description,
-  },
-};
+export const metadata: Metadata = pageMetadata("/money", "政治資金", description);
 
 function incomeRecord(cell: Cell | undefined): IncomeRecord {
   return {
