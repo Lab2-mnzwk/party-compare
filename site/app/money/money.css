@@ -27,12 +27,21 @@ body:has(.money-page) .wrap {
   scroll-margin-top: 0.75rem;
 }
 
-.money-order-slot {
-  position: relative;
+.money-chart-head {
+  display: none;
 }
 
-.money-order-slot .party-ctrl-desktop {
-  margin: 0.4rem 0 0.65rem;
+.money-party-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.money-party-head .party-ctrl-desktop,
+.money-chart-head .party-ctrl-desktop {
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .money-income-head {
@@ -146,10 +155,30 @@ body:has(.money-page) .wrap {
   box-shadow: 1px 0 0 var(--line);
 }
 
+.money-table thead .party-col {
+  white-space: normal;
+}
+
 .note-mark {
   font-size: 0.75em;
   margin-left: 0.2rem;
   white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .money-chart-head {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 14rem;
+    gap: 0.35rem 0.75rem;
+    align-items: center;
+    margin: 0.15rem 0 0.45rem;
+    padding: 0.35rem 0.45rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: var(--line-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
 }
 
 @media (max-width: 767px) {

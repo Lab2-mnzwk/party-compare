@@ -66,22 +66,6 @@ export function MoneyView({
       <p>
         令和7年分の政治資金収支報告書（総務大臣届出分）をもとに、党本部と党の政治資金団体の収入・寄附の一部をまとめています。都道府県の選挙管理委員会に届け出る政党支部や、議員個人の政治団体の分は含みません（政治資金の全体像を網羅するものではありません）。
       </p>
-      <PartyControls
-        order={order}
-        onOrder={(next) => {
-          if (next !== "tag") choose(next);
-        }}
-        shugiinAsOf={shugiinAsOf}
-        sangiinAsOf={sangiinAsOf}
-      >
-        {({ mobileBar, headerActions, popover }) => (
-          <div className="money-order-slot">
-            {mobileBar}
-            {headerActions}
-            {popover}
-          </div>
-        )}
-      </PartyControls>
 
       <section id="income">
         <h2>1. 本部の収入の内訳</h2>
@@ -106,9 +90,28 @@ export function MoneyView({
           ) : null}
         </div>
 
-        {viewMode === "chart" ? (
+        <PartyControls
+          order={order}
+          onOrder={(next) => {
+            if (next !== "tag") choose(next);
+          }}
+          shugiinAsOf={shugiinAsOf}
+          sangiinAsOf={sangiinAsOf}
+        >
+          {({ mobileBar, headerActions, popover }) =>
+            viewMode === "chart" ? (
           <>
             <p>数値は、政党交付金の割合と収入の合計です。</p>
+            {mobileBar}
+            {popover}
+            <div className="money-chart-head">
+              <div className="money-party-head">
+                <span>党</span>
+                {headerActions}
+              </div>
+              <div>収入の内訳</div>
+              <div>数値</div>
+            </div>
             {withIncome.map((party) => {
               const values = income[party.id].values;
               if (!values) return null;
@@ -138,15 +141,20 @@ export function MoneyView({
               );
             })}
           </>
-        ) : (
+            ) : (
           <>
             <p className="money-caption">本部の収入の内訳です（金額の単位は円）。</p>
+            {mobileBar}
+            {popover}
             <div className="money-scroll">
               <table className="money-table">
                 <thead>
                   <tr>
                     <th className="party-col" scope="col">
-                      党
+                      <span className="money-party-head">
+                        <span>党</span>
+                        {headerActions}
+                      </span>
                     </th>
                     {INCOME_CATEGORIES.map((category) => (
                       <th key={category.key} scope="col">
@@ -184,7 +192,9 @@ export function MoneyView({
             </div>
             <p>四捨五入のため、割合の合計が100％にならない場合があります。</p>
           </>
-        )}
+            )
+          }
+        </PartyControls>
 
         {withoutIncome.length > 0 ? (
           <>
@@ -208,12 +218,27 @@ export function MoneyView({
       <section id="donations">
         <h2>2. 企業・団体献金：主張と記録</h2>
         <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額です（政党支部が受けた分は除きます）。</p>
+        <PartyControls
+          order={order}
+          onOrder={(next) => {
+            if (next !== "tag") choose(next);
+          }}
+          shugiinAsOf={shugiinAsOf}
+          sangiinAsOf={sangiinAsOf}
+        >
+          {({ mobileBar, headerActions, popover }) => (
+            <>
+              {mobileBar}
+              {popover}
         <div className="money-scroll">
           <table className="money-table">
             <thead>
               <tr>
                 <th className="party-col" scope="col">
-                  党
+                  <span className="money-party-head">
+                    <span>党</span>
+                    {headerActions}
+                  </span>
                 </th>
                 <th scope="col">
                   <Link href={`/items/M01${query}`}>主張</Link>
@@ -284,6 +309,9 @@ export function MoneyView({
             </tbody>
           </table>
         </div>
+            </>
+          )}
+        </PartyControls>
         <p id="money-note-1">
           注1　「禁止」は、法律で企業・団体献金を禁じることへの立場です。今の法律のもとで寄附を受けることは、違法ではありません。
         </p>
