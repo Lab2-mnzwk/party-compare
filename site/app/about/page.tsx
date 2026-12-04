@@ -198,6 +198,13 @@ export default function AboutPage() {
         <p>内容を訂正した場合は、訂正日と内容をその党の注記と、このページの更新履歴に記録します。</p>
       </section>
 
+      <section id="analytics">
+        <h2>アクセス解析</h2>
+        <p>
+          このサイトでは、閲覧数を数えるために Vercel Web Analytics を使っています。Cookie は使わず、閲覧したページや参照元などを集計し、個人を特定できる情報は収集しません。このサイトは、集計したデータを広告に使いません。
+        </p>
+      </section>
+
       <section id="disclosure">
         <h2>作成者の立場の開示</h2>
         <p>作成者は個人で、自費で運営しています。広告や寄付は受けていません。</p>
