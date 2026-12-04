@@ -5,7 +5,7 @@ export const THEME_STORAGE_KEY = "party-compare-theme";
 export const THEME_OPTIONS: { id: ThemeChoice; label: string }[] = [
   { id: "light", label: "ライト" },
   { id: "dark", label: "ダーク" },
-  { id: "system", label: "システム" },
+  { id: "system", label: "自動" },
 ];
 
 export function isThemeChoice(value: string | null): value is ThemeChoice {

@@ -8,6 +8,7 @@ import type { Cell, ModelLabelMap, Party } from "@/lib/data";
 import { orderParties, type OrderMode } from "@/lib/order";
 
 type ItemOrderMode = OrderMode | "tag";
+type PopoverKind = "order" | "party" | "tag" | null;
 
 const ITEM_ORDER_OPTIONS: { id: ItemOrderMode; label: string }[] = [
   { id: "yomi", label: "五十音順" },
@@ -32,10 +33,14 @@ function newSeed(): number {
   return buffer[0] % 1000000000;
 }
 
-function readItemQuery(allIds: Set<string>): {
+function readItemQuery(
+  allIds: Set<string>,
+  allTags: Set<string>,
+): {
   order: ItemOrderMode;
   seed: number | null;
   hiddenIds: string[];
+  selectedTags: string[] | null;
 } {
   const params = new URLSearchParams(window.location.search);
   const raw = params.get("order");
@@ -52,10 +57,25 @@ function readItemQuery(allIds: Set<string>): {
     .split(",")
     .map((id) => id.trim())
     .filter((id) => id !== "" && allIds.has(id));
-  return { order, seed, hiddenIds };
+
+  let selectedTags: string[] | null = null;
+  if (params.has("tags")) {
+    const requested = (params.get("tags") ?? "")
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter((tag) => tag !== "" && allTags.has(tag));
+    selectedTags = requested;
+  }
+
+  return { order, seed, hiddenIds, selectedTags };
 }
 
-function writeItemQuery(order: ItemOrderMode, seed: number | null, hiddenIds: string[]) {
+function writeItemQuery(
+  order: ItemOrderMode,
+  seed: number | null,
+  hiddenIds: string[],
+  selectedTags: string[] | null,
+) {
   const url = new URL(window.location.href);
   if (order === "yomi") url.searchParams.delete("order");
   else url.searchParams.set("order", order);
@@ -63,6 +83,8 @@ function writeItemQuery(order: ItemOrderMode, seed: number | null, hiddenIds: st
   else url.searchParams.delete("seed");
   if (hiddenIds.length > 0) url.searchParams.set("hide", hiddenIds.join(","));
   else url.searchParams.delete("hide");
+  if (selectedTags !== null) url.searchParams.set("tags", selectedTags.join(","));
+  else url.searchParams.delete("tags");
   window.history.replaceState(null, "", url);
 }
 
@@ -102,8 +124,9 @@ export function PartyComparison({
   const [order, setOrder] = useState<ItemOrderMode>("yomi");
   const [seed, setSeed] = useState<number | null>(null);
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [selectedTags, setSelectedTags] = useState<string[] | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [popover, setPopover] = useState<"order" | "filter" | null>(null);
+  const [popover, setPopover] = useState<PopoverKind>(null);
 
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -111,25 +134,35 @@ export function PartyComparison({
 
   const byParty = new Map(cells.map((cell) => [cell.party, cell]));
 
+  const availableTags = [...positionTags];
+  for (const party of parties) {
+    const tag = byParty.get(party.id)?.position_tag ?? "記録なし";
+    if (!availableTags.includes(tag)) availableTags.push(tag);
+  }
+
   useEffect(() => {
     const allIds = new Set(parties.map((party) => party.id));
+    const allTags = new Set(availableTags);
     const apply = () => {
-      const current = readItemQuery(allIds);
+      const current = readItemQuery(allIds, allTags);
       if (current.order === "random" && current.seed == null) {
         const nextSeed = newSeed();
         setOrder("random");
         setSeed(nextSeed);
         setHiddenIds(current.hiddenIds);
-        writeItemQuery("random", nextSeed, current.hiddenIds);
+        setSelectedTags(current.selectedTags);
+        writeItemQuery("random", nextSeed, current.hiddenIds, current.selectedTags);
         return;
       }
       setOrder(current.order);
       setSeed(current.seed);
       setHiddenIds(current.hiddenIds);
+      setSelectedTags(current.selectedTags);
     };
     apply();
     window.addEventListener("popstate", apply);
     return () => window.removeEventListener("popstate", apply);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [parties]);
 
   useEffect(() => {
@@ -173,7 +206,7 @@ export function PartyComparison({
     setOpen((current) => ({ ...current, [id]: !current[id] }));
   }
 
-  function openPopover(kind: "order" | "filter", button: HTMLButtonElement | null) {
+  function openPopover(kind: Exclude<PopoverKind, null>, button: HTMLButtonElement | null) {
     if (popover === kind) {
       pendingFocusRef.current = true;
       setPopover(null);
@@ -193,17 +226,17 @@ export function PartyComparison({
       const nextSeed = newSeed();
       setOrder("random");
       setSeed(nextSeed);
-      writeItemQuery("random", nextSeed, hiddenIds);
+      writeItemQuery("random", nextSeed, hiddenIds, selectedTags);
       return;
     }
     setOrder(next);
     setSeed(null);
-    writeItemQuery(next, null, hiddenIds);
+    writeItemQuery(next, null, hiddenIds, selectedTags);
   }
 
   function updateHidden(nextHidden: string[]) {
     setHiddenIds(nextHidden);
-    writeItemQuery(order, seed, nextHidden);
+    writeItemQuery(order, seed, nextHidden, selectedTags);
   }
 
   function togglePartyFilter(partyId: string) {
@@ -221,21 +254,61 @@ export function PartyComparison({
     updateHidden(parties.map((party) => party.id));
   }
 
+  function updateTags(nextTags: string[] | null) {
+    setSelectedTags(nextTags);
+    writeItemQuery(order, seed, hiddenIds, nextTags);
+  }
+
+  function toggleTagFilter(tag: string) {
+    const current = new Set(selectedTags ?? availableTags);
+    if (current.has(tag)) current.delete(tag);
+    else current.add(tag);
+    const ordered = availableTags.filter((entry) => current.has(entry));
+    updateTags(ordered.length === availableTags.length ? null : ordered);
+  }
+
+  function selectAllTags() {
+    updateTags(null);
+  }
+
+  function clearAllTags() {
+    updateTags([]);
+  }
+
+  function clearAllFilters() {
+    setHiddenIds([]);
+    setSelectedTags(null);
+    writeItemQuery(order, seed, [], null);
+  }
+
   const baseOrder: OrderMode =
     order === "tag" ? "yomi" : order === "random" && seed == null ? "yomi" : order;
   const sorted = orderParties(parties, readings, baseOrder, seed ?? 0);
   const yomiSorted = orderParties(parties, readings, "yomi", 0);
   const hiddenSet = new Set(hiddenIds);
-  const visibleMain = sorted.main.filter((party) => !hiddenSet.has(party.id));
-  const visibleReference = sorted.reference.filter((party) => !hiddenSet.has(party.id));
+  const tagSet = selectedTags !== null ? new Set(selectedTags) : null;
+
+  function matchesFilters(party: Party): boolean {
+    if (hiddenSet.has(party.id)) return false;
+    if (tagSet !== null) {
+      const tag = byParty.get(party.id)?.position_tag ?? "記録なし";
+      if (!tagSet.has(tag)) return false;
+    }
+    return true;
+  }
+
+  const visibleMain = sorted.main.filter(matchesFilters);
+  const visibleReference = sorted.reference.filter(matchesFilters);
   const visibleAll = [...visibleMain, ...visibleReference];
-  const isFiltered = hiddenIds.length > 0;
+  const isPartyFiltered = hiddenIds.length > 0;
+  const isTagFiltered = selectedTags !== null;
+  const isFiltered = isPartyFiltered || isTagFiltered;
   const orderLabel = ITEM_ORDER_OPTIONS.find((option) => option.id === order)?.label ?? "五十音順";
 
   const tagGroups: { tag: string; parties: Party[] }[] = [];
   if (order === "tag") {
     const used = new Set<string>();
-    for (const tag of positionTags) {
+    for (const tag of availableTags) {
       const matches = visibleMain.filter((party) => (byParty.get(party.id)?.position_tag ?? "記録なし") === tag);
       if (matches.length > 0) {
         tagGroups.push({ tag, parties: matches });
@@ -261,14 +334,26 @@ export function PartyComparison({
       </button>
       <button
         type="button"
-        className={isFiltered ? "sheet-head-btn is-active" : "sheet-head-btn"}
-        aria-expanded={popover === "filter"}
-        aria-label={isFiltered ? `党を絞り込む（${visibleAll.length}件表示中）` : "党を絞り込む"}
-        onClick={(event) => openPopover("filter", event.currentTarget)}
+        className={isPartyFiltered ? "sheet-head-btn is-active" : "sheet-head-btn"}
+        aria-expanded={popover === "party"}
+        aria-label={isPartyFiltered ? `党を絞り込む（絞り込み中）` : "党を絞り込む"}
+        onClick={(event) => openPopover("party", event.currentTarget)}
       >
         ▽ 絞込
       </button>
     </>
+  );
+
+  const tagHeaderControls = (
+    <button
+      type="button"
+      className={isTagFiltered ? "sheet-head-btn is-active" : "sheet-head-btn"}
+      aria-expanded={popover === "tag"}
+      aria-label={isTagFiltered ? "区分で絞り込む（絞り込み中）" : "区分で絞り込む"}
+      onClick={(event) => openPopover("tag", event.currentTarget)}
+    >
+      ▽ 絞込
+    </button>
   );
 
   const summaryHeaderControls = (
@@ -303,20 +388,28 @@ export function PartyComparison({
             </button>
             <button
               type="button"
-              className={isFiltered ? "is-active" : undefined}
-              aria-expanded={popover === "filter"}
-              onClick={(event) => openPopover("filter", event.currentTarget)}
+              className={isPartyFiltered ? "is-active" : undefined}
+              aria-expanded={popover === "party"}
+              onClick={(event) => openPopover("party", event.currentTarget)}
             >
-              ▽ 党{isFiltered ? ` (${visibleAll.length})` : ""}
+              ▽ 党
+            </button>
+            <button
+              type="button"
+              className={isTagFiltered ? "is-active" : undefined}
+              aria-expanded={popover === "tag"}
+              onClick={(event) => openPopover("tag", event.currentTarget)}
+            >
+              ▽ 区分
             </button>
             <button
               type="button"
               onClick={() => setOpen(Object.fromEntries(visibleAll.map((party) => [party.id, true])))}
             >
-              すべて開く
+              全開
             </button>
             <button type="button" onClick={() => setOpen({})}>
-              すべて閉じる
+              全閉
             </button>
           </div>
 
@@ -349,7 +442,7 @@ export function PartyComparison({
             </div>
           ) : null}
 
-          {popover === "filter" ? (
+          {popover === "party" ? (
             <div className="item-popover" ref={popoverRef} role="region" aria-label="党の絞り込み">
               <div className="item-popover-head">
                 <span className="item-popover-title">党の絞り込み</span>
@@ -402,12 +495,58 @@ export function PartyComparison({
             </div>
           ) : null}
 
+          {popover === "tag" ? (
+            <div className="item-popover" ref={popoverRef} role="region" aria-label="区分の絞り込み">
+              <div className="item-popover-head">
+                <span className="item-popover-title">区分で絞り込み</span>
+                <button
+                  type="button"
+                  className="item-popover-close"
+                  aria-label="区分の絞り込みを閉じる"
+                  onClick={closePopover}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="order-buttons item-popover-bulk">
+                <button type="button" onClick={selectAllTags}>
+                  すべて選ぶ
+                </button>
+                <button type="button" onClick={clearAllTags}>
+                  すべて外す
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={order === "tag"}
+                  onClick={() => chooseOrder(order === "tag" ? "yomi" : "tag")}
+                >
+                  区分ごとにまとめる
+                </button>
+              </div>
+              <div className="order-buttons">
+                {availableTags.map((tag) => {
+                  const pressed = tagSet === null || tagSet.has(tag);
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      aria-pressed={pressed}
+                      onClick={() => toggleTagFilter(tag)}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
           {isFiltered ? (
             <p className="filter-status" role="status">
               <span>
                 絞り込み中：{visibleAll.length}件表示（全{parties.length}党中）
               </span>
-              <button type="button" onClick={selectAllParties}>
+              <button type="button" onClick={clearAllFilters}>
                 絞り込みを解除
               </button>
             </p>
@@ -421,7 +560,10 @@ export function PartyComparison({
                     <span>党</span>
                     <span className="sheet-head-actions">{partyHeaderControls}</span>
                   </span>
-                  <span role="columnheader">区分</span>
+                  <span className="sheet-head-cell" role="columnheader">
+                    <span>区分</span>
+                    <span className="sheet-head-actions">{tagHeaderControls}</span>
+                  </span>
                   <span className="sheet-head-cell" role="columnheader">
                     <span>要約</span>
                     <span className="sheet-head-actions">{summaryHeaderControls}</span>
@@ -458,7 +600,10 @@ export function PartyComparison({
                     <span>党</span>
                     <span className="sheet-head-actions">{partyHeaderControls}</span>
                   </span>
-                  <span role="columnheader">区分</span>
+                  <span className="sheet-head-cell" role="columnheader">
+                    <span>区分</span>
+                    <span className="sheet-head-actions">{tagHeaderControls}</span>
+                  </span>
                   <span className="sheet-head-cell" role="columnheader">
                     <span>要約</span>
                     <span className="sheet-head-actions">{summaryHeaderControls}</span>
@@ -476,6 +621,7 @@ export function PartyComparison({
               onToggle={toggleRow}
               modelLabels={modelLabels}
               columnControls={partyHeaderControls}
+              tagControls={tagHeaderControls}
               summaryControls={summaryHeaderControls}
             />
           )}

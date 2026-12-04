@@ -30,6 +30,7 @@ type Props = {
   modelLabels: ModelLabelMap;
   hideHead?: boolean;
   columnControls?: React.ReactNode;
+  tagControls?: React.ReactNode;
   summaryControls?: React.ReactNode;
   desktopLabel?: string;
   phoneLabel?: string;
@@ -48,6 +49,7 @@ export function SummarySheet({
   modelLabels,
   hideHead = false,
   columnControls,
+  tagControls,
   summaryControls,
 }: Props) {
   return (
@@ -58,7 +60,10 @@ export function SummarySheet({
             <span>{column}</span>
             {columnControls ? <span className="sheet-head-actions">{columnControls}</span> : null}
           </span>
-          <span role="columnheader">区分</span>
+          <span className="sheet-head-cell" role="columnheader">
+            <span>区分</span>
+            {tagControls ? <span className="sheet-head-actions">{tagControls}</span> : null}
+          </span>
           <span className="sheet-head-cell" role="columnheader">
             <span>要約</span>
             {summaryControls ? <span className="sheet-head-actions">{summaryControls}</span> : null}
