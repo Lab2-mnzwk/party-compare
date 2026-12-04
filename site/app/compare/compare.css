@@ -169,6 +169,7 @@ body:has(.compare-page) .wrap {
   position: sticky;
   left: 0;
   z-index: 1;
+  width: 1%;
   min-width: 6.5rem;
   white-space: nowrap;
   box-shadow: 1px 0 0 var(--line);

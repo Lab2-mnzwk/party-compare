@@ -151,6 +151,7 @@ body:has(.money-page) .wrap {
   position: sticky;
   left: 0;
   z-index: 1;
+  width: 1%;
   white-space: nowrap;
   box-shadow: 1px 0 0 var(--line);
 }
