@@ -39,114 +39,6 @@
   margin-bottom: 0.35rem;
 }
 
-.item-table-bar-wrap {
-  position: relative;
-}
-
-.item-mobile-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.28rem;
-  margin: 0.4rem 0 0.65rem;
-}
-
-.item-mobile-controls button {
-  padding: 0.22rem 0.44rem;
-  font-size: 0.83rem;
-  border-radius: 3px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.item-mobile-controls button.is-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  font-weight: 600;
-}
-
-.item-popover {
-  position: absolute;
-  top: 2.55rem;
-  left: 0;
-  right: 0;
-  max-width: 34rem;
-  max-height: min(70vh, 30rem);
-  overflow-y: auto;
-  z-index: 30;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.75rem 0.95rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
-}
-
-:root[data-theme="dark"] .item-popover {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .item-popover {
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
-  }
-}
-
-.item-popover-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
-}
-
-.item-popover-title {
-  font-weight: 700;
-}
-
-.item-popover-close {
-  padding: 0.15rem 0.55rem;
-  min-width: 2rem;
-  line-height: 1.2;
-  font-size: 1.15rem;
-  cursor: pointer;
-}
-
-.item-popover-note {
-  margin: 0.55rem 0 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.item-popover-bulk {
-  margin-bottom: 0.45rem;
-}
-
-.item-popover-sub {
-  margin: 0.65rem 0 0.3rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.filter-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.9rem;
-  margin: 0.45rem 0 0.6rem;
-  padding: 0.45rem 0.8rem;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  border-radius: 4px;
-  font-size: 0.92rem;
-}
-
-.filter-status button {
-  padding: 0.2rem 0.6rem;
-  font-size: 0.88rem;
-  cursor: pointer;
-}
-
 .sheet-head-only {
   margin-bottom: 0.4rem;
 }
@@ -167,12 +59,6 @@
   font-weight: 400;
   color: var(--muted);
   font-size: 0.9rem;
-}
-
-@media (min-width: 768px) {
-  .item-mobile-controls {
-    display: none;
-  }
 }
 
 @media (max-width: 767px) {

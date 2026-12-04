@@ -27,6 +27,14 @@ body:has(.money-page) .wrap {
   scroll-margin-top: 0.75rem;
 }
 
+.money-order-slot {
+  position: relative;
+}
+
+.money-order-slot .party-ctrl-desktop {
+  margin: 0.4rem 0 0.65rem;
+}
+
 .money-income-head {
   display: flex;
   flex-wrap: wrap;

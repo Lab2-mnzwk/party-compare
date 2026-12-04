@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { OrderControls, orderQuery, usePartyOrder } from "@/components/partyOrder";
+import { PartyOrderFields, usePartyOrder } from "@/components/PartyControls";
+import { orderQuery } from "@/lib/partyQuery";
 import { ShortLabel } from "@/components/ShortLabel";
 import type { Item, Party } from "@/lib/data";
 import { orderParties } from "@/lib/order";
@@ -141,7 +142,7 @@ export function HomeEntries({
         aria-labelledby="entry-tab-party"
       >
         <h2>政党</h2>
-        <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+        <PartyOrderFields order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
         <div className="party-links">
           {sorted.main.map((party) => (
             <Link key={party.id} href={`/parties/${party.id}${query}`}>

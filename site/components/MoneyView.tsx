@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { OriginalPageLinks } from "@/components/OriginalPageLinks";
-import { OrderControls, orderQuery, usePartyOrder } from "@/components/partyOrder";
+import { PartyControls, usePartyOrder } from "@/components/PartyControls";
+import { orderQuery } from "@/lib/partyQuery";
 import { ShortLabel } from "@/components/ShortLabel";
 import type { Party } from "@/lib/data";
 import type { OriginalPage } from "@/lib/figures";
@@ -65,7 +66,22 @@ export function MoneyView({
       <p>
         令和7年分の政治資金収支報告書（総務大臣届出分）をもとに、党本部と党の政治資金団体の収入・寄附の一部をまとめています。都道府県の選挙管理委員会に届け出る政党支部や、議員個人の政治団体の分は含みません（政治資金の全体像を網羅するものではありません）。
       </p>
-      <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+      <PartyControls
+        order={order}
+        onOrder={(next) => {
+          if (next !== "tag") choose(next);
+        }}
+        shugiinAsOf={shugiinAsOf}
+        sangiinAsOf={sangiinAsOf}
+      >
+        {({ mobileBar, headerActions, popover }) => (
+          <div className="money-order-slot">
+            {mobileBar}
+            {headerActions}
+            {popover}
+          </div>
+        )}
+      </PartyControls>
 
       <section id="income">
         <h2>1. 本部の収入の内訳</h2>

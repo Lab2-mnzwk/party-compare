@@ -1,4 +1,5 @@
 import type { OrderMode } from "@/lib/order";
+import { partyParamParts, readPartyQuery } from "@/lib/partyQuery";
 
 export type CompareQueryGroup = {
   category: string;
@@ -53,13 +54,7 @@ export function defaultCompareQuery(groups: CompareQueryGroup[]): CompareQuerySt
 }
 
 export function isCompareFiltered(state: CompareQueryState, groups: CompareQueryGroup[]): boolean {
-  const fallback = defaultCompareQuery(groups);
-  return (
-    !sameIds(state.itemIds, fallback.itemIds) ||
-    state.hiddenIds.length > 0 ||
-    state.includeReference !== fallback.includeReference ||
-    state.order !== fallback.order
-  );
+  return state.hiddenIds.length > 0 || matchingCategory(state.itemIds, groups) == null;
 }
 
 export function parseCompareSearch(
@@ -95,13 +90,13 @@ export function parseCompareSearch(
     }
   }
 
-  const hidden = new Set(
-    (params.get("hide") ?? "")
-      .split(",")
-      .map((id) => id.trim())
-      .filter((id) => id !== ""),
-  );
-  let includeReference = params.get("ref") === "1";
+  const partyQuery = readPartyQuery(search, {
+    knownIds: mainIds,
+    allowTag: false,
+    defaultIncludeReference: false,
+    enableFilter: true,
+  });
+  let includeReference = partyQuery.includeReference;
 
   let pick: ComparePick | null = null;
   const pickRaw = params.get("pick")?.trim() ?? "";
@@ -128,23 +123,15 @@ export function parseCompareSearch(
     includeReference = true;
   }
 
-  const orderRaw = params.get("order");
-  let order: OrderMode = "yomi";
-  let seed: number | null = null;
-  if (orderRaw === "seats") order = "seats";
-  if (orderRaw === "random") {
-    order = "random";
-    const seedRaw = params.get("seed");
-    seed = seedRaw && /^\d+$/.test(seedRaw) ? Number(seedRaw) : null;
-  }
+  const order: OrderMode = partyQuery.order === "seats" || partyQuery.order === "random" ? partyQuery.order : "yomi";
 
   return {
     category,
     itemIds,
-    hiddenIds: mainIds.filter((id) => hidden.has(id)),
+    hiddenIds: partyQuery.hiddenIds,
     includeReference,
     order,
-    seed,
+    seed: order === "random" ? partyQuery.seed : null,
     pick,
   };
 }
@@ -154,13 +141,22 @@ export function serializeCompareSearch(state: CompareQueryState, groups: Compare
   const parts: string[] = [];
   const omitItems = sameIds(state.itemIds, fallback.itemIds);
   if (!omitItems) parts.push(`items=${state.itemIds.join(",")}`);
-  if (state.hiddenIds.length > 0) parts.push(`hide=${state.hiddenIds.join(",")}`);
-  if (state.includeReference) parts.push("ref=1");
-  if (state.order === "seats") parts.push("order=seats");
-  if (state.order === "random") {
-    parts.push("order=random");
-    if (state.seed != null) parts.push(`seed=${state.seed}`);
-  }
+  parts.push(
+    ...partyParamParts(
+      {
+        order: state.order,
+        seed: state.seed,
+        hiddenIds: state.hiddenIds,
+        includeReference: state.includeReference,
+      },
+      {
+        knownIds: [],
+        allowTag: false,
+        defaultIncludeReference: false,
+        enableFilter: true,
+      },
+    ),
+  );
   if (state.pick) parts.push(`pick=${state.pick.partyId}:${state.pick.itemId}`);
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }

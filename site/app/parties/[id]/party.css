@@ -13,6 +13,12 @@
   scroll-margin-top: 0.75rem;
 }
 
+@media (min-width: 768px) {
+  .open-all {
+    display: none;
+  }
+}
+
 .unstated-note {
   margin-top: 1.5rem;
   color: var(--muted);

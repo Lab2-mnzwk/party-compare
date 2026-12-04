@@ -153,6 +153,18 @@ body:has(.compare-page) .wrap {
   vertical-align: top;
 }
 
+.compare-party-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  white-space: normal;
+}
+
+.compare-party-fallback {
+  margin: 0 0 0.6rem;
+}
+
 .compare-table .party-col {
   position: sticky;
   left: 0;
@@ -160,6 +172,10 @@ body:has(.compare-page) .wrap {
   min-width: 6.5rem;
   white-space: nowrap;
   box-shadow: 1px 0 0 var(--line);
+}
+
+.compare-table thead .party-col {
+  white-space: normal;
 }
 
 .compare-table tr.is-focused-row th,

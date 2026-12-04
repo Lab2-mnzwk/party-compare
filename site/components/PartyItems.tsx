@@ -17,16 +17,22 @@ export function PartyItems({ groups, modelLabels }: { groups: Group[]; modelLabe
     setOpen((current) => ({ ...current, [id]: !current[id] }));
   }
 
-  return (
-    <>
-      <p className="open-all">
-        <button type="button" onClick={() => setOpen(Object.fromEntries(ids.map((id) => [id, true])))}>
+  function summaryControls() {
+    return (
+      <>
+        <button type="button" className="party-ctrl-btn" onClick={() => setOpen(Object.fromEntries(ids.map((id) => [id, true])))}>
           すべて開く
         </button>
-        <button type="button" onClick={() => setOpen({})}>
+        <button type="button" className="party-ctrl-btn" onClick={() => setOpen({})}>
           すべて閉じる
         </button>
-      </p>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <p className="open-all">{summaryControls()}</p>
       {groups.map((group, index) => (
         <section key={group.category} id={`cat-${index}`} className="party-category">
           <h2>{group.category}</h2>
@@ -36,6 +42,7 @@ export function PartyItems({ groups, modelLabels }: { groups: Group[]; modelLabe
             open={open}
             onToggle={toggle}
             modelLabels={modelLabels}
+            summaryControls={summaryControls()}
           />
         </section>
       ))}
