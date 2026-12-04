@@ -5,7 +5,7 @@ import { THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
 const description =
-  "政治とお金の流れ、安全保障・原発・憲法などへの立場を、根拠とした資料へのリンクとともに並べています。";
+  "政治とお金、安全保障・原発・憲法などへの立場を、根拠とした資料へのリンクとともに一覧にしています。";
 
 const themeBoot = `(function(){try{var v=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(v==="light"||v==="dark"||v==="system"){document.documentElement.setAttribute("data-theme",v);}else{document.documentElement.setAttribute("data-theme","system");}}catch(e){document.documentElement.setAttribute("data-theme","system");}})();`;
 

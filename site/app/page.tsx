@@ -12,13 +12,13 @@ export default function HomePage() {
   return (
     <>
       <h1>政党比較</h1>
-      <p className="lead">政治とお金の流れ、安全保障・原発・憲法などへの立場を、根拠とした資料へのリンクとともに並べています。</p>
+      <p className="lead">政治とお金、安全保障・原発・憲法などへの立場を、根拠とした資料へのリンクとともに一覧にしています。</p>
 
       <div className="home-compare-bar">
         <Link className="home-compare-btn" href="/compare">
           比較表をつくる
         </Link>
-        <span className="home-compare-desc">複数の項目や政党を選んで横に並べられます。</span>
+        <span className="home-compare-desc">複数の項目や政党を選んで表にまとめられます。</span>
       </div>
 
       <HomeEntries
