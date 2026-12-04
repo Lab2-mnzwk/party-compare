@@ -123,10 +123,24 @@ export function PartyComparison({
     );
   }
 
+  function tagOrderButton() {
+    const active = query.order === "tag";
+    return (
+      <button
+        type="button"
+        className={active ? "party-ctrl-btn is-active" : "party-ctrl-btn"}
+        aria-pressed={active}
+        aria-label="区分ごとに並べる"
+        onClick={() => chooseOrder(active ? "yomi" : "tag")}
+      >
+        ⇅
+      </button>
+    );
+  }
+
   return (
     <>
       <section>
-        <h2>本表</h2>
         <PartyControls
           order={query.order}
           onOrder={chooseOrder}
@@ -166,7 +180,8 @@ export function PartyComparison({
                         <span className="sheet-head-actions">{headerActions}</span>
                       </span>
                       <span className="sheet-head-cell" role="columnheader">
-                        区分
+                        <span>区分</span>
+                        <span className="sheet-head-actions">{tagOrderButton()}</span>
                       </span>
                       <span className="sheet-head-cell" role="columnheader">
                         <span>要約</span>
@@ -205,6 +220,7 @@ export function PartyComparison({
                     onToggle={(id) => setOpen((current) => ({ ...current, [id]: !current[id] }))}
                     modelLabels={modelLabels}
                     columnControls={headerActions}
+                    tagControls={tagOrderButton()}
                     summaryControls={summaryControls()}
                   />
                   {visibleMain.length === 0 ? <p>表示する党がありません。</p> : null}
