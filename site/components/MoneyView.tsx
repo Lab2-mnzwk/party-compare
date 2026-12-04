@@ -61,9 +61,9 @@ export function MoneyView({
 
   return (
     <div className="money-page">
-      <h1>お金の流れ</h1>
+      <h1>政治資金</h1>
       <p>
-        令和7年分の政治資金収支報告書（総務大臣届出分）の数字です。対象は党本部と、党の政治資金団体です。都道府県の選挙管理委員会に届け出る政党支部の分は含みません。
+        令和7年分の政治資金収支報告書（総務大臣届出分）をもとに、党本部と党の政治資金団体の収入・寄附の一部をまとめています。都道府県の選挙管理委員会に届け出る政党支部や、議員個人の政治団体の分は含みません（政治資金の全体像を網羅するものではありません）。
       </p>
       <OrderControls order={order} onChoose={choose} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
 

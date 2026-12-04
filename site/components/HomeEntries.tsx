@@ -10,7 +10,7 @@ import { orderParties } from "@/lib/order";
 const ENTRIES = [
   { id: "theme", param: "themes", label: "テーマ" },
   { id: "party", param: "parties", label: "政党" },
-  { id: "money", param: "money", label: "お金" },
+  { id: "money", param: "money", label: "政治資金" },
 ] as const;
 
 type EntryId = (typeof ENTRIES)[number]["id"];
@@ -166,7 +166,7 @@ export function HomeEntries({
         role="tabpanel"
         aria-labelledby="entry-tab-money"
       >
-        <h2>お金</h2>
+        <h2>政治資金</h2>
         <ul>
           {money.map(({ item, label, href }) => (
             <li key={item.id}>

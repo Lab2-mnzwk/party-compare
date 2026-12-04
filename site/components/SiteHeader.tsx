@@ -6,7 +6,7 @@ import { ThemeSwitch } from "@/components/ThemeSwitch";
 
 const NAV_LINKS = [
   { href: "/compare", label: "比較表" },
-  { href: "/money", label: "お金の流れ" },
+  { href: "/money", label: "政治資金" },
   { href: "/about", label: "このサイトについて" },
 ] as const;
 

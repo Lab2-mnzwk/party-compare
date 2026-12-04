@@ -9,6 +9,7 @@ import type { ModelLabelMap, Party } from "@/lib/data";
 import {
   defaultCompareQuery,
   isCompareFiltered,
+  matchingCategory,
   parseCompareSearch,
   writeCompareSearch,
   type ComparePick,
@@ -164,30 +165,33 @@ export function CompareView({
   }
 
   function toggleItem(itemId: string) {
-    const categoryItems = groups.find((group) => group.category === query.category)?.items ?? [];
+    const allItems = groups.flatMap((group) => group.items);
     const pickedIds = new Set(query.itemIds);
     if (pickedIds.has(itemId)) pickedIds.delete(itemId);
     else pickedIds.add(itemId);
-    const nextItemIds = categoryItems.map((item) => item.id).filter((id) => pickedIds.has(id));
+    const nextItemIds = allItems.map((item) => item.id).filter((id) => pickedIds.has(id));
     const nextPick = query.pick && nextItemIds.includes(query.pick.itemId) ? query.pick : null;
     commit({
       ...query,
+      category: matchingCategory(nextItemIds, groups) ?? "",
       itemIds: nextItemIds,
       pick: nextPick,
     });
   }
 
   function selectAllItems() {
-    const categoryItems = groups.find((group) => group.category === query.category)?.items ?? [];
+    const nextItemIds = groups.flatMap((group) => group.items.map((item) => item.id));
     commit({
       ...query,
-      itemIds: categoryItems.map((item) => item.id),
+      category: matchingCategory(nextItemIds, groups) ?? "",
+      itemIds: nextItemIds,
     });
   }
 
   function clearAllItems() {
     commit({
       ...query,
+      category: "",
       itemIds: [],
       pick: null,
     });
@@ -240,8 +244,9 @@ export function CompareView({
   const visibleMain = sorted.main.filter((party) => !hidden.has(party.id));
   const visibleReference = query.includeReference ? sorted.reference : [];
   const visible = [...visibleMain, ...visibleReference];
-  const categoryItems = groups.find((group) => group.category === query.category)?.items ?? [];
-  const shownItems = categoryItems.filter((item) => query.itemIds.includes(item.id));
+  const allItems = groups.flatMap((group) => group.items);
+  const shownItems = allItems.filter((item) => query.itemIds.includes(item.id));
+  const activeCategory = matchingCategory(query.itemIds, groups);
   const cellMap = new Map(cells.map((cell) => [`${cell.party}:${cell.item}`, cell]));
 
   const activePick: ComparePick | null =
@@ -393,7 +398,7 @@ export function CompareView({
               <button
                 key={group.category}
                 type="button"
-                aria-pressed={query.category === group.category}
+                aria-pressed={activeCategory === group.category}
                 onClick={() => chooseCategory(group.category)}
               >
                 {group.category}
@@ -415,7 +420,7 @@ export function CompareView({
               </button>
               <button
                 type="button"
-                className={shownItems.length !== categoryItems.length ? "is-active" : undefined}
+                className={activeCategory === null ? "is-active" : undefined}
                 aria-expanded={popover === "items"}
                 onClick={(event) => openPopover("items", event.currentTarget)}
               >
@@ -472,18 +477,23 @@ export function CompareView({
                     すべて外す
                   </button>
                 </div>
-                <div className="order-buttons">
-                  {categoryItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={query.itemIds.includes(item.id)}
-                      onClick={() => toggleItem(item.id)}
-                    >
-                      <ShortLabel name={item.name} shortName={item.short_name} />
-                    </button>
-                  ))}
-                </div>
+                {groups.map((group) => (
+                  <div key={group.category} className="compare-item-group">
+                    <p className="compare-item-group-label">{group.category}</p>
+                    <div className="order-buttons">
+                      {group.items.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={query.itemIds.includes(item.id)}
+                          onClick={() => toggleItem(item.id)}
+                        >
+                          <ShortLabel name={item.name} shortName={item.short_name} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : null}
             {popover === "parties" ? (

@@ -10,11 +10,11 @@ const CORPORATE_KEY = "法人その他の団体からの寄附";
 const CORPORATE_DONORS = "法人その他の団体";
 
 export const metadata: Metadata = {
-  title: "お金の流れ",
+  title: "政治資金",
   description,
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: {
-    title: "お金の流れ｜政党比較",
+    title: "政治資金｜政党比較",
     description,
   },
 };

@@ -58,6 +58,17 @@ body:has(.compare-page) .wrap {
   margin-top: 0.55rem;
 }
 
+.compare-item-group {
+  margin-top: 0.65rem;
+}
+
+.compare-item-group-label {
+  margin: 0 0 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .compare-panel-head {
   display: flex;
   align-items: center;

@@ -24,8 +24,19 @@ function idsOf(groups: CompareQueryGroup[], category: string): string[] {
   return groups.find((group) => group.category === category)?.items.map((item) => item.id) ?? [];
 }
 
+function allIdsOf(groups: CompareQueryGroup[]): string[] {
+  return groups.flatMap((group) => group.items.map((item) => item.id));
+}
+
 function sameIds(left: string[], right: string[]): boolean {
   return left.length === right.length && left.every((id, index) => id === right[index]);
+}
+
+export function matchingCategory(itemIds: string[], groups: CompareQueryGroup[]): string | null {
+  for (const group of groups) {
+    if (sameIds(itemIds, group.items.map((item) => item.id))) return group.category;
+  }
+  return null;
 }
 
 export function defaultCompareQuery(groups: CompareQueryGroup[]): CompareQueryState {
@@ -44,7 +55,6 @@ export function defaultCompareQuery(groups: CompareQueryGroup[]): CompareQuerySt
 export function isCompareFiltered(state: CompareQueryState, groups: CompareQueryGroup[]): boolean {
   const fallback = defaultCompareQuery(groups);
   return (
-    state.category !== fallback.category ||
     !sameIds(state.itemIds, fallback.itemIds) ||
     state.hiddenIds.length > 0 ||
     state.includeReference !== fallback.includeReference ||
@@ -77,10 +87,11 @@ export function parseCompareSearch(
       .filter((id) => itemCategory.has(id));
     if (requested.length === 0) {
       itemIds = [];
+      category = "";
     } else {
-      category = itemCategory.get(requested[0]) ?? fallback.category;
       const picked = new Set(requested);
-      itemIds = idsOf(groups, category).filter((id) => picked.has(id));
+      itemIds = allIdsOf(groups).filter((id) => picked.has(id));
+      category = matchingCategory(itemIds, groups) ?? "";
     }
   }
 
@@ -102,7 +113,7 @@ export function parseCompareSearch(
     const pickCategory = itemCategory.get(itemId);
     if (isKnownParty && pickCategory) {
       pick = { partyId, itemId };
-      if (!hasItemsParam && pickCategory !== category) {
+      if (!hasItemsParam && !itemIds.includes(itemId)) {
         category = pickCategory;
         itemIds = idsOf(groups, category);
       }
@@ -141,7 +152,7 @@ export function parseCompareSearch(
 export function serializeCompareSearch(state: CompareQueryState, groups: CompareQueryGroup[]): string {
   const fallback = defaultCompareQuery(groups);
   const parts: string[] = [];
-  const omitItems = state.category === fallback.category && sameIds(state.itemIds, fallback.itemIds);
+  const omitItems = sameIds(state.itemIds, fallback.itemIds);
   if (!omitItems) parts.push(`items=${state.itemIds.join(",")}`);
   if (state.hiddenIds.length > 0) parts.push(`hide=${state.hiddenIds.join(",")}`);
   if (state.includeReference) parts.push("ref=1");

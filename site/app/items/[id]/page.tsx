@@ -105,7 +105,7 @@ export default async function ItemPage({ params }: Props) {
         <OrderAwareLink href="/">項目の一覧へ</OrderAwareLink>
         <Link href={`/compare?items=${item.id}`}>この項目を比較表で見る</Link>
         {item.id === "D01" || item.id === "D02b" ? (
-          <Link href={item.id === "D01" ? "/money#income" : "/money#donations"}>この項目を「お金の流れ」で見る</Link>
+          <Link href={item.id === "D01" ? "/money#income" : "/money#donations"}>この項目を「政治資金」で見る</Link>
         ) : null}
       </nav>
       <h1>{item.name}</h1>
