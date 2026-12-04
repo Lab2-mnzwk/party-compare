@@ -107,7 +107,6 @@ export function applyPartyParams(params: URLSearchParams, state: PartyQueryState
 export function writePartyQuery(state: PartyQueryState, options: PartyQueryOptions) {
   const url = new URL(window.location.href);
   applyPartyParams(url.searchParams, state, options);
-  url.searchParams.delete("tags");
   const search = url.searchParams.toString().replace(/%2C/g, ",");
   window.history.replaceState(null, "", `${url.pathname}${search ? `?${search}` : ""}${url.hash}`);
 }

@@ -82,10 +82,9 @@ export function usePartyQuery(options: PartyQueryOptions) {
   useEffect(() => {
     const apply = () => {
       const currentOptions = optionsRef.current;
-      const params = new URLSearchParams(window.location.search);
       const current = readPartyQuery(window.location.search, currentOptions);
-      if ((current.order === "random" && current.seed == null) || params.has("tags")) {
-        const next = current.order === "random" && current.seed == null ? { ...current, seed: newSeed() } : current;
+      if (current.order === "random" && current.seed == null) {
+        const next = { ...current, seed: newSeed() };
         setQuery(next);
         writePartyQuery(next, currentOptions);
         return;

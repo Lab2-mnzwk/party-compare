@@ -448,7 +448,7 @@ summary { cursor: pointer; }
 
   .sheet-head,
   .sheet-row {
-    grid-template-columns: 17.5rem 14.5rem minmax(0, 1fr) 2.25rem;
+    grid-template-columns: 16.5rem 16rem minmax(0, 1fr) 2.25rem;
     grid-template-areas: none;
   }
 
