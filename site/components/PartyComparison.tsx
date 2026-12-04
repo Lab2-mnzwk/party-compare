@@ -50,13 +50,17 @@ export function PartyComparison({
   );
   const { query, commit, chooseOrder } = usePartyQuery({
     knownIds: mainIds,
-    allowTag: false,
+    allowTag: true,
     defaultIncludeReference: true,
     enableFilter: true,
   });
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const byParty = new Map(cells.map((cell) => [cell.party, cell]));
-  void positionTags;
+  const availableTags = [...positionTags];
+  for (const party of parties) {
+    const tag = byParty.get(party.id)?.position_tag ?? "記録なし";
+    if (!availableTags.includes(tag)) availableTags.push(tag);
+  }
 
   useEffect(() => {
     const id = window.location.hash.replace(/^#/, "");
@@ -74,6 +78,18 @@ export function PartyComparison({
   const visibleReference = query.includeReference ? sorted.reference : [];
   const visibleAll = [...visibleMain, ...visibleReference];
   const filtered = query.hiddenIds.length > 0 || !query.includeReference;
+  const tagGroups: { tag: string; parties: Party[] }[] = [];
+  if (query.order === "tag") {
+    const used = new Set<string>();
+    for (const tag of availableTags) {
+      const matches = visibleMain.filter((party) => (byParty.get(party.id)?.position_tag ?? "記録なし") === tag);
+      if (matches.length === 0) continue;
+      tagGroups.push({ tag, parties: matches });
+      for (const party of matches) used.add(party.id);
+    }
+    const leftovers = visibleMain.filter((party) => !used.has(party.id));
+    if (leftovers.length > 0) tagGroups.push({ tag: "記録なし", parties: leftovers });
+  }
 
   function toggleParty(partyId: string) {
     const next = new Set(query.hiddenIds);
@@ -116,7 +132,7 @@ export function PartyComparison({
           onOrder={chooseOrder}
           shugiinAsOf={shugiinAsOf}
           sangiinAsOf={sangiinAsOf}
-          allowTag={false}
+          allowTag
           filter={{
             parties: yomiSorted.main,
             hiddenIds: query.hiddenIds,
@@ -141,16 +157,59 @@ export function PartyComparison({
                   </button>
                 </p>
               ) : null}
-              <SummarySheet
-                column="党"
-                rows={visibleMain.map((party) => partyRow(party, byParty.get(party.id), false))}
-                open={open}
-                onToggle={(id) => setOpen((current) => ({ ...current, [id]: !current[id] }))}
-                modelLabels={modelLabels}
-                columnControls={headerActions}
-                summaryControls={summaryControls()}
-              />
-              {visibleMain.length === 0 ? <p>表示する党がありません。</p> : null}
+              {query.order === "tag" ? (
+                <>
+                  <div className="sheet sheet-head-only" role="table">
+                    <div className="sheet-head" role="row">
+                      <span className="sheet-head-cell" role="columnheader">
+                        <span>党</span>
+                        <span className="sheet-head-actions">{headerActions}</span>
+                      </span>
+                      <span className="sheet-head-cell" role="columnheader">
+                        区分
+                      </span>
+                      <span className="sheet-head-cell" role="columnheader">
+                        <span>要約</span>
+                        <span className="sheet-head-actions">{summaryControls()}</span>
+                      </span>
+                      <span role="columnheader" />
+                    </div>
+                  </div>
+                  {tagGroups.length === 0 ? (
+                    <p>表示する党がありません。</p>
+                  ) : (
+                    tagGroups.map((group) => (
+                      <div key={group.tag} className="tag-group-block">
+                        <h3 className="tag-group-heading">
+                          <span className={group.tag === "明記なし" ? "tag-unstated" : undefined}>{group.tag}</span>
+                          <span className="tag-group-count">（{group.parties.length}）</span>
+                        </h3>
+                        <SummarySheet
+                          column="党"
+                          rows={group.parties.map((party) => partyRow(party, byParty.get(party.id), false))}
+                          open={open}
+                          onToggle={(id) => setOpen((current) => ({ ...current, [id]: !current[id] }))}
+                          modelLabels={modelLabels}
+                          hideHead
+                        />
+                      </div>
+                    ))
+                  )}
+                </>
+              ) : (
+                <>
+                  <SummarySheet
+                    column="党"
+                    rows={visibleMain.map((party) => partyRow(party, byParty.get(party.id), false))}
+                    open={open}
+                    onToggle={(id) => setOpen((current) => ({ ...current, [id]: !current[id] }))}
+                    modelLabels={modelLabels}
+                    columnControls={headerActions}
+                    summaryControls={summaryControls()}
+                  />
+                  {visibleMain.length === 0 ? <p>表示する党がありません。</p> : null}
+                </>
+              )}
             </>
           )}
         </PartyControls>

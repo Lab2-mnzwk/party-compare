@@ -531,7 +531,9 @@ export function CompareView({
                       </th>
                       {shownItems.map((item) => (
                         <th key={item.id} scope="col">
-                          <ShortLabel name={item.name} shortName={item.short_name} />
+                          <Link href={`/items/${item.id}?order=tag`}>
+                            <ShortLabel name={item.name} shortName={item.short_name} />
+                          </Link>
                         </th>
                       ))}
                     </tr>
