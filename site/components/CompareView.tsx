@@ -8,7 +8,6 @@ import { VerificationLine } from "@/components/VerificationLine";
 import type { ModelLabelMap, Party } from "@/lib/data";
 import {
   defaultCompareQuery,
-  isCompareFiltered,
   matchingCategory,
   parseCompareSearch,
   writeCompareSearch,
@@ -116,7 +115,6 @@ export function CompareView({
       const target = event.target as Node | null;
       if (!target) return;
       if (panelRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
-      pendingPanelFocusRef.current = true;
       setPopover(null);
     };
     window.addEventListener("keydown", onKey);
@@ -274,7 +272,6 @@ export function CompareView({
       ? visible.filter((party) => cellMap.get(`${party.id}:${activeItem.id}`)?.position_tag === activeCell.position_tag)
       : [];
   const detailOpen = activeParty != null && activeItem != null;
-  const filtered = isCompareFiltered(query, groups);
   const yomiMain = orderParties(parties, readings, "yomi", 0).main;
 
   function closeDetail(restoreFocus = true) {
@@ -351,6 +348,7 @@ export function CompareView({
       if (!target) return;
       if (detailRef.current?.contains(target)) return;
       if (tableRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest(".party-controls-popover")) return;
       closeDetail(true);
     };
     window.addEventListener("keydown", onKey);
@@ -489,8 +487,13 @@ export function CompareView({
             onToggle: toggleParty,
             onSelectAll: selectAllParties,
             onClearAll: clearAllParties,
+            onReset: () => {
+              const pick = query.pick && referenceIdsOf(parties).includes(query.pick.partyId) ? null : query.pick;
+              commit({ ...query, hiddenIds: [], includeReference: false, pick });
+            },
             includeReference: query.includeReference,
             defaultIncludeReference: false,
+            referenceCount: sorted.reference.length,
             onToggleReference: () => {
               const nextInclude = !query.includeReference;
               const nextPick =
@@ -499,11 +502,10 @@ export function CompareView({
             },
           }}
         >
-          {({ mobileBar, headerActions, popover }) => (
+          {({ trigger, popover }) => (
             <>
-              {mobileBar}
               {popover}
-              {filtered ? (
+              {activeCategory === null ? (
                 <p className="filter-status" role="status">
                   <span>絞り込み中</span>
                   <button type="button" onClick={resetFilters}>
@@ -512,7 +514,7 @@ export function CompareView({
                 </p>
               ) : null}
               {shownItems.length === 0 || visible.length === 0 ? (
-                <div className="compare-party-fallback">{headerActions}</div>
+                <div className="compare-party-fallback">{trigger}</div>
               ) : null}
           {shownItems.length === 0 ? <p>表示する項目がありません。</p> : null}
           {visible.length === 0 ? <p>表示する党がありません。</p> : null}
@@ -524,10 +526,7 @@ export function CompareView({
                   <thead>
                     <tr>
                       <th className="party-col" scope="col">
-                        <span className="compare-party-head">
-                          <span>党</span>
-                          {headerActions}
-                        </span>
+                        {trigger}
                       </th>
                       {shownItems.map((item) => (
                         <th key={item.id} scope="col">

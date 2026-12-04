@@ -80,7 +80,6 @@ export function MoneyView({
   const ordered = [...visibleMain, ...visibleReference];
   const withIncome = ordered.filter((party) => income[party.id]?.values);
   const withoutIncome = ordered.filter((party) => !income[party.id]?.values);
-  const filtered = partyQuery.hiddenIds.length > 0 || !partyQuery.includeReference;
 
   function toggleParty(partyId: string) {
     const next = new Set(partyQuery.hiddenIds);
@@ -99,21 +98,12 @@ export function MoneyView({
     onToggle: toggleParty,
     onSelectAll: () => commit({ ...partyQuery, hiddenIds: [] }),
     onClearAll: () => commit({ ...partyQuery, hiddenIds: mainIds }),
+    onReset: resetFilters,
     includeReference: partyQuery.includeReference,
     defaultIncludeReference: true,
+    referenceCount: sorted.reference.length,
     onToggleReference: () => commit({ ...partyQuery, includeReference: !partyQuery.includeReference }),
   };
-
-  const filterBanner = filtered ? (
-    <p className="filter-status" role="status">
-      <span>
-        絞り込み中：{ordered.length}件表示（全{parties.length}党中）
-      </span>
-      <button type="button" onClick={resetFilters}>
-        絞り込みを解除
-      </button>
-    </p>
-  ) : null;
 
   return (
     <div className="money-page">
@@ -154,18 +144,16 @@ export function MoneyView({
           sangiinAsOf={sangiinAsOf}
           filter={filterProps}
         >
-          {({ mobileBar, headerActions, popover }) =>
+          {({ mobileBar, trigger, popover }) =>
             viewMode === "chart" ? (
           <>
-            <p>数値は、政党交付金の割合と収入の合計です。</p>
-            {mobileBar}
+            <div className="money-chart-caption">
+              <p>数値は、政党交付金の割合と収入の合計です。</p>
+              {mobileBar}
+            </div>
             {popover}
-            {filterBanner}
             <div className="money-chart-head">
-              <div className="money-party-head">
-                <span>党</span>
-                {headerActions}
-              </div>
+              <div>{trigger}</div>
               <div>収入の内訳</div>
               <div>数値</div>
             </div>
@@ -202,18 +190,13 @@ export function MoneyView({
             ) : (
           <>
             <p className="money-caption">本部の収入の内訳です（金額の単位は円）。</p>
-            {mobileBar}
             {popover}
-            {filterBanner}
             <div className="money-scroll">
               <table className="money-table">
                 <thead>
                   <tr>
                     <th className="party-col" scope="col">
-                      <span className="money-party-head">
-                        <span>党</span>
-                        {headerActions}
-                      </span>
+                        {trigger}
                     </th>
                     {INCOME_CATEGORIES.map((category) => (
                       <th key={category.key} scope="col">
@@ -249,6 +232,7 @@ export function MoneyView({
                 </tbody>
               </table>
             </div>
+            {withIncome.length === 0 ? <p className="money-empty">表示する党がありません。</p> : null}
             <p>四捨五入のため、割合の合計が100％にならない場合があります。</p>
           </>
             )
@@ -286,20 +270,15 @@ export function MoneyView({
           sangiinAsOf={sangiinAsOf}
           filter={filterProps}
         >
-          {({ mobileBar, headerActions, popover }) => (
+          {({ trigger, popover }) => (
             <>
-              {mobileBar}
               {popover}
-              {filterBanner}
         <div className="money-scroll">
           <table className="money-table">
             <thead>
               <tr>
                 <th className="party-col" scope="col">
-                  <span className="money-party-head">
-                    <span>党</span>
-                    {headerActions}
-                  </span>
+                  {trigger}
                 </th>
                 <th scope="col">
                   <Link href={`/items/M01${query}`}>主張</Link>
@@ -370,6 +349,7 @@ export function MoneyView({
             </tbody>
           </table>
         </div>
+        {ordered.length === 0 ? <p className="money-empty">表示する党がありません。</p> : null}
             </>
           )}
         </PartyControls>

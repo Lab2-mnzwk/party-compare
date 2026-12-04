@@ -139,7 +139,6 @@ export function PartyComparison({
       const target = event.target as Node | null;
       if (!target) return;
       if (tagPopoverRef.current?.contains(target) || tagTriggerRef.current?.contains(target)) return;
-      pendingTagFocusRef.current = true;
       setTagPopoverOpen(false);
     };
     window.addEventListener("keydown", onKey);
@@ -168,7 +167,6 @@ export function PartyComparison({
   const visibleReference = query.includeReference ? sorted.reference.filter(matchesTag) : [];
   const visibleAll = [...visibleMain, ...visibleReference];
   const isTagFiltered = selectedTags !== null;
-  const filtered = query.hiddenIds.length > 0 || !query.includeReference || isTagFiltered;
 
   const tagGroups: { tag: string; parties: Party[] }[] = [];
   if (groupByTag) {
@@ -351,18 +349,20 @@ export function PartyComparison({
             onToggle: toggleParty,
             onSelectAll: () => commit({ ...query, hiddenIds: [] }),
             onClearAll: () => commit({ ...query, hiddenIds: mainIds }),
+            onReset: () => commit({ ...query, hiddenIds: [], includeReference: true }),
             includeReference: query.includeReference,
             defaultIncludeReference: true,
+            referenceCount: sorted.reference.length,
             onToggleReference: () => commit({ ...query, includeReference: !query.includeReference }),
           }}
           mobileExtra={mobileExtra}
         >
-          {({ mobileBar, headerActions, popover }) => (
+          {({ mobileBar, trigger, popover }) => (
             <>
               {mobileBar}
               {popover}
               {tagPopoverNode}
-              {filtered ? (
+              {isTagFiltered ? (
                 <p className="filter-status" role="status">
                   <span>
                     絞り込み中：{visibleAll.length}件表示（全{parties.length}党中）
@@ -377,8 +377,7 @@ export function PartyComparison({
                   <div className="sheet sheet-head-only" role="table">
                     <div className="sheet-head" role="row">
                       <span className="sheet-head-cell" role="columnheader">
-                        <span>党</span>
-                        <span className="sheet-head-actions">{headerActions}</span>
+                        {trigger}
                       </span>
                       <span className="sheet-head-cell" role="columnheader">
                         <span>区分</span>
@@ -415,12 +414,11 @@ export function PartyComparison({
               ) : (
                 <>
                   <SummarySheet
-                    column="党"
+                    column={trigger}
                     rows={visibleMain.map((party) => partyRow(party, byParty.get(party.id), false))}
                     open={open}
                     onToggle={(id) => setOpen((current) => ({ ...current, [id]: !current[id] }))}
                     modelLabels={modelLabels}
-                    columnControls={headerActions}
                     tagControls={tagControls()}
                     summaryControls={summaryControls()}
                   />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ShortLabel } from "@/components/ShortLabel";
 import type { Party } from "@/lib/data";
 import type { OrderMode } from "@/lib/order";
@@ -23,8 +23,10 @@ type FilterProps = {
   onToggle: (partyId: string) => void;
   onSelectAll: () => void;
   onClearAll: () => void;
+  onReset: () => void;
   includeReference: boolean;
   defaultIncludeReference: boolean;
+  referenceCount: number;
   onToggleReference: () => void;
 };
 
@@ -145,7 +147,6 @@ export function PartyControls({
   onOrder,
   shugiinAsOf,
   sangiinAsOf,
-  allowTag = false,
   filter,
   mobileExtra,
   className,
@@ -156,124 +157,124 @@ export function PartyControls({
   onOrder: (order: PartyOrder) => void;
   shugiinAsOf: string;
   sangiinAsOf: string;
-  allowTag?: boolean;
-  filter?: FilterProps;
+  filter: FilterProps;
   mobileExtra?: ReactNode;
   className?: string;
   id?: string;
-  children: (parts: { mobileBar: ReactNode; headerActions: ReactNode; popover: ReactNode }) => ReactNode;
+  children: (parts: { mobileBar: ReactNode; trigger: ReactNode; popover: ReactNode }) => ReactNode;
 }) {
-  const [popover, setPopover] = useState<"order" | "party" | null>(null);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const pendingFocusRef = useRef(false);
 
-  useEffect(() => {
-    if (!popover) {
-      if (pendingFocusRef.current) {
-        pendingFocusRef.current = false;
-        requestAnimationFrame(() => triggerRef.current?.focus());
-      }
-      return;
-    }
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      pendingFocusRef.current = true;
-      setPopover(null);
-    };
-    const onMouseDown = (event: MouseEvent) => {
-      const target = event.target as Node | null;
-      if (!target) return;
-      if (popoverRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
-      pendingFocusRef.current = true;
-      setPopover(null);
-    };
-    window.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onMouseDown);
-    popoverRef.current?.querySelector<HTMLButtonElement>(".order-buttons button")?.focus();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onMouseDown);
-    };
-  }, [popover]);
-
-  const label = orderLabel(order);
-  const orderActive = order !== "yomi";
-  const partyActive = filter
-    ? filter.hiddenIds.length > 0 || filter.includeReference !== filter.defaultIncludeReference
-    : false;
-  const hidden = new Set(filter?.hiddenIds ?? []);
-  const options = ORDER_LABELS.filter((option) => option.id !== "tag" || allowTag);
-
-  function openPopover(kind: "order" | "party", button: HTMLButtonElement) {
-    if (popover === kind) {
-      pendingFocusRef.current = true;
-      setPopover(null);
-      return;
-    }
-    triggerRef.current = button;
-    setPopover(kind);
+  function visibleTrigger() {
+    if (triggerRef.current?.getClientRects().length) return triggerRef.current;
+    return Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>(".party-ctrl-trigger") ?? [])
+      .find((button) => button.getClientRects().length > 0);
   }
 
   function closePopover() {
-    pendingFocusRef.current = true;
-    setPopover(null);
+    setOpen(false);
+    requestAnimationFrame(() => visibleTrigger()?.focus());
   }
 
-  function triggers(withExtra: boolean) {
-    return (
-      <>
-        <button
-          type="button"
-          className={orderActive ? "party-ctrl-btn is-active" : "party-ctrl-btn"}
-          aria-expanded={popover === "order"}
-          aria-label={`並び順を変更（現在：${label}）`}
-          onClick={(event) => openPopover("order", event.currentTarget)}
-        >
-          ⇅ {label}
+  useLayoutEffect(() => {
+    if (!open) return;
+    const root = rootRef.current;
+    const panel = popoverRef.current;
+    if (!root || !panel) return;
+
+    // Keep the panel outside the horizontally scrolling table and below its trigger.
+    function position() {
+      const trigger = visibleTrigger();
+      if (root && panel && trigger) {
+        const offset = trigger.getBoundingClientRect().bottom - root.getBoundingClientRect().top;
+        panel.style.top = `${offset + 6}px`;
+      }
+    }
+    position();
+    const observer = new ResizeObserver(position);
+    observer.observe(root);
+    window.addEventListener("resize", position);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", position);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      closePopover();
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (popoverRef.current?.contains(target) || visibleTrigger()?.contains(target)) return;
+      setOpen(false);
+    }
+
+    document.addEventListener("keydown", onKey, true);
+    document.addEventListener("pointerdown", onPointerDown);
+    popoverRef.current?.querySelector<HTMLButtonElement>(".order-buttons [aria-pressed='true']")?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  const label = orderLabel(order);
+  const filtered = filter.hiddenIds.length > 0 || filter.includeReference !== filter.defaultIncludeReference;
+  const hidden = new Set(filter.hiddenIds);
+  const total = filter.parties.length + (filter.includeReference || filter.defaultIncludeReference ? filter.referenceCount : 0);
+  const shown = filter.parties.length - hidden.size + (filter.includeReference ? filter.referenceCount : 0);
+  const filterLabel = shown < total ? `${shown}/${total}党` : "参考欄あり";
+  const summary = filtered ? filterLabel : order === "yomi" ? "" : label;
+  const trigger = (
+    <button
+      type="button"
+      className="party-ctrl-trigger"
+      aria-expanded={open}
+      aria-controls={open ? panelId : undefined}
+      aria-label={`党の並び順と絞り込み、${label}${filtered ? `、${filterLabel}` : ""}`}
+      onClick={(event) => {
+        triggerRef.current = event.currentTarget;
+        if (open) closePopover();
+        else setOpen(true);
+      }}
+    >
+      <span>党</span>
+      <span className="party-ctrl-chevron" aria-hidden="true" />
+      {summary ? <span className="party-ctrl-summary">{summary}</span> : null}
+    </button>
+  );
+
+  const popover = open ? (
+    <div id={panelId} className="party-controls-popover" ref={popoverRef} role="region" aria-label="党の表示">
+      <div className="party-controls-head">
+        <span className="party-controls-title">党の表示</span>
+        <button type="button" className="party-controls-close" aria-label="党の表示を閉じる" onClick={closePopover}>
+          ×
         </button>
-        {filter ? (
-          <button
-            type="button"
-            className={partyActive ? "party-ctrl-btn is-active" : "party-ctrl-btn"}
-            aria-expanded={popover === "party"}
-            aria-label={partyActive ? "党を絞り込む（絞り込み中）" : "党を絞り込む"}
-            onClick={(event) => openPopover("party", event.currentTarget)}
-          >
-            {withExtra ? "▽ 党" : "▽ 絞込"}
-          </button>
-        ) : null}
-        {withExtra ? mobileExtra : null}
-      </>
-    );
-  }
-
-  const popoverNode =
-    popover === "order" ? (
-      <div className="party-controls-popover" ref={popoverRef} role="region" aria-label="並び順">
-        <div className="party-controls-head">
-          <span className="party-controls-title">並び順</span>
-          <button type="button" className="party-controls-close" aria-label="並び順を閉じる" onClick={closePopover}>
-            ×
-          </button>
-        </div>
+      </div>
+      <fieldset className="order-switch">
+        <legend>並び順</legend>
         <div className="order-buttons">
-          {options.map((option) => (
+          {ORDER_LABELS.filter((option) => option.id !== "tag").map((option) => (
             <button key={option.id} type="button" aria-pressed={order === option.id} onClick={() => onOrder(option.id)}>
               {option.label}
             </button>
           ))}
         </div>
         <p className="party-controls-note">{criterion(order, shugiinAsOf, sangiinAsOf)}</p>
-      </div>
-    ) : popover === "party" && filter ? (
-      <div className="party-controls-popover" ref={popoverRef} role="region" aria-label="党の絞り込み">
-        <div className="party-controls-head">
-          <span className="party-controls-title">党の絞り込み</span>
-          <button type="button" className="party-controls-close" aria-label="党の絞り込みを閉じる" onClick={closePopover}>
-            ×
-          </button>
-        </div>
+      </fieldset>
+      <fieldset className="order-switch party-controls-filter">
+        <legend>表示する党</legend>
         <div className="order-buttons party-controls-bulk">
           <button type="button" onClick={filter.onSelectAll}>
             すべて選ぶ
@@ -281,6 +282,17 @@ export function PartyControls({
           <button type="button" onClick={filter.onClearAll}>
             すべて外す
           </button>
+          {filtered ? (
+            <button
+              type="button"
+              onClick={() => {
+                filter.onReset();
+                closePopover();
+              }}
+            >
+              絞り込みを解除
+            </button>
+          ) : null}
         </div>
         <div className="order-buttons">
           {filter.parties.map((party) => (
@@ -289,26 +301,27 @@ export function PartyControls({
             </button>
           ))}
         </div>
-        <p className="party-controls-sub">参考欄</p>
-        <div className="order-buttons">
+        <div className="order-buttons party-controls-reference">
           <button type="button" aria-pressed={filter.includeReference} onClick={filter.onToggleReference}>
             参考欄を含める
           </button>
         </div>
-      </div>
-    ) : null;
+      </fieldset>
+    </div>
+  ) : null;
 
   const rootClass = className ? `party-controls ${className}` : "party-controls";
   return (
-    <div className={rootClass} id={id}>
+    <div className={rootClass} id={id} ref={rootRef}>
       {children({
         mobileBar: (
-          <div className="party-ctrl-mobile" role="toolbar" aria-label="党の操作">
-            {triggers(true)}
+          <div className="party-ctrl-mobile" role="group" aria-label="党の操作">
+            {trigger}
+            {mobileExtra}
           </div>
         ),
-        headerActions: <span className="party-ctrl-desktop">{triggers(false)}</span>,
-        popover: popoverNode,
+        trigger,
+        popover,
       })}
     </div>
   );

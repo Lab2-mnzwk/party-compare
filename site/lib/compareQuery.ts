@@ -53,10 +53,6 @@ export function defaultCompareQuery(groups: CompareQueryGroup[]): CompareQuerySt
   };
 }
 
-export function isCompareFiltered(state: CompareQueryState, groups: CompareQueryGroup[]): boolean {
-  return state.hiddenIds.length > 0 || matchingCategory(state.itemIds, groups) == null;
-}
-
 export function parseCompareSearch(
   search: string,
   groups: CompareQueryGroup[],

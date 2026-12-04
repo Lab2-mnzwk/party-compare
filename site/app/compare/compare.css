@@ -153,14 +153,6 @@ body:has(.compare-page) .wrap {
   vertical-align: top;
 }
 
-.compare-party-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  white-space: normal;
-}
-
 .compare-party-fallback {
   margin: 0 0 0.6rem;
 }
@@ -176,7 +168,7 @@ body:has(.compare-page) .wrap {
 }
 
 .compare-table thead .party-col {
-  white-space: normal;
+  vertical-align: middle;
 }
 
 .compare-table tr.is-focused-row th,

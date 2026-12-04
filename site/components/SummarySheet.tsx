@@ -23,13 +23,12 @@ export type SummaryRow = {
 };
 
 type Props = {
-  column: string;
+  column: React.ReactNode;
   rows: SummaryRow[];
   open: Record<string, boolean>;
   onToggle: (id: string) => void;
   modelLabels: ModelLabelMap;
   hideHead?: boolean;
-  columnControls?: React.ReactNode;
   tagControls?: React.ReactNode;
   summaryControls?: React.ReactNode;
   desktopLabel?: string;
@@ -48,7 +47,6 @@ export function SummarySheet({
   onToggle,
   modelLabels,
   hideHead = false,
-  columnControls,
   tagControls,
   summaryControls,
 }: Props) {
@@ -57,8 +55,7 @@ export function SummarySheet({
       {hideHead ? null : (
         <div className="sheet-head" role="row">
           <span className="sheet-head-cell" role="columnheader">
-            <span>{column}</span>
-            {columnControls ? <span className="sheet-head-actions">{columnControls}</span> : null}
+            {column}
           </span>
           <span className="sheet-head-cell" role="columnheader">
             <span>区分</span>
