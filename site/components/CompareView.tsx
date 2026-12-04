@@ -89,11 +89,11 @@ export function CompareView({
   sangiinAsOf: string;
 }) {
   const [query, setQuery] = useState<CompareQueryState>(() => defaultCompareQuery(groups));
-  const [panelOpen, setPanelOpen] = useState(false);
+  const [popover, setPopover] = useState<"order" | "items" | "parties" | null>(null);
   const [hasMoreRight, setHasMoreRight] = useState(false);
   const [focusedPartyId, setFocusedPartyId] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const panelButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableElement>(null);
   const detailRef = useRef<HTMLElement>(null);
@@ -104,24 +104,24 @@ export function CompareView({
   const pendingPanelFocusRef = useRef(false);
 
   useEffect(() => {
-    if (!panelOpen) {
+    if (!popover) {
       if (pendingPanelFocusRef.current) {
         pendingPanelFocusRef.current = false;
-        requestAnimationFrame(() => panelButtonRef.current?.focus());
+        requestAnimationFrame(() => triggerRef.current?.focus());
       }
       return;
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       pendingPanelFocusRef.current = true;
-      setPanelOpen(false);
+      setPopover(null);
     };
     const onPointerDown = (event: MouseEvent) => {
       const target = event.target as Node | null;
       if (!target) return;
-      if (panelRef.current?.contains(target) || panelButtonRef.current?.contains(target)) return;
+      if (panelRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
       pendingPanelFocusRef.current = true;
-      setPanelOpen(false);
+      setPopover(null);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onPointerDown);
@@ -130,7 +130,7 @@ export function CompareView({
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointerDown);
     };
-  }, [panelOpen]);
+  }, [popover]);
 
   useEffect(() => {
     const parsed = parseCompareSearch(
@@ -278,9 +278,19 @@ export function CompareView({
     commit({ ...query, pick: next });
   }
 
+  function openPopover(kind: "order" | "items" | "parties", button: HTMLButtonElement | null) {
+    if (popover === kind) {
+      pendingPanelFocusRef.current = true;
+      setPopover(null);
+      return;
+    }
+    triggerRef.current = button;
+    setPopover(kind);
+  }
+
   function closePanel() {
     pendingPanelFocusRef.current = true;
-    setPanelOpen(false);
+    setPopover(null);
   }
 
   useEffect(() => {
@@ -317,7 +327,7 @@ export function CompareView({
   useEffect(() => {
     if (!detailOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || panelOpen) return;
+      if (event.key !== "Escape" || popover !== null) return;
       closeDetail(true);
     };
     const onMouseDown = (event: MouseEvent) => {
@@ -393,15 +403,31 @@ export function CompareView({
           <div className="compare-status-wrap">
             <p className="compare-status">
               <span>
-                表示中：項目 {shownItems.length}件・党 {visible.length}件・{orderLabel}
+                表示中：項目 {shownItems.length}件・党 {visible.length}件
               </span>
               <button
-                ref={panelButtonRef}
                 type="button"
-                aria-expanded={panelOpen}
-                onClick={() => setPanelOpen((open) => !open)}
+                className={query.order !== "yomi" ? "is-active" : undefined}
+                aria-expanded={popover === "order"}
+                onClick={(event) => openPopover("order", event.currentTarget)}
               >
-                表示を変更
+                ⇅ {orderLabel}
+              </button>
+              <button
+                type="button"
+                className={shownItems.length !== categoryItems.length ? "is-active" : undefined}
+                aria-expanded={popover === "items"}
+                onClick={(event) => openPopover("items", event.currentTarget)}
+              >
+                ▽ 項目
+              </button>
+              <button
+                type="button"
+                className={query.hiddenIds.length > 0 || query.includeReference ? "is-active" : undefined}
+                aria-expanded={popover === "parties"}
+                onClick={(event) => openPopover("parties", event.currentTarget)}
+              >
+                ▽ 党
               </button>
               {filtered ? (
                 <button type="button" onClick={resetFilters}>
@@ -409,75 +435,99 @@ export function CompareView({
                 </button>
               ) : null}
             </p>
-            {panelOpen ? (
-              <div className="compare-panel" ref={panelRef} role="region" aria-label="表示を変更">
+            {popover === "order" ? (
+              <div className="compare-panel" ref={panelRef} role="region" aria-label="並び順">
                 <div className="compare-panel-head">
-                  <span className="compare-panel-title">表示を変更</span>
+                  <span className="compare-panel-title">並び順</span>
                   <button
                     type="button"
                     className="compare-close"
-                    aria-label="表示の変更を閉じる"
+                    aria-label="並び順を閉じる"
                     onClick={closePanel}
                   >
                     ×
                   </button>
                 </div>
-                <fieldset className="order-switch">
-                  <legend>項目</legend>
-                  <div className="order-buttons compare-bulk-actions">
-                    <button type="button" onClick={selectAllItems}>
-                      すべて選ぶ
-                    </button>
-                    <button type="button" onClick={clearAllItems}>
-                      すべて外す
-                    </button>
-                  </div>
-                  <div className="order-buttons">
-                    {categoryItems.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        aria-pressed={query.itemIds.includes(item.id)}
-                        onClick={() => toggleItem(item.id)}
-                      >
-                        <ShortLabel name={item.name} shortName={item.short_name} />
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset className="order-switch">
-                  <legend>党</legend>
-                  <div className="order-buttons compare-bulk-actions">
-                    <button type="button" onClick={selectAllParties}>
-                      すべて選ぶ
-                    </button>
-                    <button type="button" onClick={clearAllParties}>
-                      すべて外す
-                    </button>
-                  </div>
-                  <div className="order-buttons">
-                    {sorted.main.map((party) => (
-                      <button
-                        key={party.id}
-                        type="button"
-                        aria-pressed={!hidden.has(party.id)}
-                        onClick={() => toggleParty(party.id)}
-                      >
-                        <ShortLabel name={party.name} shortName={party.short_name} />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="order-buttons">
-                    <button
-                      type="button"
-                      aria-pressed={query.includeReference}
-                      onClick={() => commit({ ...query, includeReference: !query.includeReference })}
-                    >
-                      参考欄を含める
-                    </button>
-                  </div>
-                </fieldset>
                 <OrderControls order={query.order} onChoose={chooseOrder} shugiinAsOf={shugiinAsOf} sangiinAsOf={sangiinAsOf} />
+              </div>
+            ) : null}
+            {popover === "items" ? (
+              <div className="compare-panel" ref={panelRef} role="region" aria-label="項目の絞り込み">
+                <div className="compare-panel-head">
+                  <span className="compare-panel-title">項目で絞り込み</span>
+                  <button
+                    type="button"
+                    className="compare-close"
+                    aria-label="項目の絞り込みを閉じる"
+                    onClick={closePanel}
+                  >
+                    ×
+                  </button>
+                </div>
+                <div className="order-buttons compare-bulk-actions">
+                  <button type="button" onClick={selectAllItems}>
+                    すべて選ぶ
+                  </button>
+                  <button type="button" onClick={clearAllItems}>
+                    すべて外す
+                  </button>
+                </div>
+                <div className="order-buttons">
+                  {categoryItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={query.itemIds.includes(item.id)}
+                      onClick={() => toggleItem(item.id)}
+                    >
+                      <ShortLabel name={item.name} shortName={item.short_name} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {popover === "parties" ? (
+              <div className="compare-panel" ref={panelRef} role="region" aria-label="党の絞り込み">
+                <div className="compare-panel-head">
+                  <span className="compare-panel-title">党で絞り込み</span>
+                  <button
+                    type="button"
+                    className="compare-close"
+                    aria-label="党の絞り込みを閉じる"
+                    onClick={closePanel}
+                  >
+                    ×
+                  </button>
+                </div>
+                <div className="order-buttons compare-bulk-actions">
+                  <button type="button" onClick={selectAllParties}>
+                    すべて選ぶ
+                  </button>
+                  <button type="button" onClick={clearAllParties}>
+                    すべて外す
+                  </button>
+                </div>
+                <div className="order-buttons">
+                  {sorted.main.map((party) => (
+                    <button
+                      key={party.id}
+                      type="button"
+                      aria-pressed={!hidden.has(party.id)}
+                      onClick={() => toggleParty(party.id)}
+                    >
+                      <ShortLabel name={party.name} shortName={party.short_name} />
+                    </button>
+                  ))}
+                </div>
+                <div className="order-buttons compare-ref-row">
+                  <button
+                    type="button"
+                    aria-pressed={query.includeReference}
+                    onClick={() => commit({ ...query, includeReference: !query.includeReference })}
+                  >
+                    参考欄を含める
+                  </button>
+                </div>
               </div>
             ) : null}
           </div>

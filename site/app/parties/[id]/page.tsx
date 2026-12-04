@@ -8,7 +8,6 @@ import {
   loadItemsFile,
   loadModelLabels,
   loadPartiesFile,
-  reportFormUrl,
   type Cell,
 } from "@/lib/data";
 import { formatDate, missingCellLabel, missingVerificationLabel } from "@/lib/labels";
@@ -49,7 +48,6 @@ export default async function PartyPage({ params }: Props) {
   if (!party) notFound();
 
   const modelLabels = loadModelLabels();
-  const formUrl = reportFormUrl();
   const shugiin = partiesFile.diet_sources.shugiin;
   const sangiin = partiesFile.diet_sources.sangiin;
 
@@ -110,13 +108,6 @@ export default async function PartyPage({ params }: Props) {
 
       <PartyItems groups={groups} modelLabels={modelLabels} />
 
-      {formUrl ? (
-        <p>
-          <a href={formUrl} target="_blank" rel="noopener noreferrer">
-            この党の記述の誤りを報告
-          </a>
-        </p>
-      ) : null}
       <p className="unstated-note">
         「明記なし」は、確認した資料に該当する記述が見当たらなかったという意味です。
       </p>

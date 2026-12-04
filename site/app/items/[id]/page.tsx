@@ -5,7 +5,7 @@ import { LinkedText } from "@/components/LinkedText";
 import { OrderAwareLink } from "@/components/OrderAwareLink";
 import { PartyComparison } from "@/components/PartyComparison";
 import { ShortLabel } from "@/components/ShortLabel";
-import { loadCells, loadItemNotes, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, reportFormUrl, type Item } from "@/lib/data";
+import { loadCells, loadItemNotes, loadItemsFile, loadModelLabels, loadPartiesFile, loadPartyReadings, type Item } from "@/lib/data";
 import { formatDate } from "@/lib/labels";
 import "./item.css";
 
@@ -78,14 +78,6 @@ export default async function ItemPage({ params }: Props) {
   const itemsFile = loadItemsFile();
   const item = itemsFile.items.find((entry) => entry.id === id);
   if (!item) notFound();
-  const formUrl = reportFormUrl();
-  const report = formUrl ? (
-    <p>
-      <a href={formUrl} target="_blank" rel="noopener noreferrer">
-        この項目の誤りを報告
-      </a>
-    </p>
-  ) : null;
 
   if (item.id === "D03") {
     return (
@@ -99,7 +91,6 @@ export default async function ItemPage({ params }: Props) {
         <p className="item-meta">データ時点: {formatDate(itemsFile.as_of)}</p>
         <p className="preparing">準備中</p>
         <ItemPager item={item} />
-        {report}
       </div>
     );
   }
@@ -148,7 +139,6 @@ export default async function ItemPage({ params }: Props) {
       />
 
       <ItemPager item={item} />
-      {report}
     </div>
   );
 }
