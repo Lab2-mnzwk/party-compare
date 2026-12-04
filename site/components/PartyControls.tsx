@@ -240,7 +240,7 @@ export function PartyControls({
             aria-label={partyActive ? "党を絞り込む（絞り込み中）" : "党を絞り込む"}
             onClick={(event) => openPopover("party", event.currentTarget)}
           >
-            ▽ 党
+            {withExtra ? "▽ 党" : "▽ 絞込"}
           </button>
         ) : null}
         {withExtra ? mobileExtra : null}

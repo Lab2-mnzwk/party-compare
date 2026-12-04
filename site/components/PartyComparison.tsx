@@ -315,7 +315,12 @@ export function PartyComparison({
         <button type="button" onClick={() => updateTags([])}>
           すべて外す
         </button>
-        <button type="button" aria-pressed={groupByTag} onClick={toggleGroupByTag}>
+        <button
+          type="button"
+          className="tag-group-mobile-toggle"
+          aria-pressed={groupByTag}
+          onClick={toggleGroupByTag}
+        >
           区分ごとにまとめる
         </button>
       </div>

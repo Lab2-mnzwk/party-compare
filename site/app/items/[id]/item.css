@@ -61,6 +61,12 @@
   font-size: 0.9rem;
 }
 
+@media (min-width: 768px) {
+  .tag-group-mobile-toggle {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .item-meta {
     font-size: 0.93rem;
