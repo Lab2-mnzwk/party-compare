@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "ページが見つかりません",
   description: "指定されたページはありません。",
-  robots: { index: false, follow: false },
 };
 
 export default function NotFound() {

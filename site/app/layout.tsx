@@ -15,12 +15,6 @@ export const metadata: Metadata = {
     template: "%s｜政党比較",
   },
   description,
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: { index: false, follow: false },
-  },
   openGraph: {
     title: "政党比較",
     description,

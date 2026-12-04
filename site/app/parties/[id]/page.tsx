@@ -29,7 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: party.name,
     description,
-    robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
     openGraph: {
       title: `${party.name}｜政党比較`,
       description,

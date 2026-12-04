@@ -12,7 +12,6 @@ const CORPORATE_DONORS = "法人その他の団体";
 export const metadata: Metadata = {
   title: "政治資金",
   description,
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: {
     title: "政治資金｜政党比較",
     description,

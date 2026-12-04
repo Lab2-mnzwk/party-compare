@@ -8,7 +8,6 @@ const description = "選んだ党と項目の区分を、一つの表で見る�
 export const metadata: Metadata = {
   title: "比較表",
   description,
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: {
     title: "比較表｜政党比較",
     description,
