@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { OriginalPageLinks } from "@/components/OriginalPageLinks";
-import { PartyControls, usePartyOrder } from "@/components/PartyControls";
+import { PartyControls, usePartyQuery } from "@/components/PartyControls";
 import { orderQuery } from "@/lib/partyQuery";
 import { ShortLabel } from "@/components/ShortLabel";
 import type { Party } from "@/lib/data";
@@ -18,7 +18,9 @@ import {
   yenText,
   type IncomeValues,
 } from "@/lib/money";
-import { orderParties } from "@/lib/order";
+import { orderParties, type OrderMode } from "@/lib/order";
+
+const MAIN_CATEGORY = "国政政党";
 
 export type IncomeRecord = {
   values: IncomeValues | null;
@@ -52,13 +54,66 @@ export function MoneyView({
   shugiinAsOf: string;
   sangiinAsOf: string;
 }) {
-  const { order, seed, choose } = usePartyOrder();
-  const query = orderQuery(order, seed);
+  const mainIds = useMemo(
+    () => parties.filter((party) => party.category === MAIN_CATEGORY).map((party) => party.id),
+    [parties],
+  );
+  const { query: partyQuery, commit, chooseOrder } = usePartyQuery({
+    knownIds: mainIds,
+    allowTag: false,
+    defaultIncludeReference: true,
+    enableFilter: true,
+  });
+  const orderMode: OrderMode =
+    partyQuery.order === "random" && partyQuery.seed == null
+      ? "yomi"
+      : partyQuery.order === "tag"
+        ? "yomi"
+        : partyQuery.order;
+  const query = orderQuery(orderMode, partyQuery.seed);
   const [viewMode, setViewMode] = useState<"chart" | "table">("chart");
-  const sorted = orderParties(parties, readings, order === "random" && seed == null ? "yomi" : order, seed ?? 0);
-  const ordered = [...sorted.main, ...sorted.reference];
+  const sorted = orderParties(parties, readings, orderMode, partyQuery.seed ?? 0);
+  const yomiSorted = orderParties(parties, readings, "yomi", 0);
+  const hidden = new Set(partyQuery.hiddenIds);
+  const visibleMain = sorted.main.filter((party) => !hidden.has(party.id));
+  const visibleReference = partyQuery.includeReference ? sorted.reference : [];
+  const ordered = [...visibleMain, ...visibleReference];
   const withIncome = ordered.filter((party) => income[party.id]?.values);
   const withoutIncome = ordered.filter((party) => !income[party.id]?.values);
+  const filtered = partyQuery.hiddenIds.length > 0 || !partyQuery.includeReference;
+
+  function toggleParty(partyId: string) {
+    const next = new Set(partyQuery.hiddenIds);
+    if (next.has(partyId)) next.delete(partyId);
+    else next.add(partyId);
+    commit({ ...partyQuery, hiddenIds: mainIds.filter((id) => next.has(id)) });
+  }
+
+  function resetFilters() {
+    commit({ ...partyQuery, hiddenIds: [], includeReference: true });
+  }
+
+  const filterProps = {
+    parties: yomiSorted.main,
+    hiddenIds: partyQuery.hiddenIds,
+    onToggle: toggleParty,
+    onSelectAll: () => commit({ ...partyQuery, hiddenIds: [] }),
+    onClearAll: () => commit({ ...partyQuery, hiddenIds: mainIds }),
+    includeReference: partyQuery.includeReference,
+    defaultIncludeReference: true,
+    onToggleReference: () => commit({ ...partyQuery, includeReference: !partyQuery.includeReference }),
+  };
+
+  const filterBanner = filtered ? (
+    <p className="filter-status" role="status">
+      <span>
+        絞り込み中：{ordered.length}件表示（全{parties.length}党中）
+      </span>
+      <button type="button" onClick={resetFilters}>
+        絞り込みを解除
+      </button>
+    </p>
+  ) : null;
 
   return (
     <div className="money-page">
@@ -91,12 +146,13 @@ export function MoneyView({
         </div>
 
         <PartyControls
-          order={order}
+          order={partyQuery.order}
           onOrder={(next) => {
-            if (next !== "tag") choose(next);
+            if (next !== "tag") chooseOrder(next);
           }}
           shugiinAsOf={shugiinAsOf}
           sangiinAsOf={sangiinAsOf}
+          filter={filterProps}
         >
           {({ mobileBar, headerActions, popover }) =>
             viewMode === "chart" ? (
@@ -104,6 +160,7 @@ export function MoneyView({
             <p>数値は、政党交付金の割合と収入の合計です。</p>
             {mobileBar}
             {popover}
+            {filterBanner}
             <div className="money-chart-head">
               <div className="money-party-head">
                 <span>党</span>
@@ -112,6 +169,7 @@ export function MoneyView({
               <div>収入の内訳</div>
               <div>数値</div>
             </div>
+            {withIncome.length === 0 ? <p>表示する党がありません。</p> : null}
             {withIncome.map((party) => {
               const values = income[party.id].values;
               if (!values) return null;
@@ -146,6 +204,7 @@ export function MoneyView({
             <p className="money-caption">本部の収入の内訳です（金額の単位は円）。</p>
             {mobileBar}
             {popover}
+            {filterBanner}
             <div className="money-scroll">
               <table className="money-table">
                 <thead>
@@ -219,17 +278,19 @@ export function MoneyView({
         <h2>2. 企業・団体献金：主張と記録</h2>
         <p className="money-caption">企業・団体献金の主張と、本部および党の政治資金団体が受けた額です（政党支部が受けた分は除きます）。</p>
         <PartyControls
-          order={order}
+          order={partyQuery.order}
           onOrder={(next) => {
-            if (next !== "tag") choose(next);
+            if (next !== "tag") chooseOrder(next);
           }}
           shugiinAsOf={shugiinAsOf}
           sangiinAsOf={sangiinAsOf}
+          filter={filterProps}
         >
           {({ mobileBar, headerActions, popover }) => (
             <>
               {mobileBar}
               {popover}
+              {filterBanner}
         <div className="money-scroll">
           <table className="money-table">
             <thead>
