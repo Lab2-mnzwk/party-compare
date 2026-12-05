@@ -23,6 +23,12 @@ body:has(.home-entries) .wrap {
   color: var(--on-accent);
 }
 
+.home-as-of {
+  margin: -0.5rem 0 0.85rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .home-compare-bar {
   display: flex;
   flex-wrap: wrap;

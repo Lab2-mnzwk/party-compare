@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { HomeEntries } from "@/components/HomeEntries";
 import { groupItems, loadItemsFile, loadPartiesFile, loadPartyReadings } from "@/lib/data";
-import { formatDate } from "@/lib/labels";
 import "./home.css";
 
 const description =
@@ -20,6 +19,7 @@ export default function HomePage() {
     <>
       <h1>政党比較</h1>
       <p className="lead">{description}</p>
+      <p className="home-as-of">2026年12月時点で公表されている資料・データをもとに整理しています。</p>
 
       <div className="home-compare-bar">
         <Link className="home-compare-btn" href="/compare">
@@ -44,9 +44,9 @@ export default function HomePage() {
       </section>
 
       <section id="as-of">
-        <h2>データの時点</h2>
+        <h2>掲載している情報について</h2>
         <p>
-          比較項目の時点は{formatDate(itemsFile.as_of)}、政党一覧の時点は{formatDate(partiesFile.as_of)}です。出典と確かめ方は
+          2026年12月1日〜2日にかけて、その時点で公表されていた各党の公式資料や公的データをもとに整理しています。出典と確かめ方は
           <Link href="/about">このサイトについて</Link>
           にまとめています。
         </p>
