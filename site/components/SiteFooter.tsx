@@ -12,6 +12,11 @@ export function SiteFooter() {
           </a>
         </p>
       ) : null}
+      <p>
+        <a href="https://lab-2.jp/" target="_blank" rel="noopener noreferrer">
+          Lab_2 ↗
+        </a>
+      </p>
       <ThemeSwitch className="theme-switch-bottom" />
     </footer>
   );
